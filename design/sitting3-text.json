@@ -1,0 +1,133 @@
+{
+ "hero": "boats/G-night.jpg",
+ "heroAlt": "Our own trawler at night with its amber lamps lit",
+ "intro": "Sitting 3 is about the real things: the boat, the cliff, the lighthouse and what they are made of. Every option is shown on the same stand in the same light.",
+ "meta": "Private design board for a night storm ocean scene: trawler, cliff, lighthouse, materials and detail levels, with earlier choices below.",
+ "nav": [
+  [
+   "boat",
+   "Trawler"
+  ],
+  [
+   "land",
+   "Cliff and lighthouse"
+  ],
+  [
+   "gear",
+   "Deck gear"
+  ],
+  [
+   "surfaces",
+   "Surfaces"
+  ],
+  [
+   "sea3",
+   "Water and foam"
+  ],
+  [
+   "levels",
+   "Detail levels"
+  ],
+  [
+   "choices3",
+   "Your choices"
+  ],
+  [
+   "photos3",
+   "Real photos"
+  ],
+  [
+   "earlier",
+   "Earlier sittings"
+  ]
+ ],
+ "boat": {
+  "h": "The trawler, decided: G",
+  "p": "You chose G, our own boat. The others stay here to compare. Drag the slider under your boat to turn it.",
+  "photos": [
+   "steel-trawler/07-brittany-stern-trawler",
+   "steel-trawler/01-girvan-slip-stern",
+   "trawler-deck/01-dingle-deck-gear"
+  ]
+ },
+ "cliff": {
+  "h": "The cliff",
+  "photos": [
+   "cliff-grass/04-mizen-folded-cliff",
+   "lighthouse-tower/01-galley-head-from-sea",
+   "seaweed-zone/01-coast-zone-bands"
+  ]
+ },
+ "lighthouse": {
+  "h": "The lighthouse",
+  "photos": [
+   "lighthouse-tower/01-galley-head-from-sea",
+   "lighthouse-tower/03-galley-head-from-shore"
+  ]
+ },
+ "lens": {
+  "h": "The lens",
+  "photos": [
+   "lighthouse-lens/01-vilan-lens",
+   "lighthouse-lens/02-souter-or-south-stack-panels"
+  ]
+ },
+ "rocks": {
+  "h": "Sea rocks",
+  "photos": []
+ },
+ "surfaces": {
+  "h": "Surfaces",
+  "p": "Each picture has the dry surface on top and the wet one below. From left to right: weak moon, warm deck lamp, passing lighthouse beam. Your choices are marked."
+ },
+ "sea": {
+  "h": "Water, foam and spray",
+  "p": "These are still pictures to choose a direction. The moving versions come when the scene is built."
+ },
+ "levels": {
+  "h": "Detail levels",
+  "p": "Far away, the scene uses a simpler copy of each model so it runs smoothly. You should not see the change. In each pair, the same model is shown at the same distance before and after the change."
+ },
+ "names": {
+  "hull-paint": "Hull paint",
+  "primer": "Primer",
+  "bare-steel": "Bare steel",
+  "rust": "Rust",
+  "deck": "Deck",
+  "tower-wall": "Tower wall",
+  "rock": "Cliff rock",
+  "cliff-top": "Cliff top",
+  "rope": "Rope",
+  "net": "Net",
+  "rubber": "Rubber",
+  "glass": "Glass",
+  "brass": "Brass",
+  "lens-glass": "Lens glass",
+  "seaweed": "Seaweed",
+  "plastic-float": "Plastic float",
+  "hull-mix": "Paint, rust, salt and water together",
+  "water": "Water",
+  "foam": "Foam",
+  "spray": "Spray"
+ },
+ "photoNames": {
+  "steel-trawler": "Steel trawlers",
+  "trawler-deck": "Decks and gear",
+  "trawler-wheelhouse": "Wheelhouses",
+  "hull-rust": "Paint and rust",
+  "wet-deck": "Wet metal and wood",
+  "fishing-net-rope": "Nets, ropes and floats",
+  "lighthouse-tower": "Irish lighthouses",
+  "lighthouse-lens": "Lighthouse lenses",
+  "wet-plaster-masonry": "Damp white walls",
+  "seaweed-zone": "Seaweed and lichen bands",
+  "cliff-grass": "Cliffs and grass"
+ },
+ "gear": {
+  "winch": "Winch",
+  "net-drum": "Net drum",
+  "safety": "Life rings and jackets",
+  "loose": "Loose things on deck"
+ },
+ "decided": {"boat": "G", "cliff": "B", "lighthouse": "A", "g-winch": "B", "m-hull-paint": "C", "m-rust": "A", "m-deck": "A", "m-tower-wall": "C", "m-rock": "A", "m-cliff-top": "A", "m-rope": "A", "m-net": "A", "m-water": "B", "m-foam": "C", "m-spray": "B"}
+}

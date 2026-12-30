@@ -1,0 +1,2 @@
+B="/c/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe"; W=C:/Users/Michael/Documents/storm-ocean/design/birds/work; cd "$(dirname "$0")"; V=${V:-side,top,below,head,front,night}
+for w in ${1:-gull fulmar}; do SCALE=${SCALE:-.8} "$B" -b --factory-startup -P stand.py -- $w $V ${N:-32} $2 2>&1 | grep -E "TRIS|SHOT|Error|rror:|line " ; a=(); for v in ${V//,/ }; do a+=("$W/$w-$v.jpg"); done; powershell -ExecutionPolicy Bypass -File ../work/sheet.ps1 $W/s-$w.jpg 2 800 600 "${a[@]}"; done

@@ -1,0 +1,378 @@
+[
+ {
+  "question": "Is three.js r188 the current npm release?",
+  "answer": "Yes. npm lists three 0.188.0 as latest. GitHub shows release r188, published 21 December 2026.",
+  "source_title": "npm registry: three, latest",
+  "source_url": "https://registry.npmjs.org/three/latest",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Do Inspector, SSRNode, TRAA, GodraysNode, SkyMesh and RenderPipeline exist in r188?",
+  "answer": "Yes, all six are in the source at tag r188. RenderPipeline is in the core. The others are addons under examples/jsm: inspector/Inspector.js, tsl/display/SSRNode.js, TRAANode.js, GodraysNode.js and objects/SkyMesh.js. TAAUNode, FSR1Node, GTAONode and SunLight are there too.",
+  "source_title": "three.js r188 source: RenderPipeline.js",
+  "source_url": "https://github.com/mrdoob/three.js/blob/r188/src/renderers/common/RenderPipeline.js",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Can the r188 GodraysNode draw the lighthouse beams?",
+  "answer": "Not from a spotlight. Its light setting accepts only a directional light or a point light. The four narrow beams need our own method.",
+  "source_title": "three.js r188 source: GodraysNode.js",
+  "source_url": "https://github.com/mrdoob/three.js/blob/r188/examples/jsm/tsl/display/GodraysNode.js",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "What is SkyMesh in r188 good for?",
+  "answer": "It is a sky driven by the position of the sun. In r188 it also draws a cloud layer with settings for cover, density, speed and height. Using it for a moonlit night would need our own changes, and nobody has tested that here.",
+  "source_title": "three.js r188 source: SkyMesh.js",
+  "source_url": "https://github.com/mrdoob/three.js/blob/r188/examples/jsm/objects/SkyMesh.js",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Can three.js r188 send HDR to an HDR screen, and how?",
+  "answer": "Yes. Create WebGPURenderer with outputType HalfFloatType. The WebGPU backend then sets the canvas to 'extended' tone mapping. The official example also registers and uses the ExtendedSRGBColorSpace output, and checks the screen with the CSS test (dynamic-range: high). It has not been tested on this PC.",
+  "source_title": "three.js r188 example: webgpu_hdr",
+  "source_url": "https://github.com/mrdoob/three.js/blob/r188/examples/webgpu_hdr.html",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Which browser does HDR output need?",
+  "answer": "Chrome's release notes list it for Chrome 129, and the Chromium intent to ship says 128. The intent post says it works on all platforms except ChromeOS. An HDR screen is needed to see it. HDR switched on in Windows is our assumption, because neither page says it.",
+  "source_title": "What's New in WebGPU (Chrome 129)",
+  "source_url": "https://developer.chrome.com/blog/new-in-webgpu-129",
+  "checked": "2026-12-29",
+  "confidence": "likely"
+ },
+ {
+  "question": "Can web pages use hardware ray tracing through WebGPU?",
+  "answer": "Not as part of the WebGPU standard. Two proposals opened on 13 October 2026, one for acceleration structures (11054) and one for ray queries (11056). Both were still open and unmerged on 29 December 2026. No shipping browser support was found.",
+  "source_title": "gpuweb pull request 11054",
+  "source_url": "https://github.com/gpuweb/gpuweb/pull/11054",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "AllWeatherJS: licence, renderer and state?",
+  "answer": "MIT licence. Version 0.3.0. It supports WebGPU and WebGL 2, and accepts three.js from 0.185.1 up to but not including 0.189, so r188 is inside its range. Last code push was 27 December 2026. It is listed as made for views near ground level with one camera, and its sky follows the sun. It lists moonlight as a feature. We have not run it.",
+  "source_title": "AllWeatherJS on GitHub",
+  "source_url": "https://github.com/maxliebscher/AllWeatherJS",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Does takram three-clouds support WebGPU yet?",
+  "answer": "No. Its own README says it uses GLSL, and that WebGPU is not supported but is planned. The npm version is 0.7.6.",
+  "source_title": "takram three-clouds README",
+  "source_url": "https://github.com/takram-design-engineering/three-geospatial/tree/main/packages/clouds",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Is there a free three.js WebGPU and TSL FFT ocean?",
+  "answer": "Yes, several. Poseidon is described as Three.js with WebGPU and TSL, is MIT, and is built on three.js 0.184. It has a JONSWAP spectrum, three wave layers and lasting Jacobian foam. Its picture files may have their own licence.",
+  "source_title": "owenyuwono/poseidon",
+  "source_url": "https://github.com/owenyuwono/poseidon",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Is there a free one with a ship and buoyancy?",
+  "answer": "Yes. Web Ocean 3D uses three.js r187, WebGPU and TSL, and its LICENSE file is MIT. It has FFT waves, lasting foam, a ship that floats, and a wake. Its assets are CC0 and CC BY, so check each one. Its author measured 8.26 ms GPU at High at 1600 x 900, but only on an RTX 5090, which is far faster than our card.",
+  "source_title": "2600th/web-ocean-3d",
+  "source_url": "https://github.com/2600th/web-ocean-3d",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Is there a free one with a storm?",
+  "answer": "Yes. ThreeJSWebGPUStormSea is MIT and shows a sailing ship in a storm on an FFT ocean with foam, spray, rain and lightning. It is small and new, and the ship rides on springs, not on real water pressure. Use it as a reference.",
+  "source_title": "SUDARSHANCHAUDHARI/ThreeJSWebGPUStormSea",
+  "source_url": "https://github.com/SUDARSHANCHAUDHARI/ThreeJSWebGPUStormSea",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Is there a free one with surf and shore?",
+  "answer": "Yes. Swash is MIT and simulates ocean, surf and sand with three.js and WebGPU, and makes its surf sound live. It is a beach, not a cliff, but it is useful for waves near land and for sound. Spiri0's Threejs-WebGPU-IFFT-Ocean is another MIT ocean, built on r174.",
+  "source_title": "Zicore/swash",
+  "source_url": "https://github.com/Zicore/swash",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Can a web page choose the NVIDIA card on a laptop with two graphics cards?",
+  "answer": "No, not in Chrome on Windows. Chrome's own page says powerPreference has no effect there, and that laptops usually get the Intel card. three.js r188 passes the setting on, but Chrome ignores it. That Chrome page was last updated in October 2025, so log the card in use to be sure.",
+  "source_title": "Chrome: WebGPU troubleshooting tips",
+  "source_url": "https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "What should be set in Windows instead?",
+  "answer": "Open Settings, System, Display, Graphics. Pick Chrome under Custom options for apps, or add it. Choose Options, High performance, Save, then restart Chrome. Chrome also has its own switch at chrome://flags/#force-high-performance-gpu. The Microsoft page describes the steps for any app and does not name Chrome.",
+  "source_title": "Microsoft Support: Graphics preference steps",
+  "source_url": "https://support.microsoft.com/en-us/topic/3f006843-2c7e-4ed0-9a5e-f9389e535952",
+  "checked": "2026-12-29",
+  "confidence": "likely"
+ },
+ {
+  "question": "When may sound start in Chrome?",
+  "answer": "After you click, tap or press a key on the page. Sound made before that starts in a paused state, and the page must call resume() after your action. Chrome may allow it sooner on sites where you often play media, but we should not rely on that.",
+  "source_title": "Chrome: Autoplay policy",
+  "source_url": "https://developer.chrome.com/blog/autoplay",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Sketchfab Free Standard licence: may the model be used in a web page where visitors can download the file?",
+  "answer": "Not confirmed. Sketchfab's licence page blocks automatic reading, so the full text was not read. Search extracts of that page say the licence allows use in all media, but limits offering the model as a stand-alone file or in a way that lets others download or extract it. A normal web page sends the model file to every visitor, so treat a public page as not allowed until Michael reads the terms. This affects Trawler A only.",
+  "source_title": "Sketchfab licences (read only through search extracts)",
+  "source_url": "https://sketchfab.com/licenses",
+  "checked": "2026-12-29",
+  "confidence": "not found"
+ },
+ {
+  "question": "Trawler A: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Trawler\" by IrisProcess. Licence: Free Standard. 1,350,182 triangles, 47 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Trawler",
+  "source_url": "https://api.sketchfab.com/v3/models/4d8ea74825e9465dab5e182cb9f625e9",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Trawler B: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Smal Fishing Trawler II\" by gogiart. Licence: CC Attribution. 153,733 triangles, 47 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Smal Fishing Trawler II",
+  "source_url": "https://api.sketchfab.com/v3/models/8b2961255d51493eb8cd73f344f2f807",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Trawler C: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Smal Fishing Trawler\" by gogiart. Licence: CC Attribution. 266,372 triangles, 36 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Smal Fishing Trawler",
+  "source_url": "https://api.sketchfab.com/v3/models/e3175ce6f47d47f6ac3dfd7fc5122789",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Trawler D: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Malpas Trawler\" by 7reasons. Licence: CC Attribution. 206,318 triangles, 16 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Malpas Trawler",
+  "source_url": "https://api.sketchfab.com/v3/models/e9030a6faac6429e8488c49037ad608b",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Trawler E: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Agios Spyridon Trawler\" by 7reasons. Licence: CC Attribution. 293,843 triangles, 24 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Agios Spyridon Trawler",
+  "source_url": "https://api.sketchfab.com/v3/models/1fd6cbf0ddfa4c0dba6077476aaa7ed6",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Cliff D: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Cliffs Of Moher\" by PGSimulation. Licence: CC Attribution. 698,223 triangles, 8 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Cliffs Of Moher",
+  "source_url": "https://api.sketchfab.com/v3/models/01b5531d899e4a0fb01d96c21292e1c1",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Cliff E: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Tillamook Rock Lighthouse\" by PGSimulation. Licence: CC Attribution. 185,702 triangles, 3 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Tillamook Rock Lighthouse",
+  "source_url": "https://api.sketchfab.com/v3/models/b28848015b134700ac9cfb8b94ee962f",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Lighthouse B: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Lighthouse\" by Troublesome.. Licence: CC Attribution. 251,950 triangles, 59 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Lighthouse",
+  "source_url": "https://api.sketchfab.com/v3/models/3a479e4262384bbb95ff4058565fa6ea",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Lens: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Light House Lamp\" by fuglee. Licence: CC Attribution. 12,756 triangles, 0 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Light House Lamp",
+  "source_url": "https://api.sketchfab.com/v3/models/4a02a7afd1544057a3c424044dd6cdab",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Bird A: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Seagull\" by Dayvable. Licence: CC Attribution. 4,352 triangles, 1 textures, 1 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Seagull",
+  "source_url": "https://api.sketchfab.com/v3/models/dc42ffc81c86480e9e7f7752fa134174",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Bird B: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Low-Poly Seagull Animated\" by Jamie McFarlane. Licence: CC Attribution. 1,078 triangles, 0 textures, 1 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Low-Poly Seagull Animated",
+  "source_url": "https://api.sketchfab.com/v3/models/bff3cd3d48e249e8b5afa7416c6c39f8",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Bird C: does it still exist, with what licence and triangle count?",
+  "answer": "Yes. \"Storm petrel\" by Virtual Museums of Małopolska. Licence: CC0 Public Domain. 193,628 triangles, 3 textures, 0 animations. Marked as downloadable, which needs a Sketchfab sign-in. This data has no size field, so check the scale in Blender.",
+  "source_title": "Sketchfab API: Storm petrel",
+  "source_url": "https://api.sketchfab.com/v3/models/8bb167b9a8144b97a011f50aabcdc270",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven coastal_cliff_02: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Model, 40.9 x 8.7 x 10.1 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, one packed image of the grey maps. No displacement map. About 1,768,655 polygons, with detail levels included.",
+  "source_title": "Poly Haven API: Coastal Cliff 02",
+  "source_url": "https://api.polyhaven.com/info/coastal_cliff_02",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven coastal_cliff_04: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Model, 86.8 x 24.2 x 11.0 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, one packed image of the grey maps. No displacement map. About 2,883,111 polygons, with detail levels included.",
+  "source_title": "Poly Haven API: Coastal Cliff 04",
+  "source_url": "https://api.polyhaven.com/info/coastal_cliff_04",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven dark_rock: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 2.4 x 2.4 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Dark Rock",
+  "source_url": "https://api.polyhaven.com/info/dark_rock",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven green_metal_rust: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 1.0 x 1.0 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, bump, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Green Metal Rust",
+  "source_url": "https://api.polyhaven.com/info/green_metal_rust",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven kloppenheim_02_puresky: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Sky photo (HDRI), up to 24K. It has no size in metres and no surface maps. Listed range 19 stops.",
+  "source_title": "Poly Haven API: Kloppenheim 02 (Pure Sky)",
+  "source_url": "https://api.polyhaven.com/info/kloppenheim_02_puresky",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven kloppenheim_07_puresky: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Sky photo (HDRI), up to 24K. It has no size in metres and no surface maps. Listed range 22 stops.",
+  "source_title": "Poly Haven API: Kloppenheim 07 (Pure Sky)",
+  "source_url": "https://api.polyhaven.com/info/kloppenheim_07_puresky",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven low_tide_rocks: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 2.2 x 2.2 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Low Tide Rocks",
+  "source_url": "https://api.polyhaven.com/info/low_tide_rocks",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven marble_cliff_05: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 20.0 x 20.0 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Marble Cliff 05",
+  "source_url": "https://api.polyhaven.com/info/marble_cliff_05",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven metal_plate: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 0.5 x 0.5 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, metalness, bump, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Metal Plate",
+  "source_url": "https://api.polyhaven.com/info/metal_plate",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven namaqualand_cliff_02: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Model, 20.2 x 6.6 x 7.2 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps. About 363,896 polygons, with detail levels included.",
+  "source_title": "Poly Haven API: Namaqualand Cliff 02",
+  "source_url": "https://api.polyhaven.com/info/namaqualand_cliff_02",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven qwantani_moonrise_puresky: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Sky photo (HDRI), up to 24K. It has no size in metres and no surface maps. Listed range 20 stops.",
+  "source_title": "Poly Haven API: Qwantani Moonrise (Pure Sky)",
+  "source_url": "https://api.polyhaven.com/info/qwantani_moonrise_puresky",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven rock_face_04: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 2.0 x 2.0 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Rock Face 04",
+  "source_url": "https://api.polyhaven.com/info/rock_face_04",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven rusty_metal_04: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 2.0 x 2.0 m, up to 16K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, metalness, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Rusty Metal 04",
+  "source_url": "https://api.polyhaven.com/info/rusty_metal_04",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven satara_night_no_lamps: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Sky photo (HDRI), up to 16K. It has no size in metres and no surface maps. Listed range 8 stops.",
+  "source_title": "Poly Haven API: Satara Night (No Lamps)",
+  "source_url": "https://api.polyhaven.com/info/satara_night_no_lamps",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven seaside_rock: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 2.0 x 2.0 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Seaside Rock",
+  "source_url": "https://api.polyhaven.com/info/seaside_rock",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Poly Haven worn_plaster_wall: does it exist, how big is it, and which maps?",
+  "answer": "Yes. Texture, 1.8 x 1.8 m, up to 8K. Maps: colour, normal (OpenGL), roughness, ambient occlusion, displacement, one packed image of the grey maps.",
+  "source_title": "Poly Haven API: Worn Plaster Wall",
+  "source_url": "https://api.polyhaven.com/info/worn_plaster_wall",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Are Poly Haven items CC0?",
+  "answer": "Yes. Poly Haven's licence page says its assets are CC0, so they are free for any use and need no credit. Their data feed does not repeat the licence for each item, so this comes from the site-wide page.",
+  "source_title": "Poly Haven licence",
+  "source_url": "https://polyhaven.com/license",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "Which screen will this run on?",
+  "answer": "Windows reports 3440 x 1440 (Dell S3425DW, 120 Hz) as the main screen, and a 2560 x 1440 laptop screen (165 Hz). Both support HDR. HDR is off on both.",
+  "source_title": "Measured on this PC with Windows display calls",
+  "source_url": "",
+  "checked": "2026-12-29",
+  "confidence": "confirmed"
+ }
+]

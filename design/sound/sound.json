@@ -1,0 +1,3300 @@
+[
+ {
+  "group": "sea",
+  "option": "A",
+  "name": "One storm recording",
+  "file": "clips/sea-a.mp3",
+  "picture": "pictures/sea-a.png",
+  "what": "Twenty seconds of a real Atlantic storm, not cut.",
+  "good": "Real water all the way through.",
+  "weak": "Its big waves come when they like, not when our waves do.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24,
+  "peak": -6.53,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "sea",
+  "option": "B",
+  "name": "Five recordings together",
+  "file": "clips/sea-b.mp3",
+  "picture": "pictures/sea-b.png",
+  "what": "Real storm sea all round, a far roar, deep rumble, passing foam and slop along the boat.",
+  "good": "Rises and falls with our waves.",
+  "weak": "A busy, steady roar. Single waves stand out less than in A.",
+  "made": "5 recordings. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 105 s of recordings. Guess: up to 2.5 MB to load. Placing the sounds took 1.2 s for 20 s, about 6 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -9.73,
+  "recommended": true,
+  "reason": "It rises and falls with our waves, and it is all real water.",
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   }
+  ]
+ },
+ {
+  "group": "sea",
+  "option": "C",
+  "name": "Open sea, made live",
+  "file": "clips/sea-c.mp3",
+  "picture": "pictures/sea-c.png",
+  "what": "Hundreds of small wave crests, a deep rumble and thousands of tiny bubbles.",
+  "good": "Never repeats. It can follow the real waves in the scene.",
+  "weak": "May sound like soft noise more than real water. Changes in level are smaller than in a real storm.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 7.5 s and placing it 0.4 s for 20 s of sound, about 37 % and 2 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -2.53,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "break",
+  "option": "A",
+  "name": "One wave recording",
+  "file": "clips/break-a.mp3",
+  "picture": "pictures/break-a.png",
+  "what": "Real waves close by. The big one falls at 3.98 s.",
+  "good": "A clear, sharp fall of real water.",
+  "weak": "Two more waves follow that are not in our storm. A small beep or chirp near 10 s was filtered out.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.2 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24,
+  "peak": -7.29,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   }
+  ]
+ },
+ {
+  "group": "break",
+  "option": "B",
+  "name": "Real waves in layers",
+  "file": "clips/break-b.mp3",
+  "picture": "pictures/break-b.png",
+  "what": "The top tears, the wave falls at 3.98 s, then fizz, then far waves.",
+  "good": "Each part lands with the wave you see.",
+  "weak": "The fizz after the fall may be too long.",
+  "made": "6 recordings. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 51 s of recordings. Guess: up to 1.2 MB to load. Placing the sounds took 0.8 s for 20 s, about 4 % of one processor core.",
+  "loudness": -23.96,
+  "peak": -3.12,
+  "recommended": true,
+  "reason": "The wave falls when you see it fall, with no extra waves that do not belong.",
+  "recordings": [
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "break",
+  "option": "C",
+  "name": "Breaking wave, made live",
+  "file": "clips/break-c.mp3",
+  "picture": "pictures/break-c.png",
+  "what": "Torn-water noise as the top rips, about 60 separate blows as it falls, then bubbles.",
+  "good": "The fall is sharp and lands exactly on time. Every wave comes out different.",
+  "weak": "The rip before the fall is soft. The fizz may sound like static.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 9.0 s and placing it 0.5 s for 20 s of sound, about 45 % and 3 % of one processor core.",
+  "loudness": -23.99,
+  "peak": -1.71,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "hull",
+  "option": "A",
+  "name": "One bow recording",
+  "file": "clips/hull-a.mp3",
+  "picture": "pictures/hull-a.png",
+  "what": "Sea hitting the bow of a real moving boat. One hit lands at 7.5 s.",
+  "good": "Real boat, real water.",
+  "weak": "Light, splashy hits on a small-sounding boat. The side slap at 17 s is missing.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.2 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -6.75,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   }
+  ]
+ },
+ {
+  "group": "hull",
+  "option": "B",
+  "name": "Real water, part live steel",
+  "file": "clips/hull-b.mp3",
+  "picture": "pictures/hull-b.png",
+  "what": "A deep blow at the bow, water over the deck, drains, then a slap on the side at 17 s.",
+  "good": "Every hit lands on time and moves along the deck.",
+  "weak": "We found no real steel hull slam. The ring of the steel and the drips are made live.",
+  "made": "8 recordings. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+  "liveParts": [
+   "ring of the steel in the bow slam",
+   "drips",
+   "ring of the steel in the side slap"
+  ],
+  "cost": "Uses 51 s of recordings. Guess: up to 1.2 MB to load. Placing the sounds took 0.6 s for 20 s, about 3 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -6.67,
+  "recommended": true,
+  "reason": "Only B has the heavy blow and also the water running over the deck.",
+  "recordings": [
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "hull",
+  "option": "C",
+  "name": "Waves on the boat, made live",
+  "file": "clips/hull-c.mp3",
+  "picture": "pictures/hull-c.png",
+  "what": "Blows on a model of ringing steel plates, then splash, running water, gulping drains and drips.",
+  "good": "Heavy and light hits can follow the real force. No hit repeats.",
+  "weak": "The steel may sound small, or like a drum. ",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 7.8 s and placing it 0.6 s for 20 s of sound, about 39 % and 3 % of one processor core.",
+  "loudness": -23.99,
+  "peak": -5.03,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "cliff",
+  "option": "A",
+  "name": "One rock recording",
+  "file": "clips/cliff-a.mp3",
+  "picture": "pictures/cliff-a.png",
+  "what": "Real waves on rocks. The biggest lands at about 10.9 s.",
+  "good": "Real rock and real spray.",
+  "weak": "Sounds close and small, not like a 70 m cliff. It swells up slowly, with no sharp hit.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.2 s for 20 s, about 1 % of one processor core.",
+  "loudness": -23.98,
+  "peak": -5,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   }
+  ]
+ },
+ {
+  "group": "cliff",
+  "option": "B",
+  "name": "Real waves and a tunnel boom",
+  "file": "clips/cliff-b.mp3",
+  "picture": "pictures/cliff-b.png",
+  "what": "A crack and deep boom, spray falling, then water pouring back.",
+  "good": "Sounds big and far. Lands on time at 10.87 s.",
+  "weak": "The listener is 90 m away here. A quiet crack made live is mixed in.",
+  "made": "6 recordings. Made live: quiet thump and crack.",
+  "liveParts": [
+   "quiet thump and crack"
+  ],
+  "cost": "Uses 41 s of recordings. Guess: up to 1.0 MB to load. Placing the sounds took 1.1 s for 20 s, about 6 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -4.54,
+  "recommended": true,
+  "reason": "It is the only real-water choice with a sharp, deep hit.",
+  "recordings": [
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   }
+  ]
+ },
+ {
+  "group": "cliff",
+  "option": "C",
+  "name": "Wave on the cliff, made live",
+  "file": "clips/cliff-c.mp3",
+  "picture": "pictures/cliff-c.png",
+  "what": "A low thump, a sharp crack in a model of the cave, echoes, falling spray and water running back.",
+  "good": "Good timing and a long tail of about 8 seconds. Works at any distance.",
+  "weak": "The crack may sound too clean. The listener is 90 m away here, so the hit is heard at 10.86 s.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 1.1 s and placing it 1.1 s for 20 s of sound, about 6 % and 5 % of one processor core.",
+  "loudness": -24.02,
+  "peak": -5.09,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "wind",
+  "option": "A",
+  "name": "One harbour recording",
+  "file": "clips/wind-a.mp3",
+  "picture": "pictures/wind-a.png",
+  "what": "Storm wind whistling through boat masts.",
+  "good": "A true whistle, with small knocks from the boats.",
+  "weak": "The whistle stays on nearly one note. The gusts are weaker than ours.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -10.37,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   }
+  ]
+ },
+ {
+  "group": "wind",
+  "option": "B",
+  "name": "Five winds in layers",
+  "file": "clips/wind-b.mp3",
+  "picture": "pictures/wind-b.png",
+  "what": "Gusts, whistling masts, rattling wires, a howl and flapping cloth.",
+  "good": "Gets louder and calmer with our gusts.",
+  "weak": "Quiet live wires are mixed in. The real whistle cannot change its note with the wind.",
+  "made": "5 recordings. Made live: singing wires.",
+  "liveParts": [
+   "singing wires"
+  ],
+  "cost": "Uses 100 s of recordings. Guess: up to 2.4 MB to load. Placing the sounds took 1.1 s for 20 s, about 5 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -6.48,
+  "recommended": true,
+  "reason": "It has gusts, whistle and rattle, and follows our storm.",
+  "recordings": [
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   }
+  ]
+ },
+ {
+  "group": "wind",
+  "option": "C",
+  "name": "Wind, made live",
+  "file": "clips/wind-c.mp3",
+  "picture": "pictures/wind-c.png",
+  "what": "Rushing air, six wires that sing at the pitch the wind speed gives, a howl round the wheelhouse and a flapping cover.",
+  "good": "The strongest use of live sound. Pitch and force follow each gust with no loops.",
+  "weak": "The wires are breathy, not a clear whistle. The rush can sound like plain noise.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 4.5 s and placing it 0.6 s for 20 s of sound, about 23 % and 3 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -7.56,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "rain",
+  "option": "A",
+  "name": "One roof recording",
+  "file": "clips/rain-a.mp3",
+  "picture": "pictures/rain-a.png",
+  "what": "Heavy rain on a metal roof, faded in at 12.5 s, over a quiet real sea.",
+  "good": "Real heavy drops on metal.",
+  "weak": "It sounds like a shed roof. You hear no rain on the sea.",
+  "made": "2 recordings (one for the sound, one for the quiet sea under it). Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 29 s of recordings. Guess: up to 0.7 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -11.45,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "rain",
+  "option": "B",
+  "name": "Three rains in layers",
+  "file": "clips/rain-b.mp3",
+  "picture": "pictures/rain-b.png",
+  "what": "Rain comes over the sea, then first drops, then heavy rain on steel and glass.",
+  "good": "You hear the squall arrive.",
+  "weak": "No recording of heavy rain on sea was found. We used lake rain, with live drops added.",
+  "made": "4 recordings. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+  "liveParts": [
+   "rain on steel",
+   "rain on the hood",
+   "water running off",
+   "rain on sea"
+  ],
+  "cost": "Uses 52 s of recordings. Guess: up to 1.2 MB to load. Placing the sounds took 1.0 s for 20 s, about 5 % of one processor core.",
+  "loudness": -23.99,
+  "peak": -11,
+  "recommended": true,
+  "reason": "You hear the rain come over the sea before it reaches you.",
+  "recordings": [
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "rain",
+  "option": "C",
+  "name": "Rain, made live",
+  "file": "clips/rain-c.mp3",
+  "picture": "pictures/rain-c.png",
+  "what": "Separate drops on steel, glass and hood, with a hiss from the sea.",
+  "good": "You hear the squall come over the water, then the first big drops, then heavy rain.",
+  "weak": "The first 7 seconds are only quiet sea, because the rain starts at 12.5 s. Heavy rain is close to plain hiss.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 9.0 s and placing it 0.7 s for 20 s of sound, about 45 % and 3 % of one processor core.",
+  "loudness": -24,
+  "peak": -8.63,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "boat",
+  "option": "A",
+  "name": "One engine recording",
+  "file": "clips/boat-a.mp3",
+  "picture": "pictures/boat-a.png",
+  "what": "A diesel engine on a real fishing boat.",
+  "good": "The right kind of engine.",
+  "weak": "It never changes. A little dull, and no propeller, creaks or chains.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 20 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -12.25,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   }
+  ]
+ },
+ {
+  "group": "boat",
+  "option": "B",
+  "name": "Real engine and gear, live propeller",
+  "file": "clips/boat-b.mp3",
+  "picture": "pictures/boat-b.png",
+  "what": "Engine, groans, chain, rope, loose gear and wipers. The propeller lifts out at 14.2 s.",
+  "good": "The engine speeds up and slows down with the storm.",
+  "weak": "The propeller is made live, and so is part of the engine and hull groan. The real engine was not recorded under heavy load.",
+  "made": "8 recordings. Made live: propeller, propeller thrash, exhaust, hull groan.",
+  "liveParts": [
+   "propeller",
+   "propeller thrash",
+   "exhaust",
+   "hull groan"
+  ],
+  "cost": "Uses 94 s of recordings. Guess: up to 2.3 MB to load. Placing the sounds took 1.2 s for 20 s, about 6 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -8.59,
+  "recommended": true,
+  "reason": "A real engine that also reacts when the propeller lifts out.",
+  "recordings": [
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "boat",
+  "option": "C",
+  "name": "Boat, made live",
+  "file": "clips/boat-c.mp3",
+  "picture": "pictures/boat-c.png",
+  "what": "An engine built from single firings, a propeller, a groaning hull, chains, rope, loose gear and wipers.",
+  "good": "Engine speed and load can follow the throttle. You hear the propeller lift out and bite again.",
+  "weak": "The engine is simple and steady, and may sound like a machine in a game. The chains are thin.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 4.8 s and placing it 0.4 s for 20 s of sound, about 24 % and 2 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -2.59,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "light",
+  "option": "A",
+  "name": "One howling wind",
+  "file": "clips/light-a.mp3",
+  "picture": "pictures/light-a.png",
+  "what": "Wind howling round a building, as heard from inside the tower.",
+  "good": "Real and lonely.",
+  "weak": "It is only wind. We found no recording of a lighthouse lamp or motor.",
+  "made": "1 recording. Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 21 s of recordings. Guess: up to 0.5 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -8.14,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   }
+  ]
+ },
+ {
+  "group": "light",
+  "option": "B",
+  "name": "Real wind and rain, live hum",
+  "file": "clips/light-b.mp3",
+  "picture": "pictures/light-b.png",
+  "what": "Howling wind, rain on the lantern glass and a quiet motor hum.",
+  "good": "You feel inside, with the storm outside.",
+  "weak": "The hum and lens are made live and are a guess.",
+  "made": "2 recordings. Made live: motor hum and turning lens.",
+  "liveParts": [
+   "motor hum and turning lens"
+  ],
+  "cost": "Uses 31 s of recordings. Guess: up to 0.7 MB to load. Placing the sounds took 1.9 s for 20 s, about 9 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -8.81,
+  "recommended": true,
+  "reason": "Real wind and rain, and the hum tells you where you are.",
+  "recordings": [
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   }
+  ]
+ },
+ {
+  "group": "light",
+  "option": "C",
+  "name": "Lighthouse, made live",
+  "file": "clips/light-c.mp3",
+  "picture": "pictures/light-c.png",
+  "what": "Inside the lantern room: a quiet motor hum, a slow lens, wind outside and rain on the glass.",
+  "good": "Follows the gusts and the rain. No foghorn, because Galley Head never had one.",
+  "weak": "The hum is a guess. We found no recording of this light.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 1.2 s and placing it 1.0 s for 20 s of sound, about 6 % and 5 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -9.62,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "birds",
+  "option": "A",
+  "name": "One herring gull",
+  "file": "clips/birds-a.mp3",
+  "picture": "pictures/birds-a.png",
+  "what": "A real gull calls twice, over a quiet real sea.",
+  "good": "A real bird of the right kind.",
+  "weak": "One gull only. No fulmar until Michael fetches the two recordings.",
+  "made": "2 recordings (one for the sound, one for the quiet sea under it). Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 31 s of recordings. Guess: up to 0.7 MB to load. Placing the sounds took 0.3 s for 20 s, about 2 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -11.58,
+  "recommended": true,
+  "reason": "It is a real gull. B needs real fulmars first.",
+  "recordings": [
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "birds",
+  "option": "B",
+  "name": "Two real gulls, live fulmars",
+  "file": "clips/birds-b.mp3",
+  "picture": "pictures/birds-b.png",
+  "what": "Two herring gulls near the boat and fulmars on the cliff.",
+  "good": "Both kinds of bird are there, moving about.",
+  "weak": "The fulmars are made live and will probably sound false. Real ones are still to be fetched.",
+  "made": "3 recordings. Made live: fulmar.",
+  "liveParts": [
+   "fulmar"
+  ],
+  "cost": "Uses 30 s of recordings. Guess: up to 0.7 MB to load. Placing the sounds took 1.4 s for 20 s, about 7 % of one processor core.",
+  "loudness": -24.04,
+  "peak": -5.98,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "birds",
+  "option": "C",
+  "name": "Birds, made live",
+  "file": "clips/birds-c.mp3",
+  "picture": "pictures/birds-c.png",
+  "what": "Gull and fulmar calls drawn from the pitch and timing on two published sound pictures.",
+  "good": "Timing and pitch are close to the real birds on paper.",
+  "weak": "Probably poor. We expect it to sound like a toy or a machine. Use real recordings for birds.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 11.7 s and placing it 1.3 s for 20 s of sound, about 59 % and 7 % of one processor core.",
+  "loudness": -24.02,
+  "peak": -2.53,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "thunder",
+  "option": "A",
+  "name": "One thunder recording",
+  "file": "clips/thunder-a.mp3",
+  "picture": "pictures/thunder-a.png",
+  "what": "A real long roll of thunder over a quiet real sea.",
+  "good": "Real, with a long tail.",
+  "weak": "It has a few sharper cracks, so it sounds nearer than our far strike.",
+  "made": "2 recordings (one for the sound, one for the quiet sea under it). Nothing made live.",
+  "liveParts": [],
+  "cost": "Uses 38 s of recordings. Guess: up to 0.9 MB to load. Placing the sounds took 0.1 s for 20 s, about 1 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -2.86,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "thunder",
+  "option": "B",
+  "name": "Far thunder, softened",
+  "file": "clips/thunder-b.mp3",
+  "picture": "pictures/thunder-b.png",
+  "what": "The same real thunder, dulled by distance and spread wide, with a low live roll under it.",
+  "good": "Sounds far away, as planned.",
+  "weak": "Very deep. Small speakers will hardly play it.",
+  "made": "2 recordings. Made live: low far roll.",
+  "liveParts": [
+   "low far roll"
+  ],
+  "cost": "Uses 53 s of recordings. Guess: up to 1.3 MB to load. Placing the sounds took 1.1 s for 20 s, about 6 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -2.56,
+  "recommended": true,
+  "reason": "It sounds far away, which is what the storm plan asks for.",
+  "recordings": [
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   },
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   }
+  ]
+ },
+ {
+  "group": "thunder",
+  "option": "C",
+  "name": "Far thunder, made live",
+  "file": "clips/thunder-c.mp3",
+  "picture": "pictures/thunder-c.png",
+  "what": "Sound from every piece of a crooked lightning path arrives at its own time and rolls together.",
+  "good": "A long uneven roll of about 15 seconds. Each strike can be different.",
+  "weak": "Very deep, so small speakers will hardly play it. No sharp crack, because it is far away.",
+  "made": "Made live by our own code. No recording is used.",
+  "liveParts": [
+   "everything"
+  ],
+  "cost": "Nothing to download. Measured in this test: making the sound took 7.8 s and placing it 1.0 s for 20 s of sound, about 39 % and 5 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -6.38,
+  "recommended": false,
+  "recordings": []
+ },
+ {
+  "group": "placing",
+  "option": "A",
+  "name": "Simple stereo",
+  "file": "clips/mix-placing-stereo.mp3",
+  "picture": "pictures/mix-placing-stereo.png",
+  "what": "Sounds only move left and right.",
+  "good": "Lightest to run. Clear on any speaker.",
+  "weak": "Nothing is in front, behind or above you.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 2.5 s for 20 s in this test, about 12 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.18,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "placing",
+  "option": "B",
+  "name": "3D for headphones",
+  "file": "clips/mix-placing-3d.mp3",
+  "picture": "pictures/mix-placing-3d.png",
+  "what": "Almost every sound has its own direction around your head. Deep sounds in the steel stay in the middle.",
+  "good": "You can tell where a hit comes from.",
+  "weak": "Sea and wind can sound a little hollow. It uses an average head, so front and back may be mixed up.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 4.8 s for 20 s in this test, about 24 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.51,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "placing",
+  "option": "C",
+  "name": "Surrounding sea with 3D on top",
+  "file": "clips/mix-placing-bed.mp3",
+  "picture": "pictures/mix-placing-bed.png",
+  "what": "Sea, wind and far rain lie wide around you. Hits, wires and birds are 3D.",
+  "good": "Full sea sound, and the hits still have a place.",
+  "weak": "Two methods to keep in balance.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits. Surrounding sea, On deck and True to life are the same sound. It is our starting point for all three questions.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 4.7 s for 20 s in this test, about 23 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.63,
+  "recommended": true,
+  "reason": "The sea is all round you, and each hit still has its own place.",
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "listen",
+  "option": "A",
+  "name": "Outside, 24 m behind the boat",
+  "file": "clips/mix-listen-outside.mp3",
+  "picture": "pictures/mix-listen-outside.png",
+  "what": "More sea, less engine. You look at the boat.",
+  "good": "Open and wide.",
+  "weak": "Less close to the boat.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 5.0 s for 20 s in this test, about 25 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -3.86,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "listen",
+  "option": "B",
+  "name": "On deck",
+  "file": "clips/mix-listen-deck.mp3",
+  "picture": "pictures/mix-listen-deck.png",
+  "what": "You stand in the middle of the deck, looking forward.",
+  "good": "Rain, water and steel are all round you.",
+  "weak": "The busiest of the three.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits. Surrounding sea, On deck and True to life are the same sound. It is our starting point for all three questions.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 5.0 s for 20 s in this test, about 25 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.63,
+  "recommended": true,
+  "reason": "On deck you hear the most, and it is where the storm feels closest.",
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "listen",
+  "option": "C",
+  "name": "Wheelhouse, doors shut",
+  "file": "clips/mix-listen-wheelhouse.mp3",
+  "picture": "pictures/mix-listen-wheelhouse.png",
+  "what": "Walls take off the high sounds. Engine and hull come through the steel.",
+  "good": "A clear change of place. Warm and low.",
+  "weak": "Dull by design. It would really be about 7 dB quieter than on deck, a guess. All clips are set to one loudness.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 6.4 s for 20 s in this test, about 32 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -2.56,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "mood",
+  "option": "A",
+  "name": "True to life",
+  "file": "clips/mix-mood-true.mp3",
+  "picture": "pictures/mix-mood-true.png",
+  "what": "No extra effects. Distance and wind do the work.",
+  "good": "Natural, and keeps the quiet moments.",
+  "weak": "The far cliff hit is modest.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits. Surrounding sea, On deck and True to life are the same sound. It is our starting point for all three questions.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 5.2 s for 20 s in this test, about 26 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.63,
+  "recommended": true,
+  "reason": "You asked for a natural sound with no effects.",
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "mood",
+  "option": "B",
+  "name": "Filmic",
+  "file": "clips/mix-mood-filmic.mp3",
+  "picture": "pictures/mix-mood-filmic.png",
+  "what": "More deep sound, bigger cliff, longer echo, and a short dip just before the big hits.",
+  "good": "Big and dramatic.",
+  "weak": "Less natural. The levels are more even.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 5.2 s for 20 s in this test, about 26 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -7.33,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ },
+ {
+  "group": "mood",
+  "option": "C",
+  "name": "Close and frightening",
+  "file": "clips/mix-mood-close.mp3",
+  "picture": "pictures/mix-mood-close.png",
+  "what": "Hull, wires, groans and engine come forward. The far world falls back. Quiet just before a hit.",
+  "good": "Tense and near.",
+  "weak": "Can be tiring over 10 minutes.",
+  "made": "Full mix of the B layers. Live sounds fill the gaps where no recording fits.",
+  "uses": {
+   "sea": "B, recordings 544119, 426075, 42798, 413326, 435668. Nothing made live.",
+   "break": "B, recordings 413326, 376794, 426075, 11505, 384359. Nothing made live.",
+   "hull": "B, recordings 205615, 384360, 226381, 384359, 381418, 11505, 435668. Made live: ring of the steel in the bow slam, drips, ring of the steel in the side slap.",
+   "cliff": "B, recordings 384359, 193783, 376794, 413326, 11505, 449883. Made live: quiet thump and crack.",
+   "wind": "B, recordings 876000, 463373, 360633, 117610, 451958. Made live: singing wires.",
+   "rain": "B, recordings 572429, 693095, 866354. Made live: rain on steel, rain on the hood, water running off, rain on sea.",
+   "boat": "B, recordings 35499, 74915, 269061, 61685, 145721, 438439, 474897. Made live: propeller, propeller thrash, exhaust, hull groan.",
+   "birds": "B, gulls only. The fulmars are left out until there is a real recording, and they would be hard to hear 350 m away.",
+   "thunder": "B, recordings 367702. Made live: low far roll. It starts at 15.2 s.",
+   "light": "Not used. The lamp room is too far away to hear."
+  },
+  "cost": "Placing 101 sounds took 5.1 s for 20 s in this test, about 25 % of one processor core.",
+  "loudness": -24.01,
+  "peak": -5.85,
+  "recommended": false,
+  "recordings": [
+   {
+    "id": "544119",
+    "title": "atlantic storm.wav",
+    "author": "bruno.auzet",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/544119/"
+   },
+   {
+    "id": "426075",
+    "title": "Big waves breaking and splashing against groyne",
+    "author": "chris_dagorne",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/chris_dagorne/sounds/426075/"
+   },
+   {
+    "id": "42798",
+    "title": "On deck a Ferry.wav",
+    "author": "inchadney",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/inchadney/sounds/42798/"
+   },
+   {
+    "id": "413326",
+    "title": "Waves crashing close-up with sea foam",
+    "author": "flood-mix",
+    "licence": "CC BY 3.0",
+    "url": "https://freesound.org/people/flood-mix/sounds/413326/"
+   },
+   {
+    "id": "435668",
+    "title": "Ocean waves hitting bow of moving boat.",
+    "author": "byjoshberry",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/byjoshberry/sounds/435668/"
+   },
+   {
+    "id": "376794",
+    "title": "Crashing Waves into Rocks 3",
+    "author": "amholma",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/amholma/sounds/376794/"
+   },
+   {
+    "id": "11505",
+    "title": "wavesound.wav",
+    "author": "transitking",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/transitking/sounds/11505/"
+   },
+   {
+    "id": "384359",
+    "title": "Waves Crashing Against Wall/Breakwater.wav",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384359/"
+   },
+   {
+    "id": "205615",
+    "title": "heavy steel noise 130903_00.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/205615/"
+   },
+   {
+    "id": "384360",
+    "title": "Waves Crashing Against Wall/Break Water 2",
+    "author": "Ali_6868",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384360/"
+   },
+   {
+    "id": "226381",
+    "title": "Throwing a bucket of water",
+    "author": "eddybennet",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/eddybennet/sounds/226381/"
+   },
+   {
+    "id": "381418",
+    "title": "Water Through Drain (With Reverb).wav",
+    "author": "clif_creates",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/cliftonmcarlson/sounds/381418/"
+   },
+   {
+    "id": "193783",
+    "title": "Waves crashing in tunnel",
+    "author": "jhumbucker",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/jhumbucker/sounds/193783/"
+   },
+   {
+    "id": "449883",
+    "title": "Wave1.wav",
+    "author": "Snapturtle",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Snapturtle/sounds/449883/"
+   },
+   {
+    "id": "876000",
+    "title": "Storm_Boelo_Heavy_Wind_Gusts_3",
+    "author": "SignatureSoundsOrg",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/876000/"
+   },
+   {
+    "id": "463373",
+    "title": "Storm wind whistling through harbour boat masts.wav",
+    "author": "dangale",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/dangale/sounds/463373/"
+   },
+   {
+    "id": "360633",
+    "title": "Stronger wind at a marina, rattling at masts and rigging of the yachts.",
+    "author": "Pfannkuchn",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Pfannkuchn/sounds/360633/"
+   },
+   {
+    "id": "117610",
+    "title": "wind_howl2_mono.wav",
+    "author": "swiftoid",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/swiftoid/sounds/117610/"
+   },
+   {
+    "id": "451958",
+    "title": "flag flaps back and forth between 2 flags in high wind on mountain good crisp fabric detail.flac",
+    "author": "kyles",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/451958/"
+   },
+   {
+    "id": "572429",
+    "title": "180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac",
+    "author": "TRP",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/TRP/sounds/572429/"
+   },
+   {
+    "id": "693095",
+    "title": "big rain on the metal roof",
+    "author": "musmaster",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/musmaster/sounds/693095/"
+   },
+   {
+    "id": "866354",
+    "title": "Heavy Rain on Window",
+    "author": "BeaconStudio",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/866354/"
+   },
+   {
+    "id": "35499",
+    "title": "Diesel motor on Fishing Boat.MP3",
+    "author": "Bansemer",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Bansemer/sounds/35499/"
+   },
+   {
+    "id": "74915",
+    "title": "ferry engine room2.wav",
+    "author": "mrmayo",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/mrmayo/sounds/74915/"
+   },
+   {
+    "id": "269061",
+    "title": "Moored Boat Metal Grinding, Groaning & Creaking",
+    "author": "nebulousflynn",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/nebulousflynn/sounds/269061/"
+   },
+   {
+    "id": "61685",
+    "title": "Anchor Chain.wav",
+    "author": "Benboncan",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/Benboncan/sounds/61685/"
+   },
+   {
+    "id": "145721",
+    "title": "Mooring Rope.wav",
+    "author": "Rmutt",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+   },
+   {
+    "id": "438439",
+    "title": "G31-01-Metal Rattling Door.wav",
+    "author": "craigsmith",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/438439/"
+   },
+   {
+    "id": "474897",
+    "title": "Windscreen Wipers #2.m4a",
+    "author": "guyburns",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/guyburns/sounds/474897/"
+   },
+   {
+    "id": "538016",
+    "title": "Herring Gull 1.wav",
+    "author": "Canardo55",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/Canardo55/sounds/538016/"
+   },
+   {
+    "id": "623933",
+    "title": "Gull at the coast 824AM 210303_0264.wav",
+    "author": "klankbeeld",
+    "licence": "CC BY 4.0",
+    "url": "https://freesound.org/people/klankbeeld/sounds/623933/"
+   },
+   {
+    "id": "367702",
+    "title": "THUNDER long rumbling - no Rain - 4-CHANNEL-44kHz.wav",
+    "author": "BlueDelta",
+    "licence": "CC0 1.0",
+    "url": "https://freesound.org/people/BlueDelta/sounds/367702/"
+   }
+  ]
+ }
+]

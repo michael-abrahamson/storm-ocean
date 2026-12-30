@@ -1,0 +1,636 @@
+{
+ "adapter": {
+  "vendor": "nvidia",
+  "architecture": "lovelace",
+  "device": "0x28a1",
+  "description": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "D3D12 driver version 32.0.16.2147",
+  "backend": "D3D12",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+ },
+ "adapterProof": "WebGPU reports the NVIDIA GeForce RTX 4050 Laptop GPU, and nvidia-smi showed that card going from idle to full load during the runs.",
+ "how": "Each run: 200 warm-up frames, then 400 measured frames, sent back to back. Three runs in a different order each time. Numbers are the middle value of the three runs. p95 means 95 in 100 frames were faster.",
+ "whatCounts": "cloudMs is everything the clouds need: sky, cloud shadow, reflection sky and helper steps. totalMs also has the simple test sea. passMs are middle values for each step.",
+ "cardState": {
+  "before": "NVIDIA GeForce RTX 4050 Laptop GPU, P8, 210 MHz, 405 MHz, 3.49 W, 4 %, 43.98, 1131 MiB",
+  "after": "NVIDIA GeForce RTX 4050 Laptop GPU, P0, 2490 MHz, 8001 MHz, 96.10 W, 75 %, 85.72, 1422 MiB",
+  "duringRuns": "P0 (full speed), 2490 to 2520 MHz core, 8001 MHz memory"
+ },
+ "limits": [
+  "Measured alone at full clock speed. Inside the full scene the card may run slower, so times may rise.",
+  "Windows and other open programs still used the card a little (4 percent when idle).",
+  "Memory is an estimate added up from texture sizes. Method A counts an uncompressed 8192 x 1536 half sky and its frozen shadow picture. A compressed photo would be about 4 times smaller.",
+  "Method B draws its sheets at full size and was not tuned for speed."
+ ],
+ "methods": [
+  {
+   "method": "A",
+   "name": "Sky photo, frozen",
+   "sizes": {
+    "1920x1080": {
+     "cloudMs": 0.066,
+     "cloudP95": 0.066,
+     "totalMs": 0.443,
+     "p95": 0.458,
+     "passMs": {
+      "sky": 0.066,
+      "sea": 0.378
+     },
+     "memoryMB": 98,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 0.065,
+       "totalMs": 0.44,
+       "p95": 0.455,
+       "wallMsPerFrame": 1.048
+      },
+      {
+       "run": 2,
+       "cloudMs": 0.066,
+       "totalMs": 0.444,
+       "p95": 0.458,
+       "wallMsPerFrame": 0.564
+      },
+      {
+       "run": 3,
+       "cloudMs": 0.066,
+       "totalMs": 0.443,
+       "p95": 0.458,
+       "wallMsPerFrame": 1.161
+      }
+     ]
+    },
+    "3440x1440": {
+     "cloudMs": 0.165,
+     "cloudP95": 0.165,
+     "totalMs": 0.947,
+     "p95": 0.976,
+     "passMs": {
+      "sky": 0.165,
+      "sea": 0.782
+     },
+     "memoryMB": 98,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 0.164,
+       "totalMs": 0.941,
+       "p95": 0.971,
+       "wallMsPerFrame": 1.232
+      },
+      {
+       "run": 2,
+       "cloudMs": 0.165,
+       "totalMs": 0.947,
+       "p95": 0.977,
+       "wallMsPerFrame": 1.31
+      },
+      {
+       "run": 3,
+       "cloudMs": 0.165,
+       "totalMs": 0.948,
+       "p95": 0.976,
+       "wallMsPerFrame": 1.251
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "B",
+   "name": "Moving cloud sheets",
+   "sizes": {
+    "1920x1080": {
+     "cloudMs": 0.923,
+     "cloudP95": 0.943,
+     "totalMs": 1.221,
+     "p95": 1.251,
+     "passMs": {
+      "bake": 0.059,
+      "shadow": 0.02,
+      "pano": 0.01,
+      "sheets": 0.529,
+      "sky": 0.302,
+      "sea": 0.278
+     },
+     "memoryMB": 56.3,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 0.918,
+       "totalMs": 1.213,
+       "p95": 1.244,
+       "wallMsPerFrame": 1.418
+      },
+      {
+       "run": 2,
+       "cloudMs": 0.923,
+       "totalMs": 1.221,
+       "p95": 1.251,
+       "wallMsPerFrame": 1.521
+      },
+      {
+       "run": 3,
+       "cloudMs": 0.923,
+       "totalMs": 1.221,
+       "p95": 1.253,
+       "wallMsPerFrame": 1.373
+      }
+     ]
+    },
+    "3440x1440": {
+     "cloudMs": 2.058,
+     "cloudP95": 2.248,
+     "totalMs": 2.633,
+     "p95": 2.822,
+     "passMs": {
+      "bake": 0.059,
+      "shadow": 0.017,
+      "pano": 0.009,
+      "sheets": 1.253,
+      "sky": 0.716,
+      "sea": 0.55
+     },
+     "memoryMB": 78.2,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 2.049,
+       "totalMs": 2.622,
+       "p95": 2.812,
+       "wallMsPerFrame": 2.688
+      },
+      {
+       "run": 2,
+       "cloudMs": 2.058,
+       "totalMs": 2.633,
+       "p95": 2.822,
+       "wallMsPerFrame": 2.698
+      },
+      {
+       "run": 3,
+       "cloudMs": 2.059,
+       "totalMs": 2.635,
+       "p95": 2.83,
+       "wallMsPerFrame": 2.704
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "C",
+   "name": "Volumetric clouds",
+   "sizes": {
+    "1920x1080": {
+     "cloudMs": 0.867,
+     "cloudP95": 0.888,
+     "totalMs": 1.147,
+     "p95": 1.172,
+     "passMs": {
+      "shadow": 0.072,
+      "pano": 0.051,
+      "trace": 0.4,
+      "resolve": 0.047,
+      "sky": 0.296,
+      "sea": 0.273
+     },
+     "memoryMB": 28.5,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 0.862,
+       "totalMs": 1.141,
+       "p95": 1.167,
+       "wallMsPerFrame": 1.289
+      },
+      {
+       "run": 2,
+       "cloudMs": 0.867,
+       "totalMs": 1.147,
+       "p95": 1.172,
+       "wallMsPerFrame": 1.282
+      },
+      {
+       "run": 3,
+       "cloudMs": 0.868,
+       "totalMs": 1.148,
+       "p95": 1.175,
+       "wallMsPerFrame": 1.387
+      }
+     ]
+    },
+    "3440x1440": {
+     "cloudMs": 1.852,
+     "cloudP95": 2.05,
+     "totalMs": 2.426,
+     "p95": 2.627,
+     "passMs": {
+      "shadow": 0.075,
+      "pano": 0.054,
+      "trace": 0.873,
+      "resolve": 0.147,
+      "sky": 0.699,
+      "sea": 0.551
+     },
+     "memoryMB": 41.6,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 1.849,
+       "totalMs": 2.424,
+       "p95": 2.612,
+       "wallMsPerFrame": 2.48
+      },
+      {
+       "run": 2,
+       "cloudMs": 1.852,
+       "totalMs": 2.426,
+       "p95": 2.632,
+       "wallMsPerFrame": 2.485
+      },
+      {
+       "run": 3,
+       "cloudMs": 1.852,
+       "totalMs": 2.427,
+       "p95": 2.627,
+       "wallMsPerFrame": 2.49
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "D",
+   "name": "Mixed",
+   "sizes": {
+    "1920x1080": {
+     "cloudMs": 1.004,
+     "cloudP95": 1.049,
+     "totalMs": 1.291,
+     "p95": 1.347,
+     "passMs": {
+      "bake": 0.059,
+      "shadow": 0.02,
+      "pano": 0.01,
+      "trace": 0.336,
+      "resolve": 0.052,
+      "sheets": 0.208,
+      "sky": 0.313,
+      "sea": 0.278
+     },
+     "memoryMB": 65.7,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 1.002,
+       "totalMs": 1.291,
+       "p95": 1.407,
+       "wallMsPerFrame": 1.394
+      },
+      {
+       "run": 2,
+       "cloudMs": 1.004,
+       "totalMs": 1.292,
+       "p95": 1.347,
+       "wallMsPerFrame": 1.421
+      },
+      {
+       "run": 3,
+       "cloudMs": 1.004,
+       "totalMs": 1.291,
+       "p95": 1.334,
+       "wallMsPerFrame": 1.577
+      }
+     ]
+    },
+    "3440x1440": {
+     "cloudMs": 2.141,
+     "cloudP95": 2.38,
+     "totalMs": 2.719,
+     "p95": 2.955,
+     "passMs": {
+      "bake": 0.059,
+      "shadow": 0.017,
+      "pano": 0.009,
+      "trace": 0.732,
+      "resolve": 0.145,
+      "sheets": 0.424,
+      "sky": 0.744,
+      "sea": 0.55
+     },
+     "memoryMB": 100.7,
+     "framesPerRun": [
+      400,
+      400,
+      400
+     ],
+     "runs": [
+      {
+       "run": 1,
+       "cloudMs": 2.14,
+       "totalMs": 2.719,
+       "p95": 2.961,
+       "wallMsPerFrame": 2.787
+      },
+      {
+       "run": 2,
+       "cloudMs": 2.141,
+       "totalMs": 2.718,
+       "p95": 2.955,
+       "wallMsPerFrame": 2.779
+      },
+      {
+       "run": 3,
+       "cloudMs": 2.142,
+       "totalMs": 2.722,
+       "p95": 2.929,
+       "wallMsPerFrame": 2.793
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "otherMoments": {
+  "how": "B, C and D at 1920x1080, one run of 300 frames each, at five moments of the storm, with a still camera and with a rolling, turning camera.",
+  "rows": [
+   {
+    "time": 100,
+    "cameraMoves": false,
+    "method": "B",
+    "cloudMs": 0.955,
+    "cloudP95": 1.03,
+    "totalMs": 1.353
+   },
+   {
+    "time": 100,
+    "cameraMoves": false,
+    "method": "C",
+    "cloudMs": 0.923,
+    "cloudP95": 0.949,
+    "totalMs": 1.304
+   },
+   {
+    "time": 100,
+    "cameraMoves": false,
+    "method": "D",
+    "cloudMs": 1.044,
+    "cloudP95": 1.206,
+    "totalMs": 1.439
+   },
+   {
+    "time": 100,
+    "cameraMoves": true,
+    "method": "B",
+    "cloudMs": 0.968,
+    "cloudP95": 1.036,
+    "totalMs": 1.35
+   },
+   {
+    "time": 100,
+    "cameraMoves": true,
+    "method": "C",
+    "cloudMs": 0.931,
+    "cloudP95": 0.996,
+    "totalMs": 1.302
+   },
+   {
+    "time": 100,
+    "cameraMoves": true,
+    "method": "D",
+    "cloudMs": 1.053,
+    "cloudP95": 1.225,
+    "totalMs": 1.43
+   },
+   {
+    "time": 240,
+    "cameraMoves": false,
+    "method": "B",
+    "cloudMs": 0.971,
+    "cloudP95": 1.017,
+    "totalMs": 1.366
+   },
+   {
+    "time": 240,
+    "cameraMoves": false,
+    "method": "C",
+    "cloudMs": 0.916,
+    "cloudP95": 0.939,
+    "totalMs": 1.296
+   },
+   {
+    "time": 240,
+    "cameraMoves": false,
+    "method": "D",
+    "cloudMs": 1.042,
+    "cloudP95": 1.082,
+    "totalMs": 1.434
+   },
+   {
+    "time": 240,
+    "cameraMoves": true,
+    "method": "B",
+    "cloudMs": 0.978,
+    "cloudP95": 1.055,
+    "totalMs": 1.361
+   },
+   {
+    "time": 240,
+    "cameraMoves": true,
+    "method": "C",
+    "cloudMs": 0.929,
+    "cloudP95": 0.987,
+    "totalMs": 1.302
+   },
+   {
+    "time": 240,
+    "cameraMoves": true,
+    "method": "D",
+    "cloudMs": 1.063,
+    "cloudP95": 1.142,
+    "totalMs": 1.442
+   },
+   {
+    "time": 310,
+    "cameraMoves": false,
+    "method": "B",
+    "cloudMs": 0.951,
+    "cloudP95": 0.993,
+    "totalMs": 1.321
+   },
+   {
+    "time": 310,
+    "cameraMoves": false,
+    "method": "C",
+    "cloudMs": 0.923,
+    "cloudP95": 0.945,
+    "totalMs": 1.275
+   },
+   {
+    "time": 310,
+    "cameraMoves": false,
+    "method": "D",
+    "cloudMs": 1.019,
+    "cloudP95": 1.068,
+    "totalMs": 1.384
+   },
+   {
+    "time": 310,
+    "cameraMoves": true,
+    "method": "B",
+    "cloudMs": 0.973,
+    "cloudP95": 1.025,
+    "totalMs": 1.316
+   },
+   {
+    "time": 310,
+    "cameraMoves": true,
+    "method": "C",
+    "cloudMs": 0.938,
+    "cloudP95": 0.982,
+    "totalMs": 1.272
+   },
+   {
+    "time": 310,
+    "cameraMoves": true,
+    "method": "D",
+    "cloudMs": 1.04,
+    "cloudP95": 1.098,
+    "totalMs": 1.383
+   },
+   {
+    "time": 450,
+    "cameraMoves": false,
+    "method": "B",
+    "cloudMs": 0.999,
+    "cloudP95": 1.047,
+    "totalMs": 1.375
+   },
+   {
+    "time": 450,
+    "cameraMoves": false,
+    "method": "C",
+    "cloudMs": 0.903,
+    "cloudP95": 0.935,
+    "totalMs": 1.263
+   },
+   {
+    "time": 450,
+    "cameraMoves": false,
+    "method": "D",
+    "cloudMs": 1.064,
+    "cloudP95": 1.127,
+    "totalMs": 1.435
+   },
+   {
+    "time": 450,
+    "cameraMoves": true,
+    "method": "B",
+    "cloudMs": 1.029,
+    "cloudP95": 1.104,
+    "totalMs": 1.372
+   },
+   {
+    "time": 450,
+    "cameraMoves": true,
+    "method": "C",
+    "cloudMs": 0.925,
+    "cloudP95": 0.965,
+    "totalMs": 1.261
+   },
+   {
+    "time": 450,
+    "cameraMoves": true,
+    "method": "D",
+    "cloudMs": 1.094,
+    "cloudP95": 1.183,
+    "totalMs": 1.435
+   },
+   {
+    "time": 560,
+    "cameraMoves": false,
+    "method": "B",
+    "cloudMs": 0.933,
+    "cloudP95": 0.98,
+    "totalMs": 1.306
+   },
+   {
+    "time": 560,
+    "cameraMoves": false,
+    "method": "C",
+    "cloudMs": 0.942,
+    "cloudP95": 0.968,
+    "totalMs": 1.297
+   },
+   {
+    "time": 560,
+    "cameraMoves": false,
+    "method": "D",
+    "cloudMs": 1.077,
+    "cloudP95": 1.252,
+    "totalMs": 1.443
+   },
+   {
+    "time": 560,
+    "cameraMoves": true,
+    "method": "B",
+    "cloudMs": 0.916,
+    "cloudP95": 1.002,
+    "totalMs": 1.297
+   },
+   {
+    "time": 560,
+    "cameraMoves": true,
+    "method": "C",
+    "cloudMs": 0.93,
+    "cloudP95": 0.991,
+    "totalMs": 1.291
+   },
+   {
+    "time": 560,
+    "cameraMoves": true,
+    "method": "D",
+    "cloudMs": 1.05,
+    "cloudP95": 1.163,
+    "totalMs": 1.42
+   }
+  ]
+ }
+}

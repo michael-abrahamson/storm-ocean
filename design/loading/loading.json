@@ -1,0 +1,32 @@
+[
+ {
+  "letter": "A",
+  "name": "Lighthouse",
+  "seen": "Black. Lighthouse beams sweep up from behind the big wave. Each pass leaves a little more of the first picture lit: the crest, the sea, then the trawler. The lighthouse itself stays hidden, because the opening saves it for later.",
+  "good": "It feels like the film has already started. The end is the first picture itself, so there is no jump.",
+  "bad": "It shows progress only roughly, one step per sweep. The words give the exact amount. The boat is seen before the opening starts.",
+  "cost": "Medium. It needs a stored picture that matches the live first frame exactly, waves included.",
+  "sizeKB": 21.3,
+  "firstPaintMs": 120
+ },
+ {
+  "letter": "B",
+  "name": "Sea chart",
+  "seen": "A night chart of our own coast, drawn from map A. The boat's red track runs to the start point, past a mark for files and a mark for textures.",
+  "good": "It shows progress most clearly. It also shows where you are before you steer. No matching picture is needed.",
+  "bad": "It is a different world from the storm, so the change to the scene is the biggest. It also gives away where the lighthouse is.",
+  "cost": "Low. All drawn from the map numbers, so it changes if the map changes.",
+  "sizeKB": 26.9,
+  "firstPaintMs": 116
+ },
+ {
+  "letter": "C",
+  "name": "Out of the dark",
+  "seen": "Black, faint rain and one masthead lamp. The boat, the water and the wave slowly come up out of the dark.",
+  "good": "The quietest and most real. The fade into the scene is almost invisible.",
+  "bad": "Chrome blocks sound until you press a key, so it starts silent. One early press turns on the rain, and a second press starts the scene. Early on there is little to see.",
+  "cost": "Medium. It needs the same matching picture as A.",
+  "sizeKB": 18.8,
+  "firstPaintMs": 124
+ }
+]

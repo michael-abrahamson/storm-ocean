@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Risk test c: lighthouse beam in mist (throwaway)</title><body style="background:#000">
+<script type="module">
+import {dev,errors,B,X,SU,RT,tex,buf,mod,comp,bind,sampler,v3,mul,view,persp,bearing,rad,NOISE,TONE,FULL,pipe,tonePass,done} from './lib.js';
+// World as in the map: x east, y up, z minus north. Lamp at [-380, 48, -195].
+const LAMP=[-380,48,-195],SIG=3.912/1500,ROT=20;   // 1.5 km visibility; one turn in 20 s (four beams)
+const COM=TONE+/* wgsl */`
+struct Us{vp:mat4x4f,right:vec4f,up:vec4f,fwd:vec4f,cam:vec4f,res:vec4f,moon:vec4f,lamp:vec4f,beam:vec4f,sm:array<mat4x4f,4>,misc:vec4f};
+@group(0) @binding(0) var<uniform> U:Us;const PI=3.14159265;
+fn sky(d:vec3f)->vec3f{let y=max(d.y,0.0);let c=dot(d,U.moon.xyz);return vec3f(.0050,.0055,.0060)+vec3f(.012,.0125,.013)*exp(-y*6.0)+vec3f(1.0,.985,.95)*.006*hg(c,.78);}
+// brightness across the beam (angle up and down): sharp above, long and soft below
+fn prof(el:f32)->f32{let up=1.0-smoothstep(.004,.030,el);let e=min(el,0.0);return up*(.25*exp(e/.45)+.75*exp(e/${(8.5*rad).toFixed(4)}));}
+fn mist(p:vec3f,tN:texture_3d<f32>,s:sampler)->f32{let q=p-vec3f(U.misc.x*9.0,0.0,-U.misc.x*5.0);let a=textureSampleLevel(tN,s,q/260.0,0.0).r;let b=textureSampleLevel(tN,s,q/71.0,0.0).g;return (.35+1.3*a*(.55+.9*b))*(.55+.75*exp(-max(p.y,0.0)/45.0));}
+`;
+const MESH=COM+/* wgsl */`
+struct V{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) n:vec3f,@location(2) c:vec3f};
+@group(0) @binding(1) var tS:texture_depth_2d_array;@group(0) @binding(2) var sc:sampler_comparison;
+@vertex fn vs(@location(0) p:vec3f,@location(1) n:vec3f,@location(2) c:vec3f)->V{return V(U.vp*vec4f(p,1),p,n,c);}
+@fragment fn fs(v:V)->@location(0) vec4f{let n=normalize(v.n);let dv=v.w-U.cam.xyz;let dist=length(dv);let d=dv/dist;var col=v.c*(vec3f(.0045,.0048,.0052)*(.7+.3*n.y)+vec3f(.09,.089,.086)*max(dot(n,U.moon.xyz),0.0)/PI);
+ let e=v.w-U.lamp.xyz;let r=length(e);let el=atan2(e.y,length(e.xz));
+ for(var i=0;i<4;i++){let a=U.beam.x+f32(i)*PI*.5;let h=vec2f(sin(a),-cos(a));let s=dot(e.xz,h);if(s<1.0){continue;}let o=dot(e.xz,vec2f(-h.y,h.x))/(.5+s*U.beam.y);let k=exp(-o*o);if(k<.002){continue;}
+  let q=U.sm[i]*vec4f(v.w,1);let uv=q.xy/q.w*vec2f(.5,-.5)+.5;let sh=textureSampleCompareLevel(tS,sc,uv,i,q.z/q.w+.0008);
+  col+=v.c*vec3f(1,.985,.95)*k*prof(el)*U.beam.z*exp(-U.misc.y*r)/(r*r)*(max(dot(n,-e/r),0.0)*.9+.1)*sh/PI;}
+ let air=1.0-exp(-dist*U.misc.y);return vec4f(mix(col,sky(normalize(vec3f(d.x,.02,d.z)))*.85,air),1);}
+@fragment fn skyfs(@builtin(position) p:vec4f)->@location(0) vec4f{let n=vec2f(p.x/U.res.x*2.0-1.0,1.0-p.y/U.res.y*2.0);let d=normalize(U.fwd.xyz+U.right.xyz*n.x*U.res.z+U.up.xyz*n.y*U.res.w);return vec4f(sky(vec3f(d.x,max(d.y,.02),d.z)),1);}`;
+const SHV=`struct A{m:mat4x4f};@group(0) @binding(0) var<uniform> S:A;@vertex fn vs(@location(0) p:vec3f)->@builtin(position) vec4f{return S.m*vec4f(p,1);}`;
+const DOWN=/* wgsl */`@group(0) @binding(0) var z:texture_depth_2d;@group(0) @binding(1) var o:texture_storage_2d<r32float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy)*2;var a=0.0;var b=9.0;for(var i=0;i<4;i++){let v=textureLoad(z,p+vec2i(i&1,i>>1),0);a=max(a,v);b=min(b,v);}
+ textureStore(o,id.xy,vec4f(select(a,b,((id.x+id.y)&1u)==1u),0,0,0));}`; // every second small pixel keeps the near side, the others the far side
+const MARCH=COM+/* wgsl */`
+@group(0) @binding(1) var tS:texture_depth_2d_array;@group(0) @binding(2) var sc:sampler_comparison;@group(0) @binding(3) var tN:texture_3d<f32>;@group(0) @binding(4) var sr:sampler;@group(0) @binding(5) var tZ:texture_2d<f32>;@group(0) @binding(6) var o:texture_storage_2d<rgba16float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let hr=ceil(U.res.xy*.5);let uv=(vec2f(id.xy)+.5)/hr;let n=vec2f(uv.x*2.0-1.0,1.0-uv.y*2.0);let f=U.fwd.xyz+U.right.xyz*n.x*U.res.z+U.up.xyz*n.y*U.res.w;let lf=length(f);let d=f/lf;
+ let z=textureLoad(tZ,vec2i(id.xy),0).r;let tmax=min(U.cam.w/max(z,1e-6)*lf,2500.0);let j=fract(ign(vec2f(id.xy))+U.misc.w*.618034);
+ let ro=U.cam.xyz-U.lamp.xyz;let sg=U.misc.y;var L=0.0;
+ for(var i=0;i<4;i++){let a=U.beam.x+f32(i)*PI*.5;let h=vec2f(sin(a),-cos(a));let nn=vec2f(-h.y,h.x);
+  // the view line cuts a flat wedge |side| < 2.2*(half width + spread*along): solve the two edges, march only between them
+  let s0=dot(ro.xz,h);let s1=dot(d.xz,h);let o0=dot(ro.xz,nn);let o1=dot(d.xz,nn);var t0=0.5;var t1=tmax;
+  for(var k=0;k<3;k++){var A:f32;var Q:f32;if(k==0){A=s0-1.0;Q=s1;}else{let g=select(-1.0,1.0,k==1);let w=2.2;A=w*(.5+s0*U.beam.y)+g*o0;Q=w*s1*U.beam.y+g*o1;}
+   if(abs(Q)<1e-6){if(A<0.0){t1=-1.0;}}else{let x=-A/Q;if(Q>0.0){t0=max(t0,x);}else{t1=min(t1,x);}}}
+  if(t1<=t0){continue;}let ns=clamp(ceil((t1-t0)/5.0),6.0,U.misc.z);
+  // samples closer together near the lamp, where the light is strongest
+  let tc=clamp(-dot(ro,d),t0,t1);let D=max(length(ro+d*tc),2.0);let a0=atan((t0-tc)/D);let a1=atan((t1-tc)/D);
+  for(var k=0.0;k<ns;k+=1.0){let an=mix(a0,a1,(k+j)/ns);let t=tc+D*tan(an);let e=ro+d*t;let r2=dot(e,e);let r=sqrt(r2);let wt=(a1-a0)/ns*(D*D+(t-tc)*(t-tc))/D;
+   let s=dot(e.xz,h);let q=dot(e.xz,nn)/(.5+s*U.beam.y);let pr=exp(-q*q)*prof(atan2(e.y,max(s,.1)));if(pr<1e-4){continue;}
+   let P=e+U.lamp.xyz;let m=U.sm[i]*vec4f(P,1);let sh=textureSampleCompareLevel(tS,sc,m.xy/m.w*vec2f(.5,-.5)+.5,i,m.z/m.w);if(sh<=0.0){continue;}
+   let c=dot(e/r,-d);let ph=.75*hg(c,.72)+.25*hg(c,-.1);L+=wt*pr*sh*mist(P,tN,sr)*sg*ph*exp(-sg*(r+t))/r2;}}
+ textureStore(o,id.xy,vec4f(vec3f(1,.985,.95)*L*U.beam.z,1));}`;
+const UPS=COM+/* wgsl */`
+@group(0) @binding(1) var tV:texture_2d<f32>;@group(0) @binding(2) var tZ:texture_2d<f32>;@group(0) @binding(3) var z:texture_depth_2d;
+// brings the half-size mist back to full size, using only samples at the same distance
+@fragment fn up(@builtin(position) p:vec4f)->@location(0) vec4f{let zf=textureLoad(z,vec2i(p.xy),0);let q=p.xy*.5-.5;let b=vec2i(floor(q));let mx=vec2i(textureDimensions(tV))-1;let lf=U.cam.w/max(zf,1e-5);var s=vec3f(0);var w=1e-6;
+ for(var y=-1;y<=2;y++){for(var x=-1;x<=2;x++){let c=clamp(b+vec2i(x,y),vec2i(0),mx);let zl=U.cam.w/max(textureLoad(tZ,c,0).r,1e-5);let g=vec2f(b+vec2i(x,y))-q;let k=exp(-dot(g,g)*.7)*max(exp(-abs(zl-lf)/(lf*.04+.05)),1e-4);s+=textureLoad(tV,c,0).rgb*k;w+=k;}}return vec4f(s/w,1);}`;
+// ---------- simple shapes: tower, headland, a mast and hull shape in front of the beam, a sea floor
+const vs=[],ix=[];function box(c,h,col,rot=0){const cs=Math.cos(rot),sn=Math.sin(rot);for(const [ax,s] of [[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]]){const n=[0,0,0];n[ax]=s;const u=[0,0,0],v=[0,0,0];u[(ax+1)%3]=1;v[(ax+2)%3]=1;const b=vs.length/9;for(const [a,d] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const p=[0,1,2].map(i=>(n[i]+u[i]*a+v[i]*d)*h[i]);const R=q=>[q[0]*cs-q[2]*sn,q[1],q[0]*sn+q[2]*cs];const P=R(p),M=R(n);vs.push(P[0]+c[0],P[1]+c[1],P[2]+c[2],...M,...col);}ix.push(b,b+1,b+2,b,b+2,b+3);}}
+const W=[.45,.45,.43],K=[.10,.10,.095],H=[.10,.17,.28];
+for(let i=0;i<6;i++)box([LAMP[0],25+3.4*i+1.7,LAMP[2]],[3.2-.18*i,1.7,3.2-.18*i],W,i*.2);box([LAMP[0],45.6,LAMP[2]],[2.6,.25,2.6],W);box([LAMP[0],50.6,LAMP[2]],[1.7,.4,1.7],K);
+{let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<420;i++){const a=r()*6.283,q=Math.sqrt(r())*46;const y=22*(1-.4*q/46)*r();box([LAMP[0]-10+Math.cos(a)*q,y-3,LAMP[2]-22+Math.sin(a)*q],[4+r()*6,4+r()*4,4+r()*6],K,r()*3);}}
+const BP=[-255,0,-70];const bx=(x,y,z,a,b,c,col)=>{const t=.5;box([BP[0]+x*Math.cos(t)-z*Math.sin(t),BP[1]+y,BP[2]+x*Math.sin(t)+z*Math.cos(t)],[a,b,c],col,t);};
+bx(0,1.2,0,11,1.9,3.2,H);bx(9,3.2,0,3,1,2.6,H);bx(-2,5.6,0,2.6,2.6,2.2,W);bx(-2,8.5,0,2.9,.2,2.5,W);bx(-3,12.5,0,.13,4.5,.13,W);bx(-9,6.5,0,.16,4,.16,W);bx(-9,10.3,0,.14,.14,2.4,W);bx(3,7,0,3.2,.09,.09,W);bx(-3,14,0,.08,.08,1.2,W);
+{const b=vs.length/9,S=3000;for(const [x,z] of [[-S,-S],[S,-S],[S,S],[-S,S]])vs.push(x,-1,z,0,1,0,.02,.022,.022);ix.push(b,b+1,b+2,b,b+2,b+3);}
+const vb=buf(vs.length*4,B.VERTEX,new Float32Array(vs)),ib=buf(ix.length*4,B.INDEX,new Uint32Array(ix)),nx=ix.length;
+// ---------- resources
+const ub=buf(464,B.UNIFORM),sbs=[0,1,2,3].map(()=>buf(64,B.UNIFORM));
+const tN=tex('mist noise',[64,64,64],'rgba8unorm',SU,{dimension:'3d'});{const p=comp(NOISE+`@group(0) @binding(0) var o:texture_storage_3d<rgba8unorm,write>;@compute @workgroup_size(4,4,4) fn main(@builtin(global_invocation_id) id:vec3u){let x=(vec3f(id)+.5)/64.0;textureStore(o,id,vec4f(clamp(pfbm(x,4,4,3u)*.9+.5,0.0,1.0),clamp(pfbm(x,6,3,9u)*.9+.5,0.0,1.0),0,1));}`);const e=dev.createCommandEncoder(),q=e.beginComputePass();q.setPipeline(p);q.setBindGroup(0,bind(p,0,{0:tN}));q.dispatchWorkgroups(16,16,16);q.end();dev.queue.submit([e.finish()]);}
+const SMW=256,SMH=1024,tS=tex('beam shadows',[SMW,SMH,4],'depth32float',RT);const sr=sampler('repeat'),sc=dev.createSampler({compare:'greater-equal',magFilter:'linear',minFilter:'linear'});
+const bufs=[{arrayStride:36,attributes:[0,1,2].map(i=>({format:'float32x3',offset:i*12,shaderLocation:i}))}],mm=mod(MESH+FULL.replace('fn vs(','fn vfull(').replace(',1.0,1.0)',',0.0,1.0)'));
+const pMesh=pipe(mm,'fs',['rgba16float'],{buffers:bufs,depth:{format:'depth32float',depthWriteEnabled:true,depthCompare:'greater'}}),pSky=pipe(mm,'skyfs',['rgba16float'],{vs:'vfull',depth:{format:'depth32float',depthWriteEnabled:false,depthCompare:'equal'}});
+const pSh=pipe(SHV,null,[],{buffers:[{arrayStride:36,attributes:[{format:'float32x3',offset:0,shaderLocation:0}]}],depth:{format:'depth32float',depthWriteEnabled:true,depthCompare:'greater'}});
+const pDn=comp(DOWN),pMa=comp(MARCH);const add={srcFactor:'one',dstFactor:'one',operation:'add'};const pUp=pipe(COM.length?UPS+FULL:'','up',[{format:'rgba16float',blend:{color:add,alpha:add}}]);
+const gSh=sbs.map(b=>bind(pSh,0,{0:b}));const vS=tS.createView({dimension:'2d-array'});
+const T={};let R=null,fr=0,G=null;const VW={
+ side:{eye:[-60,9,60],at:[-300,30,-150],az0:148},      // boat between us and the lamp, one beam sweeping past
+ at:{eye:[-226,7,-34],at:[-300,17,-110],az0:134},       // close behind the boat, beam from behind it: the shadow streaks
+ along:{eye:[-250,46,-60],at:[-380,48,-195],az0:132}};  // worst case: looking straight up a beam
+let steps=24;
+T.passes=()=>['shadow maps','plain scene','small depth','beam march','upscale','tone'];
+T.setup=(w,h,v)=>{T.v=VW[v||'side'];fr=0;const hw=Math.ceil(w/2),hh=Math.ceil(h/2);if(!R||R.w!==w||R.h!==h){R?.all.forEach(t=>t.destroy());const c=tex('hdr',[w,h],'rgba16float',RT),z=tex('depth',[w,h],'depth32float',RT),o=tex('out',[w,h],'rgba8unorm',RT),l=tex('half depth',[hw,hh],'r32float',SU),m=tex('half mist',[hw,hh],'rgba16float',SU);R={w,h,hw,hh,c,z,l,m,all:[c,z,o,l,m]};T.out=o;const nb=buf(16,B.UNIFORM);
+  G={mesh:bind(pMesh,0,{0:ub,1:vS,2:sc}),sky:bind(pSky,0,{0:ub}),dn:bind(pDn,0,{0:z,1:l}),ma:bind(pMa,0,{0:ub,1:vS,2:sc,3:tN,4:sr,5:l,6:m}),up:bind(pUp,0,{0:ub,1:m,2:l,3:z})};}};
+let frz=null;window.freeze=a=>{frz=a;};window.setSteps=n=>{steps=n;};
+T.frame=(e,tw,i)=>{const V=T.v,{w,h}=R,t=i/60;const ty=Math.tan(25*rad),tx=ty*w/h,near=.3;const vw=view(V.eye,V.at),vp=mul(persp(tx,ty,near),vw.m);const az=(frz??(V.az0+(t%5-2.5)*(V===VW.along?1:360/ROT)*.6))*rad;const m=bearing(280),mo=[m[0]*Math.cos(20*rad),Math.sin(20*rad),m[2]*Math.cos(20*rad)];
+ const u=new Float32Array(116);u.set(vp,0);u.set(vw.r,16);u.set(vw.u,20);u.set(vw.f,24);u.set([...V.eye,near],28);u.set([w,h,tx,ty],32);u.set(mo,36);u.set(LAMP,40);u.set([az,Math.tan(1.15*rad),2.4e5,0],44);
+ const el=[4,-60];const mid=(el[0]+el[1])/2*rad,hf=(el[0]-el[1])/2*rad;for(let k=0;k<4;k++){const a=az+k*Math.PI/2;const d=[Math.sin(a)*Math.cos(mid),Math.sin(mid),-Math.cos(a)*Math.cos(mid)];const sv=view(LAMP,LAMP.map((x,j)=>x+d[j]));const sm=mul(persp(Math.tan(6*rad),Math.tan(hf),2.4),sv.m);u.set(sm,48+k*16);dev.queue.writeBuffer(sbs[k],0,sm);}
+ u.set([t,SIG,steps,fr%64],112);dev.queue.writeBuffer(ub,0,u);
+ for(let k=0;k<4;k++){const tq=tw(0).timestampWrites;const tt=tq?{timestampWrites:{querySet:tq.querySet,...(k===0?{beginningOfPassWriteIndex:0}:{}),...(k===3?{endOfPassWriteIndex:1}:{})}}:{};if(tq&&k!==0&&k!==3)delete tt.timestampWrites;const p=e.beginRenderPass({colorAttachments:[],depthStencilAttachment:{view:tS.createView({dimension:'2d',baseArrayLayer:k,arrayLayerCount:1}),depthLoadOp:'clear',depthStoreOp:'store',depthClearValue:0},...tt});p.setPipeline(pSh);p.setBindGroup(0,gSh[k]);p.setVertexBuffer(0,vb);p.setIndexBuffer(ib,'uint32');p.drawIndexed(nx-6);p.end();}
+ let p=e.beginRenderPass({colorAttachments:[{view:R.c.createView(),loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:R.z.createView(),depthLoadOp:'clear',depthStoreOp:'store',depthClearValue:0},...tw(1)});p.setPipeline(pMesh);p.setBindGroup(0,G.mesh);p.setVertexBuffer(0,vb);p.setIndexBuffer(ib,'uint32');p.drawIndexed(nx);p.setPipeline(pSky);p.setBindGroup(0,G.sky);p.draw(3);p.end();
+ const g=(pl,b)=>{p.setPipeline(pl);p.setBindGroup(0,b);p.dispatchWorkgroups(Math.ceil(R.hw/8),Math.ceil(R.hh/8));p.end();};p=e.beginComputePass(tw(2));g(pDn,G.dn);p=e.beginComputePass(tw(3));g(pMa,G.ma);
+ p=e.beginRenderPass({colorAttachments:[{view:R.c.createView(),loadOp:'load',storeOp:'store'}],...tw(4)});p.setPipeline(pUp);p.setBindGroup(0,G.up);p.draw(3);p.end();tonePass(e,R.c,T.out,tw(5));fr++;};
+done(T);
+</script></html>

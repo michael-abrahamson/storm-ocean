@@ -1,0 +1,123 @@
+{
+ "recommendation": "C",
+ "clouds": [
+  {
+   "letter": "A",
+   "name": "Sky photo, frozen",
+   "how": "One finished picture of the sky is wrapped around the scene and never changes.",
+   "seen": "Rich, sharp clouds with bright edges, but the clouds stand still while the sea moves.",
+   "good": "Nearly free. The sharpest edges in this test.",
+   "bad": "Frozen. The moon cannot go in and out of cloud, no moonlit patches sweep over the sea, and the storm cannot build over 10 minutes.",
+   "ms": {
+    "1920x1080": 0.066,
+    "3440x1440": 0.165,
+    "worst5percent1080p": 0.066,
+    "worst5percent1440p": 0.165
+   },
+   "cost": "Very low speed cost, about 98 MB of card memory unpacked",
+   "needs": "A free night sky photo with the right moon. In this test it is our own method C drawn slowly at high quality, not a real photo. Its shadow on the sea is also ours: a real photo has none."
+  },
+  {
+   "letter": "B",
+   "name": "Moving cloud sheets",
+   "how": "Three flat, see-through cloud pictures slide past at different heights and are lit from the moon.",
+   "seen": "Ragged and fast, with good dark patches, but the clouds look like torn paper and turn into thin stripes near the horizon.",
+   "good": "Moves and changes, and casts shadow and reflection from the same clouds.",
+   "bad": "No real thickness. Weakest near the horizon, where we look most. At this moment the clouds partly hide the moon in a different place than in C.",
+   "ms": {
+    "1920x1080": 0.923,
+    "3440x1440": 2.058,
+    "worst5percent1080p": 0.943,
+    "worst5percent1440p": 2.248
+   },
+   "cost": "Low, but not cheaper than C in this test. It was drawn at full size and could be made faster.",
+   "needs": "Our own shader code. No downloads."
+  },
+  {
+   "letter": "C",
+   "name": "Volumetric clouds",
+   "how": "The computer walks through a 3D block of cloud for a small picture, then builds the full picture over several frames.",
+   "seen": "Heavy clouds with dark middles, silver edges near the moon and layers going back to the horizon.",
+   "good": "Best moving picture and real depth. Light changes as clouds pass the moon. Its cost hardly changed at five moments of the storm.",
+   "bad": "A little soft, with faint grain on bright edges near the moon. Fast camera turns may smear.",
+   "ms": {
+    "1920x1080": 0.867,
+    "3440x1440": 1.852,
+    "worst5percent1080p": 0.888,
+    "worst5percent1440p": 2.05
+   },
+   "cost": "Low. 0.903 to 0.942 ms at other moments and with a moving camera (1920x1080). Smallest memory use here, about 29 MB.",
+   "needs": "Our own shader code. No downloads. The boat, cliff and lighthouse must hide clouds cleanly, which was not tested."
+  },
+  {
+   "letter": "D",
+   "name": "Mixed",
+   "how": "Real 3D clouds near the moon and the horizon, flat sheets everywhere else.",
+   "seen": "As good as C near the moon and horizon, with flatter, streaky clouds on the right.",
+   "good": "Keeps the best clouds where the eye goes.",
+   "bad": "In this wide view the two kinds do not match, and you can see where they change. It also costs more than C, because it does both jobs.",
+   "ms": {
+    "1920x1080": 1.004,
+    "3440x1440": 2.141,
+    "worst5percent1080p": 1.049,
+    "worst5percent1440p": 2.38
+   },
+   "cost": "Low, but the slowest of the four",
+   "needs": "Both B and C, plus work to hide the join."
+  }
+ ],
+ "compareWithPhotos": {
+  "rounds": "Several small tuning passes, grouped in three rounds. Every final picture was looked at.",
+  "fixed": [
+   "Round 1: too grey and covered. More gaps, darker middles.",
+   "Round 2: smooth, pillow-like edges. Torn edges added.",
+   "Round 3: glow too wide and sea too bright. Thinner bright edges, darker sea."
+  ],
+  "stillWrong": [
+   "Real thin cloud has finer threads than ours.",
+   "The thin high cloud behind looks a little flaky.",
+   "Real photos show a slight warm ring round the moon. Ours is grey."
+  ]
+ },
+ "existing": [
+  {
+   "name": "three.js r188 SkyMesh",
+   "text": "Its code draws one cloud layer from a repeating flat noise picture, with controls for cover, density, speed, height and scale. It is lit by the sun and has no moon in it, so we could borrow its cheap cloud idea but not use it as it is.",
+   "links": [
+    "https://github.com/mrdoob/three.js/blob/r188/examples/jsm/objects/SkyMesh.js"
+   ]
+  },
+  {
+   "name": "AllWeatherJS",
+   "text": "Its pages describe 3D clouds, moonlight, cloud shadows, sky reflections and showers for three.js with WebGPU, under the MIT licence. It is the closest ready-made choice, but we have not run it, its reflection only covers the sky in view, and its light follows its own sun clock.",
+   "links": [
+    "https://github.com/maxliebscher/AllWeatherJS",
+    "https://github.com/maxliebscher/AllWeatherJS/blob/HEAD/docs/sky.md"
+   ]
+  },
+  {
+   "name": "takram three-clouds",
+   "text": "Its page describes high quality 3D clouds with shadows, light shafts and rebuilding over several frames, under the MIT licence. It says WebGPU is not supported yet, so we can learn from it but not plug it in.",
+   "links": [
+    "https://github.com/takram-design-engineering/three-geospatial/tree/main/packages/clouds"
+   ]
+  }
+ ],
+ "studied": {
+  "note": "The full Nubis slide files were too big for our reader. We read the shorter slide deck and two articles, in summary form.",
+  "read": [
+   "https://www.slideshare.net/guerrillagames/nubis-realtime-volumetric-cloudscapes-in-a-nutshell",
+   "https://www.guerrilla-games.com/read/nubis-evolved",
+   "https://blog.playstation.com/?p=377555"
+  ],
+  "foundNotRead": [
+   "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf",
+   "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf",
+   "https://gdcvault.com/play/1027688/The-Real-Time-Volumetric-Superstorms"
+  ],
+  "usedFromIt": "3D noise cut by finer noise, cheap steps through empty air, a few extra steps towards the moon, and a strong glow when looking towards the light."
+ },
+ "pictures": {
+  "note": "Pictures were drawn at 2228 x 932 and shrunk to 1290 x 540. The films were drawn at 1290 x 540, so they look softer. The films are 6 seconds and do not join up at the ends."
+ }
+}

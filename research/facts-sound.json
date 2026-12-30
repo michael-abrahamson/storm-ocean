@@ -1,0 +1,184 @@
+[
+ {
+  "question": "a. What sets the whistle pitch of a wire in wind?",
+  "answer": "Pitch = Strouhal number x wind speed / wire thickness. The Strouhal number is about 0.2 for a round wire.",
+  "source_title": "Wikipedia: Aeolian sound",
+  "source_url": "https://en.wikipedia.org/wiki/Aeolian_sound",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "a2. What pitch does each wire make at 26 and 34 m/s?",
+  "answer": "Our sum with 0.2: 6 mm 867 and 1133 Hz; 8 mm 650 and 850; 10 mm 520 and 680; 12 mm 433 and 567; 16 mm 325 and 425; 20 mm 260 and 340; 24 mm 217 and 283. A real wire has a rough, twisted surface, so expect a breathy band around the pitch, not a pure note.",
+  "source_title": "Wikipedia: Aeolian sound",
+  "source_url": "https://en.wikipedia.org/wiki/Aeolian_sound",
+  "confidence": "likely"
+ },
+ {
+  "question": "a3. How thick are the wires on a 24 m trawler?",
+  "answer": "Trawl wire: 16 mm on a real 24.95 m steel trawler.",
+  "source_title": "24.95 m steel trawler for sale, built 1990",
+  "source_url": "https://seaboats.net/2495m-fishing-vessel-for-sale-1618463",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "a4. How thick are heavier trawl wires?",
+  "answer": "One maker sells trawl warps from 20 to 44 mm.",
+  "source_title": "Bridon-Bekaert Dyform Starfish",
+  "source_url": "https://ropes.bekaert.com/us/en/home/products/bridon-dyform-starfish-iwrc",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "a5. How thick are the mast stays and aerial wires?",
+  "answer": "GUESS, no source found: stays 12 to 20 mm, aerials and thin lines 4 to 8 mm.",
+  "source_title": null,
+  "source_url": null,
+  "confidence": "guess"
+ },
+ {
+  "question": "a6. How does wind in the wires change as it gets stronger?",
+  "answer": "Fishermen quoted from The Perfect Storm: a scream at force 9, a shriek at force 10, a moan at force 11, and above that something they do not want to hear. Our 26 m/s is force 10 and 34 m/s is force 12 on the Beaufort scale.",
+  "source_title": "Irish Times: A wind like a child at a church organ, 18 August 2000",
+  "source_url": "https://www.irishtimes.com/news/a-wind-like-a-child-at-a-church-organ-1.1259762",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b. What does breaking-wave noise look like, low to high?",
+  "answer": "Measured UNDER water, not in air: level falls 5 to 6 dB for each doubling of pitch, from 100 Hz to about 20 to 25 kHz (Knudsen 1948 and Wenz 1962, quoted in this paper).",
+  "source_title": "Loewen and Melville 1991, J. Acoust. Soc. Am. 90",
+  "source_url": "https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1991_LOEWEN_MELVILLE-JOURNAL_OF_THE_ACOUSTICAL_SOCIETY_OF_AMERICA_vol_90.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b2. Is there a bend in that slope?",
+  "answer": "Yes, between 2000 and 4000 Hz, and wind speed hardly moves it. Measured under water in tropical storms with winds of about 15 to 40 m/s.",
+  "source_title": "Grant Deane, Acoustical Society of America",
+  "source_url": "https://acoustics.org/what-can-we-learn-from-breaking-wave-noise-grant-b-deane",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b3. What pitch does one bubble make?",
+  "answer": "About 3.26 / radius in metres. A bubble of 1 mm radius rings at about 3.3 kHz, 3 mm at 1.1 kHz, 10 mm at 330 Hz (last two are our sums).",
+  "source_title": "Wikipedia: Minnaert resonance",
+  "source_url": "https://en.wikipedia.org/wiki/Minnaert_resonance",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b4. What is the spectrum of a big wave heard in air?",
+  "answer": "Not found in a source we could read. GUESS: start from a fall of 5 dB per doubling, add a strong low thump at the collapse, and fit it to recordings 426075 and 544119.",
+  "source_title": null,
+  "source_url": null,
+  "confidence": "guess"
+ },
+ {
+  "question": "c. What engine does a trawler this size have?",
+  "answer": "A real 24.95 m steel trawler: Caterpillar 3412, V12, four-stroke, 537 kW at 1800 rpm, 5:1 gearbox, four-blade propeller with adjustable pitch.",
+  "source_title": "24.95 m steel trawler for sale, built 1990",
+  "source_url": "https://seaboats.net/2495m-fishing-vessel-for-sale-1618463",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "c2. What do newer boats have?",
+  "answer": "Jacqueline Anne, 24.5 m: Caterpillar C32, 559 kW at 1800 rpm, 12.3:1 gearbox, 2.7 m adjustable propeller. Blade count not given.",
+  "source_title": "Baird Maritime: Jacqueline Anne",
+  "source_url": "https://www.bairdmaritime.com/fishing/fishing-boat-world-reviews/vessel-review-jacqueline-anne-new-north-sea-coastal-trawler-delivered-to-scottish-fishing-family",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "c3. What is the engine's firing pitch at 1300 rpm?",
+  "answer": "Our sum for a four-stroke: rpm / 60 x cylinders / 2. V12: 130 Hz. Six cylinders: 65 Hz. One full engine cycle: 10.8 Hz. One turn: 21.7 Hz.",
+  "source_title": "24.95 m steel trawler for sale, built 1990",
+  "source_url": "https://seaboats.net/2495m-fishing-vessel-for-sale-1618463",
+  "confidence": "likely"
+ },
+ {
+  "question": "c4. How fast does the propeller turn, and what is its beat?",
+  "answer": "Our sum at 1300 engine rpm with four blades. 5:1 gearbox: 260 rpm, beat 17.3 Hz. 12.3:1 gearbox: 106 rpm, beat 7.0 Hz (four blades assumed). Too low to hear as a note: use it as a slow throb in the wash.",
+  "source_title": "24.95 m steel trawler for sale, built 1990",
+  "source_url": "https://seaboats.net/2495m-fishing-vessel-for-sale-1618463",
+  "confidence": "likely"
+ },
+ {
+  "question": "d. How much does air dull a sound over 350 m?",
+  "answer": "Our sum at 8 C and 85 percent humidity: 125 Hz 0.1 dB, 500 Hz 0.6, 1 kHz 1.2, 2 kHz 3.1, 4 kHz 10.5, 8 kHz 38. The temperature and humidity are assumed.",
+  "source_title": "SonarDocs: ISO 9613-1 equations",
+  "source_url": "https://gorbatschow.github.io/SonarDocs/sound_absorption_air_iso.en",
+  "confidence": "likely"
+ },
+ {
+  "question": "d2. How much quieter is the cliff at 350 m than at 90 m?",
+  "answer": "11.8 dB, from spreading alone, for a small source. A long cliff fades less. The delay at 350 m is 1.03 s at 340 m/s. Wind, spray and waves in between add more loss; no number found.",
+  "source_title": null,
+  "source_url": null,
+  "confidence": "likely"
+ },
+ {
+  "question": "e. Does Galley Head have a foghorn?",
+  "answer": "No. Lightkeeper Gerald Butler said there was no fog signal at Galley Head. So a horn from our lighthouse would be wrong.",
+  "source_title": "Southern Star",
+  "source_url": "https://www.southernstar.ie/news/iconic-lighthouse-a-shining-light-of-irish-coast-for-140-years-4152054",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "e2. When were the last Irish lighthouse fog signals switched off?",
+  "answer": "On or about 11 January 2011, at nine lighthouses. Galley Head is not on the list. Fastnet and Old Head of Kinsale are.",
+  "source_title": "Irish Lights, Notice to Mariners 11 of 2010",
+  "source_url": "https://irishlights.ie/safety-navigation/notices-to-mariners/2010-11-discontinuation-of-fog-signals.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "e3. Could any horn be heard today?",
+  "answer": "Only from a ship. GUESS: in this scene a far ship's horn is possible but rare, because it is a storm and not fog.",
+  "source_title": null,
+  "source_url": null,
+  "confidence": "guess"
+ },
+ {
+  "question": "e4. What turns the Galley Head lens, and what should it sound like?",
+  "answer": "A gearless drive was fitted when the light became automatic in 1978-9. No gears, so no gear clicks. That it gives a very quiet hum is our GUESS.",
+  "source_title": "Irish Lights: Galley Head",
+  "source_url": "https://www.irishlights.ie/tourism/our-lighthouses/galley-head.aspx",
+  "confidence": "likely"
+ },
+ {
+  "question": "f. How loud is a small trawler?",
+  "answer": "Five wooden Italian trawlers under 24 m: engine room 106 to 110 dB(A) while hauling, wheelhouse 79 to 82 on the way home, open deck 82 to 91 while towing. Not in a storm.",
+  "source_title": "Noise on five Italian trawlers under 24 m, Environments 2019, 6(12), 127",
+  "source_url": "https://www.mdpi.com/2076-3298/6/12/127",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f2. How loud is the deck in a storm?",
+  "answer": "No measurement found. The nearest number is wind noise at a motorcyclist's ear inside a helmet: about 90 to 109 dB(A) at 22 to 32 m/s in a wind tunnel.",
+  "source_title": "Noise under motorcycle helmets, ISVR Southampton, Inter-Noise 96",
+  "source_url": "https://generic.wordpress.soton.ac.uk/isvr-new/wp-content/uploads/sites/422/2022/07/inter96mc.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f3. How does wind loudness grow in a gust?",
+  "answer": "15.5 dB per doubling of wind speed, measured on the road above about 25 m/s, at a rider's ear. From 26 to 34 m/s that is about 6 dB (our sum).",
+  "source_title": "Noise under motorcycle helmets, ISVR Southampton, Inter-Noise 96",
+  "source_url": "https://generic.wordpress.soton.ac.uk/isvr-new/wp-content/uploads/sites/422/2022/07/inter96mc.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f4. What does engine noise sound like in level terms?",
+  "answer": "The Italian study ties a peak at 63 Hz to the engines.",
+  "source_title": "Noise on five Italian trawlers under 24 m, Environments 2019, 6(12), 127",
+  "source_url": "https://www.mdpi.com/2076-3298/6/12/127",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g. Are Sonniss bundles allowed?",
+  "answer": "Left out. The current licence (version 2.0, from 27 August 2026) allows use inside finished projects but forbids supplying the sounds as files, and does not mention web pages. A web page sends the files to visitors, so it is not clear.",
+  "source_title": "Sonniss GDC bundle licence",
+  "source_url": "https://sonniss.com/gdc-bundle-license",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g2. Are US National Park sounds free?",
+  "answer": "Yes: the gallery says its files are in the public domain and asks for credit. Not used: the ocean file has gulls and the thunder file has rain.",
+  "source_title": "NPS Natural Sounds gallery",
+  "source_url": "https://www.nps.gov/subjects/sound/gallery.htm",
+  "confidence": "confirmed"
+ }
+]

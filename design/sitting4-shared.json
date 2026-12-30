@@ -1,0 +1,54 @@
+{
+  "purpose": "Shared rules for sitting 4 (sound and birds). Every sound option plays the same 20 second storm so the comparison is fair. Only the lead edits this file.",
+  "decided": {
+    "listening": "Headphones",
+    "season": "Late December, 6 am, full dark, south-west Ireland (West Cork)",
+    "birds": "Fulmars on the cliff some of the time, herring gulls near the boat. No kittiwakes, storm petrels or shearwaters.",
+    "storm": "Passing squalls, 10 minutes, one rare strike far away",
+    "mood": "Working boat: small, warm and human in a cold sea. Natural, no effects.",
+    "boat": "Boat G, 24 m steel trawler, about 242 tonnes, wheelhouse aft of midships, steel deck, winch, net drums, wire stays",
+    "cliff": "Cliff B, 70 m, folded rock, one sea cave at the foot",
+    "lighthouse": "Galley Head model, 427 m from the start point",
+    "opening": "Loading screen C: out of the dark. Black with sound and faint rain, then the first frame appears. A key press starts the sound."
+  },
+  "licences": "Only CC0 or CC BY (any version) for anything that may go into the scene. Never NC, ND, SA or a paid or sample pack. The Sonniss bundles are allowed only if the licence of that exact year clearly allows files to be served from a public web page; if not clear, leave them out and say so. Reference-only clips and videos may be linked, never copied.",
+  "axes": "Boat metres: x to starboard, y up, z towards the stern (Web Audio default: listener looks along -z, which is the bow). Listener on deck at x 0, y 4.5, z 0, looking forward.",
+  "speedOfSound": 340,
+  "conditions": { "windSpeed": 26, "gustSpeed": 34, "windFrom": "50 degrees off the port bow", "significantWaveHeight": 11, "wavePeriod": 13, "rainMmPerHour": "0 until 12.5 s, then rising to 25 by 16 s" },
+  "timeline": [
+    { "t": 0.0, "event": "bed", "note": "Heavy sea around the boat. Wind 26 m/s in the stays. Engine at 1300 rpm under load." },
+    { "t": 1.5, "event": "gust", "peak": 4.0, "end": 7.0, "speed": 34 },
+    { "t": 3.0, "event": "crest", "pos": [-28, 1, -12], "movesTo": [-10, 1, 8], "note": "A 7 m crest tears at 3.0, collapses at 3.9, fizzes until 8" },
+    { "t": 7.5, "event": "bowSlam", "pos": [0, 1, -11], "force": 1.0, "note": "Hard slam. Hull groans at 7.9. Loose gear rattles." },
+    { "t": 8.1, "event": "deckWater", "pos": [0, 2, -5], "note": "Sheet of water lands on deck, runs aft, drains from the freeing ports until 14" },
+    { "t": 10.6, "event": "cliffHit", "pos": [-300, 10, -180], "heard": 11.63, "note": "Big wave in the cave, 350 m off. Thump, crack, spray falling, water pouring back for 6 s" },
+    { "t": 12.5, "event": "rainStart", "full": 16.0, "note": "Squall front arrives from the port bow" },
+    { "t": 14.2, "event": "propRace", "end": 15.6, "pos": [0, -1, 11], "note": "Stern lifts, propeller races in air, then bites again" },
+    { "t": 17.0, "event": "sideSlap", "pos": [-4, 1, 0], "force": 0.6 },
+    { "t": 18.0, "event": "trough", "end": 20.0, "note": "Boat drops into a trough. Wave walls shelter it: wind falls, far sounds go dull, a short quiet moment" }
+  ],
+  "groups": {
+    "sea": "Open sea: deep rumble, passing swell, hiss of foam, far roar",
+    "break": "Waves breaking on water: crest tearing, heavy collapse, fizz",
+    "hull": "Waves on the boat: bow slam, side slap, water over deck, draining, drips",
+    "cliff": "Waves on the cliff: deep thump, crack in the cave, spray falling, water pouring back. Move the listener to 90 m from the cliff for this test",
+    "wind": "Wind: low roar, gusts, whistle in the wires, flutter, howl past the wheelhouse",
+    "rain": "Rain: on sea, steel, glass and coat, heavier in the squall",
+    "boat": "Boat: engine under load, propeller racing in air, hull groan, chains, ropes, loose gear, wipers",
+    "light": "Lighthouse: machinery hum up close, optional foghorn far away",
+    "birds": "Birds: fulmars cackling on the cliff, a herring gull close by",
+    "thunder": "Thunder: one far, long roll"
+  },
+  "options": {
+    "A": "One good recording for each sound",
+    "B": "Several recordings in layers, cut into pieces and driven by the events above",
+    "C": "Sound made live from filtered noise and simple resonators, driven by the same events"
+  },
+  "rules": [
+    "20.0 s, 48 kHz, stereo, made with Web Audio (OfflineAudioContext) so it matches the final scene",
+    "No clipping: true peak at or under -1 dBTP. Options in one group are matched within 0.5 LU, so louder never wins",
+    "No loop that can be noticed. No repeated impact",
+    "No music",
+    "Nobody on the team can hear. Judge by measurement (spectrum, level over time, spectrogram pictures beside a real recording) and say plainly that Michael's ears decide"
+  ]
+}

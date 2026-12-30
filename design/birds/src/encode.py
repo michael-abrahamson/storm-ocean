@@ -1,0 +1,5 @@
+"""joins the frames of a loop into an mp4 under 2 MB. args: name"""
+import bpy,sys,os
+W='C:/Users/Michael/Documents/storm-ocean/design/birds/'; n,out,rate=sys.argv[sys.argv.index('--')+1:][:3]; bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; d=W+'work/frames/'+n+'/'; fs=sorted(os.listdir(d)); assert len(fs)==200,len(fs)
+e=s.sequence_editor_create(); q=e.strips; st=q.new_image('a',d+fs[0],1,1); [st.elements.append(f) for f in fs[1:]]; s.frame_start=1; s.frame_end=200; r=s.render; r.fps=25; r.resolution_x=960; r.resolution_y=540; r.resolution_percentage=100; s.view_settings.view_transform='Standard'; s.view_settings.look='None'
+r.image_settings.media_type='VIDEO'; r.image_settings.file_format='FFMPEG'; f=r.ffmpeg; f.format='MPEG4'; f.codec='H264'; f.constant_rate_factor='NONE'; f.video_bitrate=int(rate); f.maxrate=int(rate)+300; f.minrate=0; f.buffersize=2000; f.gopsize=50; f.ffmpeg_preset='BEST'; f.audio_codec='NONE'; r.filepath=W+out; r.use_file_extension=False; bpy.ops.render.render(animation=True); print('MP4',out,os.path.getsize(W+out)//1024,'KB')

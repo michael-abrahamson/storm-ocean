@@ -1,0 +1,152 @@
+[
+ {
+  "group": "winch",
+  "letter": "A",
+  "name": "Ship windlass, as it is",
+  "source": "Ship Windlass Winch on Sketchfab",
+  "source_url": "https://sketchfab.com/3d-models/ship-windlass-winch-c16e5ae35a0249b882f9c18904cd40a6",
+  "author": "Gerhald",
+  "licence": "CC BY 4.0, credit needed",
+  "triangles": 177102,
+  "sizeM": [
+   2.49,
+   2.67,
+   1.83
+  ],
+  "textureMB": 44.7,
+  "seen": "A steel anchor winch with chains, gears and hand wheels.",
+  "good": "Very fine shapes and good metal pictures.",
+  "bad": "It hauls anchor chain, not trawl wire, so it is the wrong machine for the working deck. One single mesh, nothing can turn. Far too many triangles.",
+  "cost": "Heavy: 177,000 triangles and two large pictures.",
+  "workLeft": "Cut to 30,000 triangles and split the turning parts. Could serve on the bow.",
+  "scores": {
+   "shape": 3,
+   "closeup": 5,
+   "textures": 4,
+   "parts": 1,
+   "licence": 4,
+   "work": 2
+  },
+  "recommended": false
+ },
+ {
+  "group": "winch",
+  "letter": "B",
+  "name": "Our own trawl winch",
+  "source": "Our own work. Rope, net, rubber, wood and rust pictures from Poly Haven and ambientCG (CC0)",
+  "source_url": "",
+  "author": "Storm ocean project",
+  "licence": "Ours, with CC0 parts",
+  "triangles": 24828,
+  "sizeM": [
+   3.66,
+   2.55,
+   1.44
+  ],
+  "textureMB": 5.6,
+  "seen": "A blue split trawl winch: two drums of real wound wire, brake bands with red hand wheels, gear case, oil motor, warping heads.",
+  "good": "The right machine, like the trawl winches in our deck photos. Each turn of wire is real. Drums, brakes and levers are separate parts.",
+  "bad": "Edges are cleaner than on a real old winch. No maker drawing was used, sizes come from photos.",
+  "cost": "Inside the 30,000 budget.",
+  "workLeft": "Bake its paint with the boat. Make the drums turn.",
+  "scores": {
+   "shape": 4,
+   "closeup": 4,
+   "textures": 4,
+   "parts": 5,
+   "licence": 5,
+   "work": 4
+  },
+  "recommended": true
+ },
+ {
+  "group": "net-drum",
+  "letter": "A",
+  "name": "Our own net drum",
+  "source": "Our own work. Rope, net, rubber, wood and rust pictures from Poly Haven and ambientCG (CC0)",
+  "source_url": "",
+  "author": "Storm ocean project",
+  "licence": "Ours, with CC0 parts",
+  "triangles": 35258,
+  "sizeM": [
+   2.63,
+   2.04,
+   2.2
+  ],
+  "textureMB": 11.2,
+  "seen": "A 2 m drum with a green net made of real strands, a loose end, floats, ropes, one rusty and one white flange.",
+  "good": "The net is real strands, so light and rain pass through it. Close to the Irish deck photos.",
+  "bad": "The net is tidier than a real one and has one colour. The hoses are simple.",
+  "cost": "Inside the 40,000 budget. Far levels use a drawn net.",
+  "workLeft": "More tangle and a second net colour. Make the drum turn.",
+  "scores": {
+   "shape": 5,
+   "closeup": 4,
+   "textures": 4,
+   "parts": 5,
+   "licence": 5,
+   "work": 4
+  },
+  "recommended": true
+ },
+ {
+  "group": "safety",
+  "letter": "A",
+  "name": "Life ring and life jacket, worn",
+  "source": "Lifebuoy and Life Jacket from Poly Haven, aged by us",
+  "source_url": "https://polyhaven.com/a/lifebuoy",
+  "author": "Poly Haven",
+  "licence": "CC0, free for anything",
+  "triangles": 8160,
+  "sizeM": [
+   2.02,
+   0.4,
+   1.5
+  ],
+  "textureMB": 39.1,
+  "seen": "A faded red ring and an orange jacket on a white steel panel.",
+  "good": "Real looking cloth and straps. Salt and grime added.",
+  "bad": "The old place name on the ring was painted out by us. The jacket is a simple old type.",
+  "cost": "Cheap after we cut the triangles.",
+  "workLeft": "Reflective tape and a light on the ring.",
+  "scores": {
+   "shape": 4,
+   "closeup": 4,
+   "textures": 4,
+   "parts": 3,
+   "licence": 5,
+   "work": 5
+  },
+  "recommended": true
+ },
+ {
+  "group": "loose",
+  "letter": "A",
+  "name": "Loose things on deck",
+  "source": "Our own work. Rope, net, rubber, wood and rust pictures from Poly Haven and ambientCG (CC0)",
+  "source_url": "",
+  "author": "Storm ocean project",
+  "licence": "Ours, with CC0 parts",
+  "triangles": 6610,
+  "sizeM": [
+   2.37,
+   1.87,
+   0.81
+  ],
+  "textureMB": 28.0,
+  "seen": "Three fish boxes, a rope coil, four floats and a tyre with its rope.",
+  "good": "Real sizes, simple closed shapes, ready to slide and roll.",
+  "bad": "The boxes and floats are clean, and the rope end bends in corners.",
+  "cost": "Cheap.",
+  "workLeft": "Dirt and scratches. Simple physics shapes and weights.",
+  "scores": {
+   "shape": 4,
+   "closeup": 3,
+   "textures": 3,
+   "parts": 5,
+   "licence": 5,
+   "work": 4
+  },
+  "recommended": true
+ }
+]

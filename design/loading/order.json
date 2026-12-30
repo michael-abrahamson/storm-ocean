@@ -1,0 +1,25 @@
+{
+ "note": "Proposed loading order for the real scene, opening A. No sizes yet: they depend on the assets chosen in sittings 3 and 4.",
+ "before the key press": [
+  "Wave shapes and the water surface",
+  "Trawler model and its textures",
+  "Rain and spray",
+  "Sky, cloud and moon",
+  "Opening sounds: low sea roar, wind, engine, rain on deck",
+  "Lighthouse beams, seen above the wave at about 15 seconds",
+  "All shaders for the whole opening, so nothing stutters later"
+ ],
+ "nearby, during the first 20 seconds": [
+  "Lighthouse tower and its headland, needed by 25 seconds",
+  "Main cliff nearest the boat, simple version first",
+  "Surf and spray at the cliff foot",
+  "Cliff and surf sounds"
+ ],
+ "later, quietly while you steer": [
+  "The rest of the cliff and the sharp rock textures",
+  "Birds and their calls",
+  "Storm at its worst: thunder and the biggest waves",
+  "Hit, capsize and under water"
+ ],
+ "rule": "If the lighthouse is not ready by 20 seconds, the boat waits in the trough a little longer. The crest never shows an empty headland."
+}

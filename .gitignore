@@ -6,3 +6,14 @@ dist/
 .DS_Store
 Thumbs.db
 .env*
+
+# Built by design/build_board.py from files already in the repo
+design/board/
+__pycache__/
+design/chat/
+design/assets/
+# Large Blender working files, rebuilt by the scripts next to them
+design/*/work/
+
+# Browser profiles left by picture scripts
+design/**/*_p/

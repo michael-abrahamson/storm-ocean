@@ -1,0 +1,407 @@
+[
+ {
+  "id": "moon-lux-10",
+  "question": "Full moon light on level ground, moon 10 degrees up, clear sky",
+  "value": "about 0.035 lux",
+  "answer": "With the full moon 10 degrees up in a clear sky the ground gets about 0.035 lux (read by eye from a 1952 chart, so allow about 20 percent).",
+  "source_title": "Duntley, Improved Nomographs (1960), Fig. 1: US Navy natural illumination chart",
+  "source_url": "https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_60-5-3.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-lux-20",
+  "question": "Full moon light on level ground, moon 20 degrees up, clear sky",
+  "value": "about 0.1 lux",
+  "answer": "With the full moon 20 degrees up in a clear sky the ground gets about 0.1 lux (read by eye from a 1952 chart, so allow about 20 percent).",
+  "source_title": "Duntley, Improved Nomographs (1960), Fig. 1: US Navy natural illumination chart",
+  "source_url": "https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_60-5-3.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-lux-25",
+  "question": "Full moon light on level ground, moon 25 degrees up, clear sky",
+  "value": "about 0.13 lux",
+  "answer": "With the full moon 25 degrees up in a clear sky the ground gets about 0.13 lux (read by eye from a 1952 chart, so allow about 20 percent).",
+  "source_title": "Duntley, Improved Nomographs (1960), Fig. 1: US Navy natural illumination chart",
+  "source_url": "https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_60-5-3.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-lux-45",
+  "question": "Full moon light on level ground, moon 45 degrees up, clear sky",
+  "value": "about 0.24 lux",
+  "answer": "With the full moon 45 degrees up in a clear sky the ground gets about 0.24 lux (read by eye from a 1952 chart, so allow about 20 percent).",
+  "source_title": "Duntley, Improved Nomographs (1960), Fig. 1: US Navy natural illumination chart",
+  "source_url": "https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_60-5-3.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-lux-90",
+  "question": "Full moon light, moon overhead, clear sky",
+  "value": "0.32 to 0.37 lux",
+  "answer": "Overhead it is about 0.37 lux on the Navy chart (3.45e-2 footcandles) and 0.32 lux for a bright supermoon on Wikipedia; typical full moons give only 0.05 to 0.2 lux.",
+  "source_title": "Moonlight (Wikipedia); see also the Navy chart",
+  "source_url": "https://en.wikipedia.org/wiki/Moonlight",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "sky-fullmoon-clear",
+  "question": "Sky brightness, clear full moon night",
+  "value": "0.0043 to 0.0069 cd/m2",
+  "answer": "A clear sky near full moon measures about 4.3 to 6.9 millicandela per square metre overhead.",
+  "source_title": "The night sky brightness at Potsdam-Babelsberg",
+  "source_url": "https://ar5iv.labs.arxiv.org/html/1307.2038",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "sky-overcast",
+  "question": "Sky brightness, overcast night",
+  "value": "up to 0.027 cd/m2 near a city; 0.00007 cd/m2 at a very remote site",
+  "answer": "Overcast is brighter than clear only where town lights shine up into it (27 mcd/m2 near Berlin); far from lights it is much darker than a clear moonlit sky.",
+  "source_title": "The night sky brightness at Potsdam-Babelsberg (remote figure from a search summary of related work)",
+  "source_url": "https://ar5iv.labs.arxiv.org/html/1307.2038",
+  "confidence": "likely"
+ },
+ {
+  "id": "cloud-thin",
+  "question": "How much does thin cloud cut moonlight?",
+  "value": "lets through 0.81 (thin cirrus), 0.55 (thin stratocumulus)",
+  "answer": "Thin high cloud lets about 80 percent through and thin low cloud about 55 percent; measured with sunlight, assumed the same for moonlight.",
+  "source_title": "SMHI RMK 81, cloud transmittance by cloud class (sunlight)",
+  "source_url": "https://www.smhi.se/download/18.38e7941719209b36a1fc74e/1728370731276/RMK_81.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "cloud-medium",
+  "question": "How much does medium cloud cut moonlight?",
+  "value": "lets through about 0.2 to 0.35",
+  "answer": "Cirrostratus lets through about 42 percent, thick stratocumulus 33 percent and thick altocumulus or stratus about 21 percent (sunlight figures).",
+  "source_title": "SMHI RMK 81, cloud transmittance by cloud class (sunlight)",
+  "source_url": "https://www.smhi.se/download/18.38e7941719209b36a1fc74e/1728370731276/RMK_81.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "cloud-thick",
+  "question": "How much does thick storm cloud cut moonlight?",
+  "value": "lets through 0.07 to 0.17 (Navy chart: about 0.1 for black storm cloud)",
+  "answer": "Rain cloud lets through only about 7 to 17 percent, and the Navy chart's black storm cloud line is about one tenth of clear sky.",
+  "source_title": "SMHI RMK 81, cloud transmittance by cloud class (sunlight)",
+  "source_url": "https://www.smhi.se/download/18.38e7941719209b36a1fc74e/1728370731276/RMK_81.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "moon-luminance",
+  "question": "Brightness of the full moon's face",
+  "value": "2500 to 5400 cd/m2",
+  "answer": "The full moon's disc is about 2,500 cd/m2 in Wikipedia's table and up to about 5,000 in measurements near a close full moon.",
+  "source_title": "Orders of magnitude (luminance), Wikipedia; higher figure: spaceweather.com perigee measurement (seen only as a search summary)",
+  "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(luminance)",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-size",
+  "question": "Size of the moon in the sky",
+  "value": "0.49 to 0.57 degrees",
+  "answer": "The moon is about half a degree across.",
+  "source_title": "Angular diameter (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Angular_diameter",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "fastnet-old",
+  "question": "Fastnet beam strength before 2018",
+  "value": "2,500,000 cd",
+  "answer": "The old Fastnet light was listed at 2.5 million candela, range 27 to 28 nautical miles.",
+  "source_title": "Fastnet Lighthouse (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Fastnet_Lighthouse",
+  "confidence": "likely"
+ },
+ {
+  "id": "fastnet-now",
+  "question": "Fastnet beam strength today",
+  "value": "range 18 nautical miles; about 50,000 cd (our calculation)",
+  "answer": "Since 2018 Fastnet is a rotating LED with an 18 mile range, flashing 0.1 s every 5 s; no candela is published, and about 50,000 cd is what the standard range formula gives for 18 miles in 10 mile visibility.",
+  "source_title": "Irish Lights Notice to Mariners 06-2018",
+  "source_url": "https://irishlights.ie/safety-navigation/notices-to-mariners/2018-06-fastnet-reduction-in-light-range.aspx",
+  "confidence": "likely"
+ },
+ {
+  "id": "hatteras",
+  "question": "Another lighthouse: Cape Hatteras",
+  "value": "800,000 cd",
+  "answer": "Cape Hatteras light gives about 800,000 candlepower from each of its lamps.",
+  "source_title": "US National Park Service, light FAQs",
+  "source_url": "https://www.nps.gov/caha/learn/historyculture/thelightfaqs.htm",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "led-beacon",
+  "question": "Another lighthouse light: modern LED rotating beacon",
+  "value": "160,000 to 2,080,000 cd",
+  "answer": "A modern lighthouse beacon used to replace old lenses peaks between 160,000 and about 2 million candela.",
+  "source_title": "Sabik VRB-25 LED rotating beacon datasheet",
+  "source_url": "https://almarin.es/docs/content/vrb25.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "beam-width",
+  "question": "Lighthouse beam width sideways and up-down",
+  "value": "1.5 degrees sideways, 1.5 degrees up-down (at 5 percent of rated intensity)",
+  "answer": "A rotating lighthouse beacon makes a pencil beam about 1.5 degrees wide and tall; old glass lenses may differ.",
+  "source_title": "Sabik VRB-25 LED rotating beacon datasheet",
+  "source_url": "https://almarin.es/docs/content/vrb25.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "deck-lumens",
+  "question": "Brightness of fishing boat deck floodlights",
+  "value": "5,000 to 32,000 lumens each",
+  "answer": "Marine deck floods run from about 5,000 to 32,000 lumens per lamp; a common 200 W one is about 24,000.",
+  "source_title": "NauticExpo maker listings, e.g. Haixing 200 W (seen as search summary; page refused automated reading)",
+  "source_url": "https://nauticexpo.com/prod/haixing-maritime-electric-group/product-200380-605745.html",
+  "confidence": "likely"
+ },
+ {
+  "id": "deck-cct",
+  "question": "Colour temperature of deck floodlights",
+  "value": "5000 to 5700 K",
+  "answer": "LED deck floods are usually neutral to cool white, 5000 to 5700 K (older halogen lamps are warmer, not checked).",
+  "source_title": "NauticExpo, Haixing 200 W marine floodlight (search summary)",
+  "source_url": "https://nauticexpo.com/prod/haixing-maritime-electric-group/product-200380-605745.html",
+  "confidence": "likely"
+ },
+ {
+  "id": "nav-ranges",
+  "question": "How far must a 12 to 50 m fishing boat's lights be seen?",
+  "value": "masthead 5 nm (3 nm under 20 m), sidelights 2 nm, sternlight 2 nm, all-round red/green/white 2 nm",
+  "answer": "A 24 m trawler needs a masthead light seen at 5 miles and coloured side and all-round lights seen at 2 miles.",
+  "source_title": "US Coast Guard Navigation Rules, Rule 22",
+  "source_url": "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/navrules.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "nav-candela",
+  "question": "Minimum strength of navigation lights",
+  "value": "2 nm: 4.3 cd; 3 nm: 12 cd; 5 nm: 52 cd",
+  "answer": "The rule's minimum strengths are tiny: 4.3 candela for 2 miles and 52 candela for 5 miles.",
+  "source_title": "33 CFR 84.14 (COLREGs Annex I)",
+  "source_url": "https://www.law.cornell.edu/cfr/text/33/84.14",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "visibility-rule",
+  "question": "Visibility from extinction",
+  "value": "V = 3.912 / b",
+  "answer": "Visibility in metres is 3.912 divided by the extinction coefficient per metre (2 percent contrast).",
+  "source_title": "Visibility (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Visibility",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "visibility-names",
+  "question": "Visibility names",
+  "value": "fog under 1 km; mist 1 to 2 km; haze 2 to 5 km",
+  "answer": "Under 1 km is fog, 1 to 2 km is mist and 2 to 5 km is haze.",
+  "source_title": "Visibility (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Visibility",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "visibility-marine",
+  "question": "Shipping forecast visibility names",
+  "value": "very poor under 1000 m; poor 1000 m to 2 nm; moderate 2 to 5 nm; good over 5 nm",
+  "answer": "At sea the Met Office calls under 1 km very poor, up to 2 miles poor, 2 to 5 miles moderate and over 5 good.",
+  "source_title": "Met Office marine glossary",
+  "source_url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "rain-rates",
+  "question": "Rain rates",
+  "value": "drizzle about 0.2 to 0.5 mm/h; light under 2.5; moderate 2.5 to 7.6; heavy over 7.6; violent over 50 mm/h",
+  "answer": "Moderate rain is 2.5 to 7.6 mm an hour, heavy is more, and violent is over 50; agencies differ.",
+  "source_title": "Rain (Wikipedia); drizzle figure from a SYNOP/METAR key",
+  "source_url": "https://en.wikipedia.org/wiki/Rain",
+  "confidence": "likely"
+ },
+ {
+  "id": "rain-squall",
+  "question": "Rain rate in a squall",
+  "value": "no single figure; use 10 to 50 mm/h",
+  "answer": "A squall shower is usually treated as heavy rain; no source gives one squall figure, so this is a choice to tune.",
+  "source_title": "Rain (Wikipedia), heavy class",
+  "source_url": "https://en.wikipedia.org/wiki/Rain",
+  "confidence": "not found"
+ },
+ {
+  "id": "drop-speed",
+  "question": "Drop fall speed by size",
+  "value": "0.5 mm 2 m/s; 1 mm 4 m/s; 2 mm 6.5 m/s; 5 mm 9 m/s",
+  "answer": "Drizzle falls at about 2 m/s and the biggest drops at about 9 m/s (middle sizes from the standard fit v = 9.65 - 10.3 e^(-0.6D)).",
+  "source_title": "Rain (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Rain",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "beaufort-9",
+  "question": "Wind and sea at Beaufort 9",
+  "value": "41-47 kn (21-24 m/s); waves 7 m (max 10)",
+  "answer": "Force 9, severe gale: 41-47 kn, sea 'High', probable waves 7 m (max 10) in open ocean.",
+  "source_title": "Met Office Beaufort scale",
+  "source_url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "beaufort-10",
+  "question": "Wind and sea at Beaufort 10",
+  "value": "48-55 kn (25-28 m/s); waves 9 m (max 12.5)",
+  "answer": "Force 10, storm: 48-55 kn, sea 'Very high', probable waves 9 m (max 12.5) in open ocean.",
+  "source_title": "Met Office Beaufort scale",
+  "source_url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "beaufort-11",
+  "question": "Wind and sea at Beaufort 11",
+  "value": "56-63 kn (29-32 m/s); waves 11.5 m (max 16)",
+  "answer": "Force 11, violent storm: 56-63 kn, sea 'Very high', probable waves 11.5 m (max 16) in open ocean.",
+  "source_title": "Met Office Beaufort scale",
+  "source_url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "beaufort-12",
+  "question": "Wind and sea at Beaufort 12",
+  "value": "64+ kn (33+ m/s); waves 14 m or more",
+  "answer": "Force 12, hurricane force: 64+ kn, sea 'Phenomenal', probable waves 14 m or more in open ocean.",
+  "source_title": "Met Office Beaufort scale",
+  "source_url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "squall-definition",
+  "question": "What counts as a squall",
+  "value": "wind up by at least 8 m/s to at least 11 m/s for 1 minute or more",
+  "answer": "A squall is a sudden rise of at least 8 m/s lasting at least a minute.",
+  "source_title": "Squall (Wikipedia, WMO 1962 definition)",
+  "source_url": "https://en.wikipedia.org/wiki/Squall",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "squall-length",
+  "question": "How long squalls last",
+  "value": "usually 15 minutes or less, up to 1 hour",
+  "answer": "Most squalls are over within about 15 minutes.",
+  "source_title": "Yachting Monthly, How to cope with gusts and squalls",
+  "source_url": "https://www.yachtingmonthly.com/sailing-skills/how-to-cope-with-gusts-and-squalls-74973",
+  "confidence": "likely"
+ },
+ {
+  "id": "squall-rise",
+  "question": "How fast the wind rises in a squall",
+  "value": "sudden; no measured rise time found",
+  "answer": "Sources only say the wind rises suddenly, so a rise over some tens of seconds is a choice to tune.",
+  "source_title": "Squall (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Squall",
+  "confidence": "not found"
+ },
+ {
+  "id": "gust-speed",
+  "question": "How fast gust patches move",
+  "value": "about the mean wind speed (21 to 30 m/s in our storm)",
+  "answer": "Gusts are usually taken to drift with the average wind, though big ones can travel somewhat faster.",
+  "source_title": "Penn State METEO 300, Taylor's frozen turbulence hypothesis",
+  "source_url": "https://courses.ems.psu.edu/meteo300/node/737",
+  "confidence": "likely"
+ },
+ {
+  "id": "cloud-base",
+  "question": "Cloud base height in a winter storm",
+  "value": "stratus 0 to 1,200 ft; stratocumulus 1,200 to 6,500 ft (370 to 2000 m); nimbostratus 2,000 to 10,000 ft",
+  "answer": "Low storm cloud typically has its base a few hundred metres to 2 km up; these are general UK ranges, not gale-only.",
+  "source_title": "Met Office low-level clouds page (nimbostratus range from its own page, search summary)",
+  "source_url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds",
+  "confidence": "likely"
+ },
+ {
+  "id": "cloud-speed",
+  "question": "Cloud speed in an Atlantic winter gale",
+  "value": "not found (assume about the wind speed, 20 to 30 m/s)",
+  "answer": "No source was found; assuming clouds move at least as fast as the surface wind is a guess to tune.",
+  "source_title": "none",
+  "source_url": "",
+  "confidence": "not found"
+ },
+ {
+  "id": "lightning",
+  "question": "Lightning in winter storms off Ireland",
+  "value": "rare; no winter count found for Irish waters",
+  "answer": "Thunder is uncommon around Ireland and most of it is in summer, though north-west coasts (shown for Scotland) have a smaller winter peak.",
+  "source_title": "Hayward et al. lightning climatology (search summary; page refused automated reading)",
+  "source_url": "https://research-portal.uea.ac.uk/en/publications/a-regional-lightning-climatology-of-the-uk-and-ireland-and-sensit/",
+  "confidence": "not found"
+ },
+ {
+  "id": "water-ior",
+  "question": "Refractive index of water",
+  "value": "1.335 at 500 nm (about 1.33 across visible)",
+  "answer": "Water's refractive index is about 1.33.",
+  "source_title": "Optical properties of water and ice (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Optical_properties_of_water_and_ice",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "water-absorb-red",
+  "question": "Pure water absorption, red (650 nm)",
+  "value": "0.34 per metre",
+  "answer": "Pure water absorbs red light at 0.34 per metre; real sea water absorbs more, especially blue.",
+  "source_title": "Pope and Fry 1997 data (OMLC)",
+  "source_url": "https://omlc.org/spectra/water/data/pope97.txt",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "water-absorb-green",
+  "question": "Pure water absorption, green (550 nm)",
+  "value": "0.0565 per metre",
+  "answer": "Pure water absorbs green light at 0.0565 per metre; real sea water absorbs more, especially blue.",
+  "source_title": "Pope and Fry 1997 data (OMLC)",
+  "source_url": "https://omlc.org/spectra/water/data/pope97.txt",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "water-absorb-blue",
+  "question": "Pure water absorption, blue (450 nm)",
+  "value": "0.0092 per metre",
+  "answer": "Pure water absorbs blue light at 0.0092 per metre; real sea water absorbs more, especially blue.",
+  "source_title": "Pope and Fry 1997 data (OMLC)",
+  "source_url": "https://omlc.org/spectra/water/data/pope97.txt",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "camera",
+  "question": "Camera exposure for moonlit sea video",
+  "value": "EV100 -3 to -2; at f/1.4 and 1/50 s about ISO 30,000 to 60,000 (our calculation)",
+  "answer": "Full moonlit scenes are about EV -3 to -2, so real video needs a very fast lens and very high ISO, which means visible noise.",
+  "source_title": "Exposure value (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Exposure_value",
+  "confidence": "likely"
+ },
+ {
+  "id": "moon-colour",
+  "question": "How the eye sees colour by moonlight",
+  "value": "at 0.1 to 0.01 lux only red and orange usually named correctly",
+  "answer": "By moonlight colour is weak: reds and oranges can still be told, other colours merge into light and dark groups.",
+  "source_title": "Pokorny et al. 2006, The color of night ",
+  "source_url": "https://www.cambridge.org/core/journals/visual-neuroscience/article/color-of-night-surface-color-perception-under-dim-illuminations/88749EC2142729E2289DC355EF88DD33",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "thunder",
+  "question": "Time for thunder to travel 1 km",
+  "value": "about 3 s",
+  "answer": "Thunder takes about 3 seconds per kilometre.",
+  "source_title": "NOAA JetStream",
+  "source_url": "https://www.noaa.gov/jetstream/learning-lesson-determining-distance-to-thunderstorm",
+  "confidence": "confirmed"
+ }
+]

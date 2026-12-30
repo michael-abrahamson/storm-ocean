@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tone mapping comparison (throwaway)</title><body style="background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.webgpu.js","three/webgpu":"/node_modules/three/build/three.webgpu.js","three/tsl":"/node_modules/three/build/three.tsl.js"}}</script>
+<script type="module">
+// The real tone mapping of three.js r188, on the approved "Amber deck" frame kept as true light values.
+import * as THREE from 'three/webgpu';import {texture,uniform,uv,mix,vec3} from 'three/tsl';
+const cv=document.createElement('canvas');document.body.append(cv);
+const R=new THREE.WebGPURenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});await R.init();
+const a=R.backend.device.adapterInfo||{};window.info={vendor:a.vendor,description:a.description,revision:THREE.REVISION,isWebGPU:R.backend.isWebGPUBackend};
+const cam=new THREE.OrthographicCamera(-.5,.5,.5,-.5,0,2);cam.position.z=1;const flat=uniform(new THREE.Vector3()),useFlat=uniform(0);
+const M={agx:THREE.AgXToneMapping,aces:THREE.ACESFilmicToneMapping,neutral:THREE.NeutralToneMapping};
+let scene;const load=async(n,W,H)=>{const f=new Float32Array(await(await fetch('/scratch/'+n+'.bin')).arrayBuffer());const h=new Float16Array(f);const t=new THREE.DataTexture(new Uint16Array(h.buffer),W,H,THREE.RGBAFormat,THREE.HalfFloatType);t.flipY=true;t.colorSpace=THREE.NoColorSpace;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+ const m=new THREE.MeshBasicNodeMaterial();const q=uv();m.colorNode=mix(texture(t,q).rgb,flat,useFlat);scene=new THREE.Scene();scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1,1),m));};
+const grab=async(w,h)=>{R.setPixelRatio(1);R.setSize(w,h);R.render(scene,cam);const o=new OffscreenCanvas(w,h);o.getContext('2d').drawImage(cv,0,0);return o;};
+const patch=async(mode,ex,g)=>{R.toneMapping=M[mode];R.toneMappingExposure=ex;flat.value.set(g,g,g);useFlat.value=1;const o=await grab(16,16);useFlat.value=0;return o.getContext('2d').getImageData(8,8,1,1).data[1];};
+// exposure: the light value that the approved picture shows as middle grey must be middle grey (118 of 255) in all three
+window.match=async(mode,g)=>{let lo=.05,hi=400;for(let i=0;i<22;i++){const m=Math.sqrt(lo*hi);(await patch(mode,m,g))<118?lo=m:hi=m;}return {exposure:+hi.toFixed(3),shows:await patch(mode,hi,g)};};
+window.pictureFrom=async(n,W,H,g)=>{await load(n,W,H);const out={};for(const mode of Object.keys(M)){const e=await match(mode,g);R.toneMapping=M[mode];R.toneMappingExposure=e.exposure;const o=await grab(W,H);let q=.93,b;do{b=await o.convertToBlob({type:'image/jpeg',quality:q});q-=.05;}while(b.size>395000);await fetch('/save?name=tone-'+mode+'-'+n+'.jpg',{method:'POST',body:b});
+  const d=o.getContext('2d').getImageData(0,0,W,H).data;let blk=0,wht=0,sat=0;const L=[];for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx<8)blk++;if(mn>250)wht++;if(mx>60)sat+=(mx-mn)/mx;L.push(d[i+1]);}L.sort((x,y)=>x-y);
+  const steps=[];for(const s of [-6,-4,-2,0,2,4,6,8])steps.push(await patch(mode,e.exposure,g*2**s));out[mode]={...e,nearBlackPercent:+(blk/L.length*100).toFixed(1),pureWhitePercent:+(wht/L.length*100).toFixed(3),middle:L[L.length>>1],top1:L[Math.floor(L.length*.99)],greysAtStopsMinus6to8:steps};}return out;};
+window.timeIt=async(n,W,H,w,h)=>{await load(n,W,H);const out={},T=new THREE.GPUTimer(R);R.setSize(w,h);for(const mode of ['none',...Object.keys(M),'none']){R.toneMapping=mode==='none'?THREE.NoToneMapping:M[mode];const v=[];for(let i=0;i<24;i++){T.begin();for(let k=0;k<60;k++)R.render(scene,cam);const r=await T.end();if(i>8&&r)v.push(r.delta/60);}v.sort((x,y)=>x-y);(out[mode]??=[]).push(+v[v.length>>1].toFixed(4));}return out;};
+window.approved=async()=>{const im=await createImageBitmap(await(await fetch('/design/looks/final/look1-1.jpg')).blob());const get=async s=>{const o=new OffscreenCanvas(1290,540),x=o.getContext('2d');x.drawImage(s,0,0,1290,540);return x.getImageData(0,0,1290,540).data;};const A=await get(im);const r={size:[im.width,im.height]};for(const m of Object.keys(M)){const b=await get(await createImageBitmap(await(await fetch('/design/rendering/tone-'+m+'-look1-1.jpg')).blob()));let e=0;const L=[];for(let i=0;i<A.length;i+=4){for(let k=0;k<3;k++)e+=(A[i+k]-b[i+k])**2;L.push(A[i+1]);}L.sort((x,y)=>x-y);r[m]=+Math.sqrt(e/(A.length*.75)).toFixed(2);r.approvedMiddle=L[L.length>>1];}return r;};
+window.ready=true;
+</script></html>

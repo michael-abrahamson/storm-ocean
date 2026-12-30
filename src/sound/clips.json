@@ -1,0 +1,211 @@
+{
+ "sea": [
+  { "pack": "beds", "from": 0.5, "seconds": 32.9, "hit": 0, "gain": 12.8332 }
+ ],
+ "roar": [
+  { "pack": "beds", "from": 33.65, "seconds": 25, "hit": 0, "gain": 5.8878 }
+ ],
+ "gusts": [
+  { "pack": "beds", "from": 58.9, "seconds": 16, "hit": 0, "gain": 6.258 },
+  { "pack": "beds", "from": 75.15, "seconds": 17.5, "hit": 0, "gain": 7.327 }
+ ],
+ "rainSea": [
+  { "pack": "beds", "from": 92.9, "seconds": 30, "hit": 0, "gain": 24.6722 }
+ ],
+ "rumble": [
+  { "pack": "boat", "from": 0.5, "seconds": 40, "hit": 0, "gain": 4.43 }
+ ],
+ "slop": [
+  { "pack": "boat", "from": 40.75, "seconds": 25, "hit": 0, "gain": 11.9508 }
+ ],
+ "whistle": [
+  { "pack": "boat", "from": 66, "seconds": 23.5, "hit": 0, "gain": 7.3012 }
+ ],
+ "rattle": [
+  { "pack": "boat", "from": 89.75, "seconds": 40, "hit": 0, "gain": 5.18 }
+ ],
+ "howl": [
+  { "pack": "boat", "from": 130, "seconds": 40.5, "hit": 0, "gain": 8.1929 }
+ ],
+ "cloth": [
+  { "pack": "boat", "from": 170.75, "seconds": 25, "hit": 0, "gain": 42.2007 }
+ ],
+ "rainMetal": [
+  { "pack": "boat", "from": 196, "seconds": 10, "hit": 0, "gain": 5.4423 }
+ ],
+ "rainGlass": [
+  { "pack": "boat", "from": 206.25, "seconds": 9.5, "hit": 0, "gain": 5.8104 }
+ ],
+ "diesel": [
+  { "pack": "boat", "from": 216, "seconds": 22, "hit": 0, "gain": 4.4418 }
+ ],
+ "engineRoom": [
+  { "pack": "boat", "from": 238.25, "seconds": 25, "hit": 0, "gain": 4.4658 }
+ ],
+ "drain": [
+  { "pack": "boat", "from": 263.5, "seconds": 12.5, "hit": 0, "gain": 11.3865 },
+  { "pack": "boat", "from": 276.25, "seconds": 12.5, "hit": 0, "gain": 13.0773 }
+ ],
+ "runAft": [
+  { "pack": "boat", "from": 289, "seconds": 5.5, "hit": 0, "gain": 12.2478 }
+ ],
+ "surge": [
+  { "pack": "boat", "from": 294.75, "seconds": 25, "hit": 0, "gain": 6.9948 }
+ ],
+ "wipers": [
+  { "pack": "boat", "from": 320, "seconds": 10, "hit": 0, "gain": 5.4528 }
+ ],
+ "steelBoom": [
+  { "pack": "hits", "from": 0.5, "seconds": 4.5, "hit": 0, "gain": 6.3823 }
+ ],
+ "bowThump": [
+  { "pack": "hits", "from": 5.25, "seconds": 2.4, "hit": 0.012, "gain": 7.8114 },
+  { "pack": "hits", "from": 7.9, "seconds": 2.4, "hit": 0.012, "gain": 12.6106 },
+  { "pack": "hits", "from": 10.55, "seconds": 2.4, "hit": 0.012, "gain": 5.2798 },
+  { "pack": "hits", "from": 13.2, "seconds": 2.4, "hit": 0.012, "gain": 9.7129 },
+  { "pack": "hits", "from": 15.85, "seconds": 2.4, "hit": 0.012, "gain": 6.655 },
+  { "pack": "hits", "from": 18.5, "seconds": 2.4, "hit": 0.012, "gain": 7.0224 },
+  { "pack": "hits", "from": 21.15, "seconds": 2.2, "hit": 0.012, "gain": 8.0268 },
+  { "pack": "hits", "from": 23.6, "seconds": 2.2, "hit": 0.012, "gain": 9.4579 },
+  { "pack": "hits", "from": 26.05, "seconds": 2.2, "hit": 0.012, "gain": 5.9635 },
+  { "pack": "hits", "from": 28.5, "seconds": 2.2, "hit": 0.012, "gain": 10.4198 }
+ ],
+ "thrown": [
+  { "pack": "hits", "from": 30.95, "seconds": 1.49, "hit": 0, "gain": 6.4998 },
+  { "pack": "hits", "from": 32.69, "seconds": 1.25, "hit": 0, "gain": 6.2567 }
+ ],
+ "sheet": [
+  { "pack": "hits", "from": 34.19, "seconds": 3.5, "hit": 0.012, "gain": 7.267 },
+  { "pack": "hits", "from": 37.94, "seconds": 3.5, "hit": 0.012, "gain": 7.8453 },
+  { "pack": "hits", "from": 41.69, "seconds": 3.5, "hit": 0.012, "gain": 13.4348 },
+  { "pack": "hits", "from": 45.44, "seconds": 3.5, "hit": 0.012, "gain": 7.2307 },
+  { "pack": "hits", "from": 49.19, "seconds": 3.5, "hit": 0.012, "gain": 10.8441 }
+ ],
+ "slap": [
+  { "pack": "hits", "from": 52.94, "seconds": 1.7, "hit": 0.012, "gain": 7.9209 },
+  { "pack": "hits", "from": 54.89, "seconds": 1.7, "hit": 0.012, "gain": 7.1368 },
+  { "pack": "hits", "from": 56.84, "seconds": 1.7, "hit": 0.012, "gain": 8.0319 },
+  { "pack": "hits", "from": 58.79, "seconds": 1.7, "hit": 0.012, "gain": 8.9596 },
+  { "pack": "hits", "from": 60.74, "seconds": 1.7, "hit": 0.012, "gain": 7.5885 },
+  { "pack": "hits", "from": 62.69, "seconds": 1.7, "hit": 0.012, "gain": 7.6263 }
+ ],
+ "fall": [
+  { "pack": "hits", "from": 64.64, "seconds": 4.1, "hit": 0.012, "gain": 7.356 },
+  { "pack": "hits", "from": 68.99, "seconds": 4.1, "hit": 0.012, "gain": 6.0083 },
+  { "pack": "hits", "from": 73.34, "seconds": 4.1, "hit": 0.012, "gain": 5.5457 },
+  { "pack": "hits", "from": 77.69, "seconds": 4.1, "hit": 0.012, "gain": 9.4601 },
+  { "pack": "hits", "from": 82.04, "seconds": 3.4, "hit": 0.012, "gain": 7.7842 },
+  { "pack": "hits", "from": 85.69, "seconds": 3.4, "hit": 0.012, "gain": 6.1787 },
+  { "pack": "hits", "from": 89.34, "seconds": 3.4, "hit": 0.012, "gain": 11.6695 },
+  { "pack": "hits", "from": 92.99, "seconds": 3.4, "hit": 0.012, "gain": 7.5817 },
+  { "pack": "hits", "from": 96.64, "seconds": 3.6, "hit": 0.012, "gain": 14.307 },
+  { "pack": "hits", "from": 100.49, "seconds": 3.6, "hit": 0.012, "gain": 12.2974 },
+  { "pack": "hits", "from": 104.34, "seconds": 3.6, "hit": 0.012, "gain": 6.6212 }
+ ],
+ "crack": [
+  { "pack": "hits", "from": 108.19, "seconds": 0.42, "hit": 0.012, "gain": 5.3423 },
+  { "pack": "hits", "from": 108.86, "seconds": 0.42, "hit": 0.012, "gain": 6.1536 },
+  { "pack": "hits", "from": 109.53, "seconds": 0.42, "hit": 0.012, "gain": 5.4809 },
+  { "pack": "hits", "from": 110.2, "seconds": 0.42, "hit": 0.012, "gain": 4.2688 },
+  { "pack": "hits", "from": 110.87, "seconds": 0.42, "hit": 0.012, "gain": 5.9943 }
+ ],
+ "boom": [
+  { "pack": "hits", "from": 111.54, "seconds": 4.1, "hit": 0.012, "gain": 5.5088 },
+  { "pack": "hits", "from": 115.89, "seconds": 4.1, "hit": 0.012, "gain": 6.4558 },
+  { "pack": "hits", "from": 120.24, "seconds": 4.1, "hit": 0.012, "gain": 6.0133 },
+  { "pack": "hits", "from": 124.59, "seconds": 4.1, "hit": 0.012, "gain": 6.6011 }
+ ],
+ "burst": [
+  { "pack": "hits", "from": 128.94, "seconds": 3.7, "hit": 0.012, "gain": 7.4038 },
+  { "pack": "hits", "from": 132.89, "seconds": 3.7, "hit": 0.012, "gain": 7.9643 },
+  { "pack": "hits", "from": 136.84, "seconds": 3.7, "hit": 0.012, "gain": 11.925 },
+  { "pack": "hits", "from": 140.79, "seconds": 3.7, "hit": 0.012, "gain": 5.2684 },
+  { "pack": "hits", "from": 144.74, "seconds": 3.7, "hit": 0.012, "gain": 5.1774 }
+ ],
+ "sprayFall": [
+  { "pack": "hits", "from": 148.69, "seconds": 3.8, "hit": 0, "gain": 11.5646 },
+  { "pack": "hits", "from": 152.74, "seconds": 3.8, "hit": 0, "gain": 7.7282 },
+  { "pack": "hits", "from": 156.79, "seconds": 3.8, "hit": 0, "gain": 8.1048 }
+ ],
+ "pourBack": [
+  { "pack": "hits", "from": 160.84, "seconds": 6.9, "hit": 0, "gain": 9.6913 },
+  { "pack": "hits", "from": 167.99, "seconds": 6.9, "hit": 0, "gain": 12.5517 },
+  { "pack": "hits", "from": 175.14, "seconds": 6.9, "hit": 0, "gain": 7.9646 }
+ ],
+ "foam": [
+  { "pack": "hits", "from": 182.29, "seconds": 4.8, "hit": 0, "gain": 5.2219 },
+  { "pack": "hits", "from": 187.34, "seconds": 4.8, "hit": 0, "gain": 7.4433 },
+  { "pack": "hits", "from": 192.39, "seconds": 4.8, "hit": 0, "gain": 7.5254 }
+ ],
+ "fizz": [
+  { "pack": "hits", "from": 197.44, "seconds": 4.4, "hit": 0, "gain": 8.5308 },
+  { "pack": "hits", "from": 202.09, "seconds": 4, "hit": 0, "gain": 15.1671 }
+ ],
+ "groan": [
+  { "pack": "hits", "from": 206.34, "seconds": 2.6, "hit": 0, "gain": 4.5963 },
+  { "pack": "hits", "from": 209.19, "seconds": 1.5, "hit": 0, "gain": 3.9113 },
+  { "pack": "hits", "from": 210.94, "seconds": 1.8, "hit": 0, "gain": 4.4869 },
+  { "pack": "hits", "from": 212.99, "seconds": 2, "hit": 0, "gain": 6.029 },
+  { "pack": "hits", "from": 215.24, "seconds": 1.2, "hit": 0, "gain": 5.1023 },
+  { "pack": "hits", "from": 216.69, "seconds": 1.2, "hit": 0, "gain": 4.6719 }
+ ],
+ "chain": [
+  { "pack": "hits", "from": 218.14, "seconds": 0.95, "hit": 0, "gain": 6.4561 },
+  { "pack": "hits", "from": 219.34, "seconds": 1, "hit": 0, "gain": 5.3331 },
+  { "pack": "hits", "from": 220.59, "seconds": 0.9, "hit": 0, "gain": 5.9028 },
+  { "pack": "hits", "from": 221.74, "seconds": 0.8, "hit": 0, "gain": 5.4455 }
+ ],
+ "rope": [
+  { "pack": "hits", "from": 222.79, "seconds": 1.4, "hit": 0, "gain": 20.6943 },
+  { "pack": "hits", "from": 224.44, "seconds": 0.9, "hit": 0, "gain": 17.9903 },
+  { "pack": "hits", "from": 225.59, "seconds": 1.4, "hit": 0, "gain": 15.3783 }
+ ],
+ "gear": [
+  { "pack": "hits", "from": 227.24, "seconds": 1.75, "hit": 0, "gain": 4.9237 },
+  { "pack": "hits", "from": 229.24, "seconds": 0.9, "hit": 0, "gain": 5.3326 },
+  { "pack": "hits", "from": 230.39, "seconds": 0.95, "hit": 0, "gain": 3.8602 },
+  { "pack": "hits", "from": 231.59, "seconds": 0.8, "hit": 0, "gain": 6.7129 }
+ ],
+ "gull": [
+  { "pack": "hits", "from": 232.64, "seconds": 0.5, "hit": 0, "gain": 3.7523 },
+  { "pack": "hits", "from": 233.39, "seconds": 4.52, "hit": 0, "gain": 4.2255 }
+ ],
+ "thunder": [
+  { "pack": "hits", "from": 238.16, "seconds": 14.1, "hit": 0, "gain": 11.1941 }
+ ],
+ "thunderFar": [
+  { "pack": "hits", "from": 252.51, "seconds": 18.5, "hit": 0, "gain": 8.7933 }
+ ],
+ "slamSteel": [
+  { "pack": "hits", "from": 271.26, "seconds": 3.2, "hit": 0, "gain": 2.2968 },
+  { "pack": "hits", "from": 274.71, "seconds": 3.2, "hit": 0, "gain": 2.6848 },
+  { "pack": "hits", "from": 278.16, "seconds": 3.2, "hit": 0, "gain": 2.6983 },
+  { "pack": "hits", "from": 281.61, "seconds": 3.2, "hit": 0, "gain": 2.5046 },
+  { "pack": "hits", "from": 285.06, "seconds": 3.2, "hit": 0, "gain": 2.1687 },
+  { "pack": "hits", "from": 288.51, "seconds": 3.2, "hit": 0, "gain": 2.8258 },
+  { "pack": "hits", "from": 291.96, "seconds": 3.2, "hit": 0, "gain": 2.2054 },
+  { "pack": "hits", "from": 295.41, "seconds": 3.2, "hit": 0, "gain": 2.7988 }
+ ],
+ "slapSteel": [
+  { "pack": "hits", "from": 298.86, "seconds": 2.2, "hit": 0, "gain": 2.431 },
+  { "pack": "hits", "from": 301.31, "seconds": 2.2, "hit": 0, "gain": 2.9442 },
+  { "pack": "hits", "from": 303.76, "seconds": 2.2, "hit": 0, "gain": 2.7107 },
+  { "pack": "hits", "from": 306.21, "seconds": 2.2, "hit": 0, "gain": 2.8764 },
+  { "pack": "hits", "from": 308.66, "seconds": 2.2, "hit": 0, "gain": 2.7878 },
+  { "pack": "hits", "from": 311.11, "seconds": 2.2, "hit": 0, "gain": 2.9943 }
+ ],
+ "cliffThump": [
+  { "pack": "hits", "from": 313.56, "seconds": 5.5, "hit": 0, "gain": 4.0075 },
+  { "pack": "hits", "from": 319.31, "seconds": 5.5, "hit": 0, "gain": 4.4946 },
+  { "pack": "hits", "from": 325.06, "seconds": 5.5, "hit": 0, "gain": 4.6104 },
+  { "pack": "hits", "from": 330.81, "seconds": 5.5, "hit": 0, "gain": 4.0628 },
+  { "pack": "hits", "from": 336.56, "seconds": 5.5, "hit": 0, "gain": 4.3843 },
+  { "pack": "hits", "from": 342.31, "seconds": 5.5, "hit": 0, "gain": 4.7866 }
+ ],
+ "farRoll": [
+  { "pack": "hits", "from": 348.06, "seconds": 17, "hit": 0, "gain": 4.1407 }
+ ],
+ "drips": [
+  { "pack": "boat", "from": 330.25, "seconds": 9, "hit": 0, "gain": 15.4355 }
+ ]
+}

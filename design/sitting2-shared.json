@@ -1,0 +1,58 @@
+{
+ "decided": {
+  "map": "A open cliff",
+  "opening": "A the reveal",
+  "listening": "headphones",
+  "licences": "CC0, CC BY or public domain for anything in the scene",
+  "screen": "3440x1440, picture 21:9, about 1920x1080 worth of pixels upscaled",
+  "beam": "four beams, narrow sideways, spread downwards so they sweep the sea and deck",
+  "season": "late December, about 06:15, fully dark, south-west Ireland",
+  "visit": "10 minutes, one full storm"
+ },
+ "testScene": {
+  "why": "Same scene, camera and wave moment in every comparison. Only the choice changes.",
+  "layout": "A in design/layouts.json",
+  "camera": "chase view about 9 m above the crest behind the boat, looking towards bearing 290, 24 mm full frame, 21:9",
+  "mustShow": [
+   "trawler, medium size, left or centre",
+   "lighthouse on its low headland",
+   "dark cliff wall on the right",
+   "one big wave rising in front",
+   "moon path on the water"
+  ],
+  "default": {
+   "moonBearing": 280,
+   "moonAltitude": 20,
+   "cloud": "broken",
+   "rain": "light",
+   "visibilityKm": 5,
+   "exposure": "normal",
+   "look": "plain, no lens effects"
+  }
+ },
+ "units": {
+  "wind": "m/s",
+  "rain": "mm/h",
+  "cloudCover": "0 to 1",
+  "visibility": "km",
+  "moonlight": "0 to 1 of a clear full moon",
+  "time": "minutes 0 to 10"
+ },
+ "gpuLock": "Before any GPU render or GPU timing run: mkdir C:/Users/Michael/AppData/Local/Temp/claude/s/366122297875/scratchpad/gpu.lock (mkdir fails if taken: wait and retry). Remove it with rmdir as soon as the batch ends. Hold it for at most about 5 minutes at a time.",
+ "sitting2Choices": {
+  "mood": "D working boat",
+  "realism": "C natural eye",
+  "moonHeight": 20,
+  "moonBearing": 280,
+  "ratio": "C lamps strong",
+  "exposure": "B normal",
+  "storm": "B passing squalls",
+  "clouds": "C volumetric",
+  "rain": "C squall curtain far off",
+  "mist": "B 1.5 km",
+  "lightning": "C rare strike far away",
+  "wind": "B strong",
+  "loading": "C out of the dark",
+  "completeLook": "A amber deck (look1)"
+ }
+}

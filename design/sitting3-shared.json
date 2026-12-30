@@ -1,0 +1,26 @@
+{
+ "about": "Shared rules for every sitting 3 comparison. Only the asset changes between pictures.",
+ "units": "metres, Z up in Blender, glTF exports Y up, real size, origin at waterline centre for boats and at sea level for land",
+ "look": "Amber deck: night, near-neutral greys, lamps 2700 K, weak moon, neutral black sea. No blue tint.",
+ "outputSize": "1290x540 for wide pictures, 1000x750 for stand pictures, JPEG q88",
+ "stand": {
+  "grey": "Fair neutral studio picture: plain dark grey turntable and backdrop (#26292a), soft even light, 50 mm lens, asset fills 80 percent of the picture. Same exposure for every option.",
+  "night": "The same stand and camera in our night light: moon 4100 K, 20 degrees high, weak; one warm 2700 K deck lamp from the side; surface wet.",
+  "turn": "8 stills at 45 degree steps of the grey stand, joined as an MP4 or numbered jpgs id-t0..t7"
+ },
+ "materialPanel": {
+  "layout": "One flat panel (2 x 2 m real size) and one ball (1 m) per material, same camera, two rows: dry on top, wet below; three columns of light: moon only, warm 2700 K deck lamp, passing lighthouse beam at a low angle",
+  "wetRule": "Darken base colour for porous surfaces, lower roughness, keep normal detail but soften small bumps under a water film; metal and glossy paint darken very little"
+ },
+ "score": ["shape", "close-up detail", "textures", "separate parts", "underwater hull (boats only)", "inside of wheelhouse (boats only)", "licence", "work needed"],
+ "budgets": {
+  "trawler": [300000, 100000, 30000],
+  "cliffSection": [250000, 60000, 15000],
+  "lighthouse": [80000, 25000, 6000],
+  "boulder": [60000, 15000, 3000],
+  "texturesTotalMB": 2048
+ },
+ "place": "Layout A, open cliff: see design/layouts.json. South-west Ireland, December, 6 am. Lamp 48 m above the sea on a low headland.",
+ "filesIn": "design/assets/models/<id>, design/assets/textures/<id> (Poly Haven: Diffuse, nor_gl, Rough, Displacement, AO, arm, Metal; ambientCG: files named inside). Read only.",
+ "gpuLock": "mkdir C:/Users/Michael/AppData/Local/Temp/claude/s/366122297875/scratchpad/gpu.lock before any GPU render, rmdir after; hold it at most about 5 minutes at a time; if it exists wait and retry"
+}

@@ -1,0 +1,32 @@
+.load { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #000; color: #edf0ec; font: 16px/1.45 "Segoe UI", system-ui, sans-serif; color-scheme: dark; cursor: default; user-select: none; }
+.load * { box-sizing: border-box; margin: 0; }
+.load [hidden] { display: none; }
+.load-gone { background: none; pointer-events: none; }
+
+.load-rain { position: absolute; inset: 0; opacity: .6; }
+.load-rain i { position: absolute; inset: -900px 0 0 -240px; background-size: 700px 900px; animation: load-fall 1.05s linear infinite; will-change: transform; }
+.load-rain i + i { inset: -630px 0 0 -170px; background-size: 490px 630px; animation: load-fall-far 1.15s linear infinite; opacity: .55; }
+@keyframes load-fall { to { transform: translate(233px, 900px); } }
+@keyframes load-fall-far { to { transform: translate(163px, 630px); } }
+
+.load-words, .load-fail { position: absolute; left: clamp(20px, 3.4vw, 120px); bottom: clamp(24px, 7vh, 100px); width: min(max(560px, 34vw), calc(100vw - 40px)); }
+.load-asking .load-words { visibility: hidden; }
+.load-big { display: block; font-size: clamp(28px, 2.2vw, 54px); line-height: 1.12; font-weight: 600; text-wrap: balance; }
+.load-small { display: block; margin-top: .45em; font-size: clamp(16px, 1.05vw, 24px); color: #b3bdba; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.load-line { height: 2px; margin-top: 18px; background: #2b3335; }
+.load-line i { display: block; height: 100%; background: #edf0ec; transform: scaleX(0); transform-origin: left; }
+.load-ask { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline: 0; }
+.load-ask .load-big { font-size: clamp(38px, 3.2vw, 80px); }
+
+.load-fail { pointer-events: auto; padding-top: 16px; border-top: 3px solid #ff7a5c; }
+.load-gone .load-fail { padding: 16px; background: #0d1112; }
+.load-gone .load-fail .load-big { font-size: 18px; }
+.load-gone .load-fail .load-small { font-size: 14px; }
+.load-fail div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.load-fail button { min-height: 44px; padding: 0 18px; border: 1px solid #87938f; border-radius: 3px; background: #0c1213; color: #edf0ec; font: inherit; cursor: pointer; }
+.load-fail [data-retry] { border-color: #edf0ec; background: #edf0ec; color: #0c1213; }
+.load-fail button:focus-visible { outline: 3px solid #ff7a5c; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .load-rain { display: none; } }
+.load-credits { position: absolute; right: 20px; bottom: 16px; padding: 6px; color: #8b9693; font-size: 14px; }
+.load-credits:hover, .load-credits:focus-visible { color: inherit; }

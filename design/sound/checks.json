@@ -1,0 +1,3245 @@
+{
+ "note": "Measured on the finished mp3 files after decoding. Nobody on the team has heard them. \"marks\" compare hits with the storm plan. In real recordings a hit often swells, so timingEachHitAlone is the better check.",
+ "selftest": {
+  "sine23": -22.993297101683194,
+  "sine33": -32.993297040683,
+  "gated": -23.01386867447007,
+  "tpQuarter": -5.924048431002856,
+  "onset": {
+   "t": 2.999,
+   "rise": 72
+  },
+  "loopFound": {
+   "wave": 1,
+   "waveLag": 8,
+   "pattern": 1,
+   "patternLag": 8
+  },
+  "noLoop": {
+   "wave": 0.007,
+   "waveLag": 11.28,
+   "pattern": 0.063,
+   "patternLag": 3.75
+  },
+  "placingDelay": [
+   [
+    "stereo",
+    2
+   ],
+   [
+    "3d",
+    2.0060625
+   ]
+  ],
+  "airCut90": 6353,
+  "airCut350": 3034
+ },
+ "timingEachHitAlone": [
+  {
+   "placing": "stereo",
+   "listen": "deck",
+   "event": "slam",
+   "expected": 7.5,
+   "heard": 7.5,
+   "errorMs": 0
+  },
+  {
+   "placing": "stereo",
+   "listen": "deck",
+   "event": "deck water",
+   "expected": 8.1,
+   "heard": 8.095,
+   "errorMs": -5
+  },
+  {
+   "placing": "stereo",
+   "listen": "deck",
+   "event": "cliff",
+   "expected": 11.63,
+   "heard": 11.624,
+   "errorMs": -5
+  },
+  {
+   "placing": "stereo",
+   "listen": "deck",
+   "event": "side slap",
+   "expected": 17,
+   "heard": 16.995,
+   "errorMs": -5
+  },
+  {
+   "placing": "stereo",
+   "listen": "deck",
+   "event": "crest",
+   "expected": 3.98,
+   "heard": 3.914,
+   "errorMs": -61
+  },
+  {
+   "placing": "3d",
+   "listen": "deck",
+   "event": "slam",
+   "expected": 7.5,
+   "heard": 7.5,
+   "errorMs": 0
+  },
+  {
+   "placing": "3d",
+   "listen": "deck",
+   "event": "deck water",
+   "expected": 8.1,
+   "heard": 8.101,
+   "errorMs": 1
+  },
+  {
+   "placing": "3d",
+   "listen": "deck",
+   "event": "cliff",
+   "expected": 11.63,
+   "heard": 11.63,
+   "errorMs": 1
+  },
+  {
+   "placing": "3d",
+   "listen": "deck",
+   "event": "side slap",
+   "expected": 17,
+   "heard": 17.001,
+   "errorMs": 1
+  },
+  {
+   "placing": "3d",
+   "listen": "deck",
+   "event": "crest",
+   "expected": 3.98,
+   "heard": 3.921,
+   "errorMs": -54
+  },
+  {
+   "placing": "bed3d",
+   "listen": "deck",
+   "event": "slam",
+   "expected": 7.5,
+   "heard": 7.5,
+   "errorMs": 0
+  },
+  {
+   "placing": "bed3d",
+   "listen": "deck",
+   "event": "deck water",
+   "expected": 8.1,
+   "heard": 8.101,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "deck",
+   "event": "cliff",
+   "expected": 11.63,
+   "heard": 11.63,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "deck",
+   "event": "side slap",
+   "expected": 17,
+   "heard": 17.001,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "deck",
+   "event": "crest",
+   "expected": 3.98,
+   "heard": 3.921,
+   "errorMs": -54
+  },
+  {
+   "placing": "bed3d",
+   "listen": "outside",
+   "event": "slam",
+   "expected": 7.6,
+   "heard": 7.601,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "outside",
+   "event": "deck water",
+   "expected": 8.19,
+   "heard": 8.195,
+   "errorMs": 0
+  },
+  {
+   "placing": "bed3d",
+   "listen": "outside",
+   "event": "cliff",
+   "expected": 11.63,
+   "heard": 11.634,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "outside",
+   "event": "side slap",
+   "expected": 17.08,
+   "heard": 17.078,
+   "errorMs": 1
+  },
+  {
+   "placing": "bed3d",
+   "listen": "outside",
+   "event": "crest",
+   "expected": 4,
+   "heard": 3.943,
+   "errorMs": -56
+  },
+  {
+   "placing": "bed3d",
+   "listen": "wheelhouse",
+   "event": "slam",
+   "expected": 7.5,
+   "heard": 7.5,
+   "errorMs": 0
+  },
+  {
+   "placing": "bed3d",
+   "listen": "wheelhouse",
+   "event": "deck water",
+   "expected": 8.1,
+   "heard": 8.102,
+   "errorMs": 2
+  },
+  {
+   "placing": "bed3d",
+   "listen": "wheelhouse",
+   "event": "cliff",
+   "expected": 11.64,
+   "heard": 11.638,
+   "errorMs": 2
+  },
+  {
+   "placing": "bed3d",
+   "listen": "wheelhouse",
+   "event": "side slap",
+   "expected": 17,
+   "heard": 17.002,
+   "errorMs": 2
+  },
+  {
+   "placing": "bed3d",
+   "listen": "wheelhouse",
+   "event": "crest",
+   "expected": 3.98,
+   "heard": 3.927,
+   "errorMs": -54
+  }
+ ],
+ "cuts": {
+  "sea-a": {
+   "cuts": [
+    {
+     "rec": "544119",
+     "name": "544119 right",
+     "from": 18,
+     "to": 38.5
+    }
+   ],
+   "live": []
+  },
+  "sea-b": {
+   "cuts": [
+    {
+     "rec": "544119",
+     "name": "544119 right",
+     "from": 18.6,
+     "to": 41
+    },
+    {
+     "rec": "426075",
+     "name": "far roar right",
+     "from": 52,
+     "to": 74.5
+    },
+    {
+     "rec": "42798",
+     "name": "deep rumble",
+     "from": 40,
+     "to": 62
+    },
+    {
+     "rec": "413326",
+     "name": "foam passing left",
+     "from": 132.6,
+     "to": 137.2
+    },
+    {
+     "rec": "413326",
+     "name": "foam passing right",
+     "from": 140.2,
+     "to": 145.4
+    },
+    {
+     "rec": "413326",
+     "name": "foam behind",
+     "from": 90.5,
+     "to": 98
+    },
+    {
+     "rec": "435668",
+     "name": "slop at the hull",
+     "from": 1,
+     "to": 22
+    }
+   ],
+   "live": []
+  },
+  "break-a": {
+   "cuts": [
+    {
+     "rec": "413326",
+     "name": "413326 right",
+     "from": 114,
+     "to": 134.6
+    }
+   ],
+   "live": []
+  },
+  "break-b": {
+   "cuts": [
+    {
+     "rec": "413326",
+     "name": "crest rising and tearing",
+     "from": 125.65,
+     "to": 127
+    },
+    {
+     "rec": "413326",
+     "name": "the fall",
+     "from": 118.05,
+     "to": 122.2
+    },
+    {
+     "rec": "376794",
+     "name": "low body of the fall",
+     "from": 25.9,
+     "to": 28.8
+    },
+    {
+     "rec": "426075",
+     "name": "second blow",
+     "from": 153.78,
+     "to": 156.3
+    },
+    {
+     "rec": "11505",
+     "name": "fizz",
+     "from": 57,
+     "to": 61.4
+    },
+    {
+     "rec": "384359",
+     "name": "far crest 1",
+     "from": 27.5,
+     "to": 31
+    },
+    {
+     "rec": "376794",
+     "name": "far crest 2",
+     "from": 32.4,
+     "to": 36.6
+    },
+    {
+     "rec": "426075",
+     "name": "far crest 3",
+     "from": 158.9,
+     "to": 163
+    },
+    {
+     "rec": "376794",
+     "name": "far crest 4",
+     "from": 40.2,
+     "to": 43.8
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": []
+  },
+  "hull-a": {
+   "cuts": [
+    {
+     "rec": "435668",
+     "name": "435668 right",
+     "from": 15.9,
+     "to": 36.6
+    }
+   ],
+   "live": []
+  },
+  "hull-b": {
+   "cuts": [
+    {
+     "rec": "205615",
+     "name": "steel boom of the slam",
+     "from": 0,
+     "to": 4.5
+    },
+    {
+     "rec": "384360",
+     "name": "thump and splash at the bow",
+     "from": 9.935,
+     "to": 10.42
+    },
+    {
+     "rec": "384360",
+     "name": "spray from the bow",
+     "from": 10.62,
+     "to": 12.2
+    },
+    {
+     "rec": "226381",
+     "name": "thrown water",
+     "from": 0.01,
+     "to": 1.5
+    },
+    {
+     "rec": "384359",
+     "name": "sheet of water on deck",
+     "from": 40.055,
+     "to": 43.6
+    },
+    {
+     "rec": "226381",
+     "name": "splash on deck",
+     "from": 0.05,
+     "to": 1.3
+    },
+    {
+     "rec": "381418",
+     "name": "freeing port 0",
+     "from": 4,
+     "to": 9.6
+    },
+    {
+     "rec": "381418",
+     "name": "freeing port 1",
+     "from": 30,
+     "to": 35.6
+    },
+    {
+     "rec": "11505",
+     "name": "water running aft",
+     "from": 69,
+     "to": 74
+    },
+    {
+     "rec": "435668",
+     "name": "side slap",
+     "from": 31.555,
+     "to": 33.2
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": [
+    "slam in the steel",
+    "drips",
+    "side slap steel"
+   ]
+  },
+  "cliff-a": {
+   "cuts": [
+    {
+     "rec": "376794",
+     "name": "376794 right",
+     "from": 34.7,
+     "to": 55.2
+    }
+   ],
+   "live": []
+  },
+  "cliff-b": {
+   "cuts": [
+    {
+     "rec": "384359",
+     "name": "crack on the rock",
+     "from": 75.775,
+     "to": 76.17
+    },
+    {
+     "rec": "193783",
+     "name": "boom in the tunnel",
+     "from": 17.875,
+     "to": 22
+    },
+    {
+     "rec": "376794",
+     "name": "wave bursting",
+     "from": 45.675,
+     "to": 49.4
+    },
+    {
+     "rec": "413326",
+     "name": "spray falling",
+     "from": 6,
+     "to": 9.8
+    },
+    {
+     "rec": "11505",
+     "name": "water pouring back",
+     "from": 106.3,
+     "to": 113.2
+    },
+    {
+     "rec": "449883",
+     "name": "surge at the foot",
+     "from": 9,
+     "to": 31
+    }
+   ],
+   "live": [
+    "thump and crack"
+   ]
+  },
+  "wind-a": {
+   "cuts": [
+    {
+     "rec": "463373",
+     "name": "463373 right",
+     "from": 32.6,
+     "to": 53.2
+    }
+   ],
+   "live": []
+  },
+  "wind-b": {
+   "cuts": [
+    {
+     "rec": "876000",
+     "name": "gusts right",
+     "from": 4.4,
+     "to": 13.4
+    },
+    {
+     "rec": "876000",
+     "name": "later gusts right",
+     "from": 200.4,
+     "to": 213
+    },
+    {
+     "rec": "463373",
+     "name": "whistle in the masts",
+     "from": 38.6,
+     "to": 59.5
+    },
+    {
+     "rec": "360633",
+     "name": "wires and rattle",
+     "from": 40,
+     "to": 61
+    },
+    {
+     "rec": "117610",
+     "name": "howl at the wheelhouse",
+     "from": 13,
+     "to": 28
+    },
+    {
+     "rec": "451958",
+     "name": "cloth flapping",
+     "from": 45,
+     "to": 66
+    }
+   ],
+   "live": [
+    "wire 12 mm",
+    "wire 16 mm",
+    "wire 10 mm",
+    "wire 20 mm",
+    "wire 7 mm",
+    "wire 14 mm"
+   ]
+  },
+  "rain-a": {
+   "cuts": [
+    {
+     "rec": "693095",
+     "name": "693095 right",
+     "from": 34,
+     "to": 42.6
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": []
+  },
+  "rain-b": {
+   "cuts": [
+    {
+     "rec": "572429",
+     "name": "rain on water right",
+     "from": 188,
+     "to": 201
+    },
+    {
+     "rec": "693095",
+     "name": "rain on metal 1",
+     "from": 38,
+     "to": 47
+    },
+    {
+     "rec": "866354",
+     "name": "rain on glass",
+     "from": 19,
+     "to": 28
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": [
+    "rain on steel 0",
+    "rain on steel 1",
+    "rain on steel 2",
+    "rain on steel 3",
+    "rain on steel 4",
+    "rain on steel 5",
+    "rain on the hood 0",
+    "rain on the hood 1",
+    "run-off",
+    "rain on sea 0",
+    "rain on sea 1",
+    "rain on sea 2",
+    "rain on sea 3"
+   ]
+  },
+  "boat-a": {
+   "cuts": [
+    {
+     "rec": "35499",
+     "name": "35499 right",
+     "from": 5.1,
+     "to": 25.5
+    }
+   ],
+   "live": []
+  },
+  "boat-b": {
+   "cuts": [
+    {
+     "rec": "35499",
+     "name": "diesel",
+     "from": 5,
+     "to": 25.6
+    },
+    {
+     "rec": "74915",
+     "name": "engine room",
+     "from": 3,
+     "to": 27
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 0",
+     "from": 235.5,
+     "to": 238.1
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 1",
+     "from": 217.8,
+     "to": 219.3
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 2",
+     "from": 221,
+     "to": 222.8
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 3",
+     "from": 239,
+     "to": 241
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 4",
+     "from": 146.2,
+     "to": 147.4
+    },
+    {
+     "rec": "269061",
+     "name": "metal groan 5",
+     "from": 225,
+     "to": 226.2
+    },
+    {
+     "rec": "61685",
+     "name": "chain 0",
+     "from": 18.75,
+     "to": 19.7
+    },
+    {
+     "rec": "61685",
+     "name": "chain 1",
+     "from": 23.9,
+     "to": 24.9
+    },
+    {
+     "rec": "61685",
+     "name": "chain 2",
+     "from": 4.1,
+     "to": 5
+    },
+    {
+     "rec": "61685",
+     "name": "chain 3",
+     "from": 13,
+     "to": 13.8
+    },
+    {
+     "rec": "145721",
+     "name": "rope 0",
+     "from": 21.5,
+     "to": 22.9
+    },
+    {
+     "rec": "145721",
+     "name": "rope 1",
+     "from": 24.85,
+     "to": 25.75
+    },
+    {
+     "rec": "145721",
+     "name": "rope 2",
+     "from": 26.2,
+     "to": 27.6
+    },
+    {
+     "rec": "438439",
+     "name": "loose gear 0",
+     "from": 7.35,
+     "to": 9.1
+    },
+    {
+     "rec": "438439",
+     "name": "loose gear 1",
+     "from": 14.3,
+     "to": 15.2
+    },
+    {
+     "rec": "438439",
+     "name": "loose gear 2",
+     "from": 11.55,
+     "to": 12.5
+    },
+    {
+     "rec": "438439",
+     "name": "loose gear 3",
+     "from": 16.5,
+     "to": 17.3
+    },
+    {
+     "rec": "474897",
+     "name": "wipers",
+     "from": 23.5,
+     "to": 30.6
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": [
+    "propeller",
+    "propeller thrash",
+    "exhaust",
+    "hull groan"
+   ]
+  },
+  "light-a": {
+   "cuts": [
+    {
+     "rec": "117610",
+     "name": "117610 right",
+     "from": 14,
+     "to": 35
+    }
+   ],
+   "live": []
+  },
+  "light-b": {
+   "cuts": [
+    {
+     "rec": "117610",
+     "name": "wind round the building right",
+     "from": 14,
+     "to": 35.5
+    },
+    {
+     "rec": "866354",
+     "name": "rain on the lantern glass",
+     "from": 19,
+     "to": 28
+    }
+   ],
+   "live": [
+    "motor hum and turning lens"
+   ]
+  },
+  "birds-a": {
+   "cuts": [
+    {
+     "rec": "538016",
+     "name": "gull",
+     "from": 8.28,
+     "to": 18.75
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": []
+  },
+  "birds-b": {
+   "cuts": [
+    {
+     "rec": "538016",
+     "name": "gull single call",
+     "from": 13.8,
+     "to": 14.3
+    },
+    {
+     "rec": "538016",
+     "name": "gull long call",
+     "from": 8.28,
+     "to": 12.8
+    },
+    {
+     "rec": "623933",
+     "name": "second gull, farther",
+     "from": 0.9,
+     "to": 5.5
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": [
+    "fulmar 0",
+    "fulmar 1",
+    "fulmar 2",
+    "fulmar 3"
+   ]
+  },
+  "thunder-a": {
+   "cuts": [
+    {
+     "rec": "367702",
+     "name": "367702 right",
+     "from": 0.1,
+     "to": 17.8
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": []
+  },
+  "thunder-b": {
+   "cuts": [
+    {
+     "rec": "367702",
+     "name": "near end of the roll",
+     "from": 3.4,
+     "to": 17.5
+    },
+    {
+     "rec": "367702",
+     "name": "far end of the roll",
+     "from": 15.5,
+     "to": 34
+    },
+    {
+     "rec": "544119",
+     "name": "quiet sea right",
+     "from": 20.4,
+     "to": 41
+    }
+   ],
+   "live": [
+    "far roll"
+   ]
+  }
+ },
+ "clips": {
+  "sea-a": {
+   "loudness": -24,
+   "truePeak": -6.53,
+   "seconds": 20,
+   "dc": [
+    -0.0000023,
+    -2.5e-7
+   ],
+   "rmsDb": [
+    -27.1,
+    -26.9
+   ],
+   "edge": 0.00001,
+   "range10to95": 11.8,
+   "octaves": {
+    "63": -40.4,
+    "125": -34.4,
+    "250": -33,
+    "500": -33.8,
+    "1000": -35.4,
+    "2000": -38.1,
+    "4000": -40.1,
+    "8000": -42.9,
+    "16000": -51,
+    "31.5": -47.2
+   },
+   "loop": {
+    "wave": 0.038,
+    "waveLag": 11.22,
+    "pattern": 0.096,
+    "patternLag": 6.27
+   },
+   "onsets": [],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "544119"
+    ],
+    "seconds": 40.99995833333333,
+    "makeMs": 286,
+    "placeMs": 106,
+    "limited": 0
+   }
+  },
+  "sea-b": {
+   "loudness": -24.01,
+   "truePeak": -9.73,
+   "seconds": 20,
+   "dc": [
+    -0.0000061,
+    0.0000032
+   ],
+   "rmsDb": [
+    -26.3,
+    -26.5
+   ],
+   "edge": 0.00009,
+   "range10to95": 6.5,
+   "octaves": {
+    "63": -37.5,
+    "125": -32.5,
+    "250": -31.2,
+    "500": -34,
+    "1000": -36.7,
+    "2000": -40.5,
+    "4000": -43,
+    "8000": -45.9,
+    "16000": -54.5,
+    "31.5": -44.3
+   },
+   "loop": {
+    "wave": 0.044,
+    "waveLag": 11.35,
+    "pattern": 0.067,
+    "patternLag": 7.47
+   },
+   "onsets": [],
+   "render": {
+    "sources": 9,
+    "live": [],
+    "recordings": [
+     "544119",
+     "426075",
+     "42798",
+     "413326",
+     "435668"
+    ],
+    "seconds": 150.09979166666665,
+    "makeMs": 2636,
+    "placeMs": 1162,
+    "limited": 0
+   }
+  },
+  "sea-c": {
+   "loudness": -24.01,
+   "truePeak": -2.53,
+   "seconds": 20,
+   "dc": [
+    0.0000031,
+    0.0000069
+   ],
+   "rmsDb": [
+    -26,
+    -26.9
+   ],
+   "edge": 0.00008,
+   "range10to95": 7.3,
+   "octaves": {
+    "63": -35.4,
+    "125": -35.1,
+    "250": -32.6,
+    "500": -33.1,
+    "1000": -35.3,
+    "2000": -38.4,
+    "4000": -41.6,
+    "8000": -46.5,
+    "16000": -53.5,
+    "31.5": -39.5
+   },
+   "loop": {
+    "wave": 0.032,
+    "waveLag": 11.29,
+    "pattern": 0.081,
+    "patternLag": 10.33
+   },
+   "onsets": [],
+   "render": {
+    "sources": 15,
+    "makeMs": 7477,
+    "placeMs": 440,
+    "limited": -0.83
+   }
+  },
+  "break-a": {
+   "loudness": -24,
+   "truePeak": -7.29,
+   "seconds": 20,
+   "dc": [
+    0.0000032,
+    -0.0000034
+   ],
+   "rmsDb": [
+    -28.2,
+    -28
+   ],
+   "edge": 0.00008,
+   "range10to95": 18.2,
+   "octaves": {
+    "63": -39,
+    "125": -34.5,
+    "250": -34.3,
+    "500": -36.1,
+    "1000": -37.2,
+    "2000": -39.7,
+    "4000": -43,
+    "8000": -46,
+    "16000": -54.1,
+    "31.5": -43.1
+   },
+   "loop": {
+    "wave": 0.039,
+    "waveLag": 8.14,
+    "pattern": 0.102,
+    "patternLag": 1.13
+   },
+   "onsets": [
+    {
+     "event": "collapse",
+     "expected": 3.98,
+     "t": 3.929,
+     "rise": 8,
+     "energy": {
+      "t": 3.983,
+      "riseDb": 8.2
+     },
+     "errorMs": -51,
+     "energyErrorMs": 3
+    }
+   ],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "413326"
+    ],
+    "seconds": 41.19991666666667,
+    "makeMs": 1046,
+    "placeMs": 243,
+    "limited": 0
+   }
+  },
+  "break-b": {
+   "loudness": -23.96,
+   "truePeak": -3.12,
+   "seconds": 20,
+   "dc": [
+    0.000011,
+    -8.2e-7
+   ],
+   "rmsDb": [
+    -28.2,
+    -32.2
+   ],
+   "edge": 0.00001,
+   "range10to95": 29.1,
+   "octaves": {
+    "63": -41.8,
+    "125": -35.8,
+    "250": -34.3,
+    "500": -37.1,
+    "1000": -39.4,
+    "2000": -43.9,
+    "4000": -47.1,
+    "8000": -52.5,
+    "16000": -62.7,
+    "31.5": -52.1
+   },
+   "loop": {
+    "wave": 0.054,
+    "waveLag": 0.67,
+    "pattern": 0.1,
+    "patternLag": 10.67
+   },
+   "onsets": [
+    {
+     "event": "collapse",
+     "expected": 3.98,
+     "t": 3.994,
+     "rise": 8.7,
+     "energy": {
+      "t": 3.993,
+      "riseDb": 8.5
+     },
+     "errorMs": 14,
+     "energyErrorMs": 13
+    }
+   ],
+   "render": {
+    "sources": 11,
+    "live": [],
+    "recordings": [
+     "413326",
+     "376794",
+     "426075",
+     "11505",
+     "384359",
+     "544119"
+    ],
+    "seconds": 71.91968750000001,
+    "makeMs": 949,
+    "placeMs": 834,
+    "limited": 0
+   }
+  },
+  "break-c": {
+   "loudness": -23.99,
+   "truePeak": -1.71,
+   "seconds": 20,
+   "dc": [
+    -7.8e-7,
+    1e-7
+   ],
+   "rmsDb": [
+    -29.2,
+    -35.4
+   ],
+   "edge": 0,
+   "range10to95": 20.5,
+   "octaves": {
+    "63": -47.5,
+    "125": -44,
+    "250": -41.3,
+    "500": -37.8,
+    "1000": -37.8,
+    "2000": -39.4,
+    "4000": -38.8,
+    "8000": -43.9,
+    "16000": -53.6,
+    "31.5": -52.9
+   },
+   "loop": {
+    "wave": 0.021,
+    "waveLag": 0.69,
+    "pattern": 0.142,
+    "patternLag": 9.92
+   },
+   "onsets": [
+    {
+     "event": "collapse",
+     "expected": 3.98,
+     "t": 3.983,
+     "rise": 12.2,
+     "energy": {
+      "t": 3.979,
+      "riseDb": 13.5
+     },
+     "errorMs": 3,
+     "energyErrorMs": -1
+    }
+   ],
+   "render": {
+    "sources": 16,
+    "makeMs": 9015,
+    "placeMs": 525,
+    "limited": -2.24
+   }
+  },
+  "hull-a": {
+   "loudness": -24.01,
+   "truePeak": -6.75,
+   "seconds": 20,
+   "dc": [
+    2.6e-7,
+    2.6e-7
+   ],
+   "rmsDb": [
+    -28,
+    -28
+   ],
+   "edge": 0.00011,
+   "range10to95": 12.1,
+   "octaves": {
+    "63": -52.4,
+    "125": -42.4,
+    "250": -36.3,
+    "500": -34.1,
+    "1000": -34.3,
+    "2000": -35.7,
+    "4000": -36.6,
+    "8000": -43.1,
+    "16000": -50.9,
+    "31.5": -66.7
+   },
+   "loop": {
+    "wave": 0.026,
+    "waveLag": 8.07,
+    "pattern": 0.131,
+    "patternLag": 6.21
+   },
+   "onsets": [
+    {
+     "event": "bow slam",
+     "expected": 7.5,
+     "t": 7.333,
+     "rise": 10.9,
+     "energy": {
+      "t": 7.5,
+      "riseDb": 7.9
+     },
+     "errorMs": -167,
+     "energyErrorMs": 0
+    },
+    {
+     "event": "water on deck",
+     "expected": 8.1,
+     "t": 8.089,
+     "rise": 6.9,
+     "energy": {
+      "t": 7.992,
+      "riseDb": 8.9
+     },
+     "errorMs": -11,
+     "energyErrorMs": -108
+    },
+    {
+     "event": "side slap",
+     "expected": 17,
+     "t": 17.071,
+     "rise": 7,
+     "energy": {
+      "t": 16.906,
+      "riseDb": 2.3
+     },
+     "errorMs": 71,
+     "energyErrorMs": -94
+    }
+   ],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "435668"
+    ],
+    "seconds": 41.39995833333333,
+    "makeMs": 441,
+    "placeMs": 211,
+    "limited": 0
+   }
+  },
+  "hull-b": {
+   "loudness": -24.01,
+   "truePeak": -6.67,
+   "seconds": 20,
+   "dc": [
+    0.0000015,
+    0.0000032
+   ],
+   "rmsDb": [
+    -30.8,
+    -30.6
+   ],
+   "edge": 0.00001,
+   "range10to95": 32.5,
+   "octaves": {
+    "63": -45.5,
+    "125": -37.6,
+    "250": -35.3,
+    "500": -37.8,
+    "1000": -39.9,
+    "2000": -42.4,
+    "4000": -46.9,
+    "8000": -54.8,
+    "16000": -60.8,
+    "31.5": -57.2
+   },
+   "loop": {
+    "wave": 0.052,
+    "waveLag": 9.41,
+    "pattern": 0.405,
+    "patternLag": 9.49
+   },
+   "onsets": [
+    {
+     "event": "bow slam",
+     "expected": 7.5,
+     "t": 7.502,
+     "rise": 18.4,
+     "energy": {
+      "t": 7.502,
+      "riseDb": 14.5
+     },
+     "errorMs": 2,
+     "energyErrorMs": 2
+    },
+    {
+     "event": "water on deck",
+     "expected": 8.1,
+     "t": 8.109,
+     "rise": 6.7,
+     "energy": {
+      "t": 8.112,
+      "riseDb": 2.8
+     },
+     "errorMs": 9,
+     "energyErrorMs": 12
+    },
+    {
+     "event": "side slap",
+     "expected": 17,
+     "t": 17.002,
+     "rise": 35.1,
+     "energy": {
+      "t": 17,
+      "riseDb": 30.1
+     },
+     "errorMs": 2,
+     "energyErrorMs": 0
+    }
+   ],
+   "render": {
+    "sources": 15,
+    "live": [
+     "slam in the steel",
+     "drips",
+     "side slap steel"
+    ],
+    "recordings": [
+     "205615",
+     "384360",
+     "226381",
+     "384359",
+     "381418",
+     "11505",
+     "435668",
+     "544119"
+    ],
+    "seconds": 73.11304166666667,
+    "makeMs": 3231,
+    "placeMs": 607,
+    "limited": 0
+   }
+  },
+  "hull-c": {
+   "loudness": -23.99,
+   "truePeak": -5.03,
+   "seconds": 20,
+   "dc": [
+    -0.0000016,
+    -5.9e-7
+   ],
+   "rmsDb": [
+    -30.6,
+    -30.9
+   ],
+   "edge": 0,
+   "range10to95": 20.1,
+   "octaves": {
+    "63": -45.3,
+    "125": -42,
+    "250": -36.2,
+    "500": -38.5,
+    "1000": -39.4,
+    "2000": -39.9,
+    "4000": -40.3,
+    "8000": -45.7,
+    "16000": -46.6,
+    "31.5": -49.7
+   },
+   "loop": {
+    "wave": 0.024,
+    "waveLag": 3.58,
+    "pattern": 0.236,
+    "patternLag": 9.47
+   },
+   "onsets": [
+    {
+     "event": "bow slam",
+     "expected": 7.5,
+     "t": 7.542,
+     "rise": 24.3,
+     "energy": {
+      "t": 7.54,
+      "riseDb": 19.4
+     },
+     "errorMs": 42,
+     "energyErrorMs": 40
+    },
+    {
+     "event": "water on deck",
+     "expected": 8.1,
+     "t": 8.108,
+     "rise": 17.5,
+     "energy": {
+      "t": 8.108,
+      "riseDb": 10
+     },
+     "errorMs": 8,
+     "energyErrorMs": 8
+    },
+    {
+     "event": "side slap",
+     "expected": 17,
+     "t": 17.006,
+     "rise": 22.8,
+     "energy": {
+      "t": 17.004,
+      "riseDb": 31.8
+     },
+     "errorMs": 6,
+     "energyErrorMs": 4
+    }
+   ],
+   "render": {
+    "sources": 19,
+    "makeMs": 7848,
+    "placeMs": 581,
+    "limited": 0
+   }
+  },
+  "cliff-a": {
+   "loudness": -23.98,
+   "truePeak": -5,
+   "seconds": 20,
+   "dc": [
+    -1.2e-7,
+    9e-7
+   ],
+   "rmsDb": [
+    -28.9,
+    -28.9
+   ],
+   "edge": 0.00018,
+   "range10to95": 19.6,
+   "octaves": {
+    "63": -39.9,
+    "125": -36.6,
+    "250": -36.1,
+    "500": -37.2,
+    "1000": -37.8,
+    "2000": -38.6,
+    "4000": -39.8,
+    "8000": -40.4,
+    "16000": -47.4,
+    "31.5": -46.7
+   },
+   "loop": {
+    "wave": 0.035,
+    "waveLag": 4.69,
+    "pattern": 0.108,
+    "patternLag": 9.51
+   },
+   "onsets": [
+    {
+     "event": "hit (90 m)",
+     "expected": 10.86,
+     "t": 10.747,
+     "rise": 5.6,
+     "energy": {
+      "t": 10.747,
+      "riseDb": 3.7
+     },
+     "errorMs": -113,
+     "energyErrorMs": -113
+    }
+   ],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "376794"
+    ],
+    "seconds": 40.99995833333333,
+    "makeMs": 410,
+    "placeMs": 161,
+    "limited": 0
+   }
+  },
+  "cliff-b": {
+   "loudness": -24.01,
+   "truePeak": -4.54,
+   "seconds": 20,
+   "dc": [
+    -3.5e-7,
+    5.1e-7
+   ],
+   "rmsDb": [
+    -27.9,
+    -32.5
+   ],
+   "edge": 0,
+   "range10to95": 23.2,
+   "octaves": {
+    "63": -38.7,
+    "125": -36.2,
+    "250": -35.3,
+    "500": -36.5,
+    "1000": -38.9,
+    "2000": -44,
+    "4000": -46.9,
+    "8000": -59.8,
+    "16000": -82.8,
+    "31.5": -48.5
+   },
+   "loop": {
+    "wave": 0.063,
+    "waveLag": 0.61,
+    "pattern": 0.218,
+    "patternLag": 10.77
+   },
+   "onsets": [
+    {
+     "event": "hit (90 m)",
+     "expected": 10.86,
+     "t": 10.87,
+     "rise": 12.3,
+     "energy": {
+      "t": 10.867,
+      "riseDb": 13.2
+     },
+     "errorMs": 10,
+     "energyErrorMs": 7
+    }
+   ],
+   "render": {
+    "sources": 7,
+    "live": [
+     "thump and crack"
+    ],
+    "recordings": [
+     "384359",
+     "193783",
+     "376794",
+     "413326",
+     "11505",
+     "449883"
+    ],
+    "seconds": 40.944854166666666,
+    "makeMs": 1498,
+    "placeMs": 1121,
+    "limited": 0
+   }
+  },
+  "cliff-c": {
+   "loudness": -24.02,
+   "truePeak": -5.09,
+   "seconds": 20,
+   "dc": [
+    0.0000064,
+    2.3e-7
+   ],
+   "rmsDb": [
+    -27.6,
+    -32.9
+   ],
+   "edge": 0,
+   "range10to95": 28,
+   "octaves": {
+    "63": -38.8,
+    "125": -35.1,
+    "250": -36.1,
+    "500": -37.7,
+    "1000": -37.8,
+    "2000": -41.9,
+    "4000": -45.2,
+    "8000": -59,
+    "16000": -84,
+    "31.5": -46.5
+   },
+   "loop": {
+    "wave": 0.081,
+    "waveLag": 0.63,
+    "pattern": 0.185,
+    "patternLag": 2.37
+   },
+   "onsets": [
+    {
+     "event": "hit (90 m)",
+     "expected": 10.86,
+     "t": 10.87,
+     "rise": 33.9,
+     "energy": {
+      "t": 10.871,
+      "riseDb": 30.6
+     },
+     "errorMs": 10,
+     "energyErrorMs": 11
+    }
+   ],
+   "render": {
+    "sources": 4,
+    "makeMs": 1122,
+    "placeMs": 1067,
+    "limited": 0
+   }
+  },
+  "wind-a": {
+   "loudness": -24.01,
+   "truePeak": -10.37,
+   "seconds": 20,
+   "dc": [
+    -5e-7,
+    -2.8e-7
+   ],
+   "rmsDb": [
+    -28.1,
+    -28.2
+   ],
+   "edge": 0,
+   "range10to95": 10.5,
+   "octaves": {
+    "63": -42.5,
+    "125": -38.7,
+    "250": -37.5,
+    "500": -36.6,
+    "1000": -39.9,
+    "2000": -30.8,
+    "4000": -50.5,
+    "8000": -56.5,
+    "16000": -72.2,
+    "31.5": -48.9
+   },
+   "loop": {
+    "wave": 0.031,
+    "waveLag": 11.93,
+    "pattern": 0.111,
+    "patternLag": 2.9
+   },
+   "onsets": [],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "463373"
+    ],
+    "seconds": 41.199958333333335,
+    "makeMs": 306,
+    "placeMs": 122,
+    "limited": 0
+   }
+  },
+  "wind-b": {
+   "loudness": -24.01,
+   "truePeak": -6.48,
+   "seconds": 20,
+   "dc": [
+    -0.000003,
+    0.0000025
+   ],
+   "rmsDb": [
+    -26.6,
+    -26.2
+   ],
+   "edge": 0.00005,
+   "range10to95": 10.3,
+   "octaves": {
+    "63": -35.5,
+    "125": -34.2,
+    "250": -32,
+    "500": -32.7,
+    "1000": -36.8,
+    "2000": -37.7,
+    "4000": -48.7,
+    "8000": -57,
+    "16000": -70.7,
+    "31.5": -40.6
+   },
+   "loop": {
+    "wave": 0.042,
+    "waveLag": 11.03,
+    "pattern": 0.146,
+    "patternLag": 8.34
+   },
+   "onsets": [],
+   "render": {
+    "sources": 14,
+    "live": [
+     "wire 12 mm",
+     "wire 16 mm",
+     "wire 10 mm",
+     "wire 20 mm",
+     "wire 7 mm",
+     "wire 14 mm"
+    ],
+    "recordings": [
+     "876000",
+     "463373",
+     "360633",
+     "117610",
+     "451958"
+    ],
+    "seconds": 121.09977083333332,
+    "makeMs": 9439,
+    "placeMs": 1056,
+    "limited": 0
+   }
+  },
+  "wind-c": {
+   "loudness": -24.01,
+   "truePeak": -7.56,
+   "seconds": 20,
+   "dc": [
+    -0.000012,
+    0.0000026
+   ],
+   "rmsDb": [
+    -27,
+    -26.7
+   ],
+   "edge": 0.00002,
+   "range10to95": 13.6,
+   "octaves": {
+    "63": -36.2,
+    "125": -37.9,
+    "250": -34.2,
+    "500": -31.7,
+    "1000": -36.1,
+    "2000": -37.8,
+    "4000": -42.5,
+    "8000": -49.8,
+    "16000": -60.6,
+    "31.5": -39.1
+   },
+   "loop": {
+    "wave": 0.038,
+    "waveLag": 11.77,
+    "pattern": 0.175,
+    "patternLag": 8.49
+   },
+   "onsets": [],
+   "render": {
+    "sources": 13,
+    "makeMs": 4502,
+    "placeMs": 561,
+    "limited": 0
+   }
+  },
+  "rain-a": {
+   "loudness": -24.01,
+   "truePeak": -11.45,
+   "seconds": 20,
+   "dc": [
+    7.4e-7,
+    0.0000029
+   ],
+   "rmsDb": [
+    -31.7,
+    -31.7
+   ],
+   "edge": 0.00001,
+   "range10to95": 29.9,
+   "octaves": {
+    "63": -50.3,
+    "125": -46.7,
+    "250": -37.3,
+    "500": -37.1,
+    "1000": -38.8,
+    "2000": -41,
+    "4000": -43,
+    "8000": -48.6,
+    "16000": -71.6,
+    "31.5": -63.4
+   },
+   "loop": {
+    "wave": 0.049,
+    "waveLag": 1.23,
+    "pattern": 0.075,
+    "patternLag": 10.75
+   },
+   "onsets": [],
+   "render": {
+    "sources": 4,
+    "live": [],
+    "recordings": [
+     "693095",
+     "544119"
+    ],
+    "seconds": 58.39991666666667,
+    "makeMs": 708,
+    "placeMs": 115,
+    "limited": 0
+   }
+  },
+  "rain-b": {
+   "loudness": -23.99,
+   "truePeak": -11,
+   "seconds": 20,
+   "dc": [
+    -4.1e-7,
+    -0.0000013
+   ],
+   "rmsDb": [
+    -31.2,
+    -31.1
+   ],
+   "edge": 0.00001,
+   "range10to95": 33.5,
+   "octaves": {
+    "63": -54.3,
+    "125": -42,
+    "250": -36.5,
+    "500": -37.8,
+    "1000": -40.1,
+    "2000": -40.9,
+    "4000": -40.7,
+    "8000": -43.5,
+    "16000": -51.9,
+    "31.5": -66.3
+   },
+   "loop": {
+    "wave": 0.031,
+    "waveLag": 0.59,
+    "pattern": 0.063,
+    "patternLag": 9.79
+   },
+   "onsets": [],
+   "render": {
+    "sources": 20,
+    "live": [
+     "rain on steel 0",
+     "rain on steel 1",
+     "rain on steel 2",
+     "rain on steel 3",
+     "rain on steel 4",
+     "rain on steel 5",
+     "rain on the hood 0",
+     "rain on the hood 1",
+     "run-off",
+     "rain on sea 0",
+     "rain on sea 1",
+     "rain on sea 2",
+     "rain on sea 3"
+    ],
+    "recordings": [
+     "572429",
+     "693095",
+     "866354",
+     "544119"
+    ],
+    "seconds": 94.19985416666667,
+    "makeMs": 11666,
+    "placeMs": 1040,
+    "limited": 0
+   }
+  },
+  "rain-c": {
+   "loudness": -24,
+   "truePeak": -8.63,
+   "seconds": 20,
+   "dc": [
+    7.2e-7,
+    0.0000011
+   ],
+   "rmsDb": [
+    -31.2,
+    -31.9
+   ],
+   "edge": 0.00001,
+   "range10to95": 24,
+   "octaves": {
+    "63": -50.6,
+    "125": -44.5,
+    "250": -40.8,
+    "500": -37.7,
+    "1000": -39.5,
+    "2000": -39.3,
+    "4000": -40.6,
+    "8000": -42.2,
+    "16000": -45,
+    "31.5": -56.9
+   },
+   "loop": {
+    "wave": 0.022,
+    "waveLag": 0.85,
+    "pattern": 0.074,
+    "patternLag": 4.97
+   },
+   "onsets": [],
+   "render": {
+    "sources": 23,
+    "makeMs": 9019,
+    "placeMs": 682,
+    "limited": 0
+   }
+  },
+  "boat-a": {
+   "loudness": -24.01,
+   "truePeak": -12.25,
+   "seconds": 20,
+   "dc": [
+    0.0000016,
+    -0.0000011
+   ],
+   "rmsDb": [
+    -25.8,
+    -25.8
+   ],
+   "edge": 0.00001,
+   "range10to95": 1.2,
+   "octaves": {
+    "63": -37.1,
+    "125": -28.2,
+    "250": -31.8,
+    "500": -37.6,
+    "1000": -39.9,
+    "2000": -52.9,
+    "4000": -61.1,
+    "8000": -65.7,
+    "16000": -69.3,
+    "31.5": -49.1
+   },
+   "loop": {
+    "wave": 0.322,
+    "waveLag": 0.55,
+    "pattern": 0.139,
+    "patternLag": 1.45
+   },
+   "onsets": [],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "35499"
+    ],
+    "seconds": 40.79991666666667,
+    "makeMs": 184,
+    "placeMs": 119,
+    "limited": 0
+   }
+  },
+  "boat-b": {
+   "loudness": -24.01,
+   "truePeak": -8.59,
+   "seconds": 20,
+   "dc": [
+    -0.0000018,
+    0.0000032
+   ],
+   "rmsDb": [
+    -26.1,
+    -25.7
+   ],
+   "edge": 0.00001,
+   "range10to95": 2.7,
+   "octaves": {
+    "63": -34.7,
+    "125": -30,
+    "250": -30.5,
+    "500": -37,
+    "1000": -39.9,
+    "2000": -44.3,
+    "4000": -52.8,
+    "8000": -59.6,
+    "16000": -69.1,
+    "31.5": -45.5
+   },
+   "loop": {
+    "wave": 0.066,
+    "waveLag": 3.45,
+    "pattern": 0.147,
+    "patternLag": 9.43
+   },
+   "onsets": [],
+   "render": {
+    "sources": 26,
+    "live": [
+     "propeller",
+     "propeller thrash",
+     "exhaust",
+     "hull groan"
+    ],
+    "recordings": [
+     "35499",
+     "74915",
+     "269061",
+     "61685",
+     "145721",
+     "438439",
+     "474897",
+     "544119"
+    ],
+    "seconds": 112.1717291666667,
+    "makeMs": 6107,
+    "placeMs": 1212,
+    "limited": 0
+   }
+  },
+  "boat-c": {
+   "loudness": -24.01,
+   "truePeak": -2.59,
+   "seconds": 20,
+   "dc": [
+    0.0000071,
+    -1.2e-7
+   ],
+   "rmsDb": [
+    -25.6,
+    -25.6
+   ],
+   "edge": 0,
+   "range10to95": 6.1,
+   "octaves": {
+    "63": -29.7,
+    "125": -33.1,
+    "250": -33.2,
+    "500": -33.2,
+    "1000": -39.1,
+    "2000": -42,
+    "4000": -46.2,
+    "8000": -54,
+    "16000": -69.4,
+    "31.5": -44.1
+   },
+   "loop": {
+    "wave": 0.114,
+    "waveLag": 0.52,
+    "pattern": 0.127,
+    "patternLag": 0.64
+   },
+   "onsets": [],
+   "render": {
+    "sources": 12,
+    "makeMs": 4846,
+    "placeMs": 448,
+    "limited": -3.32
+   }
+  },
+  "light-a": {
+   "loudness": -24.01,
+   "truePeak": -8.14,
+   "seconds": 20,
+   "dc": [
+    -9.1e-7,
+    -9.1e-7
+   ],
+   "rmsDb": [
+    -26.9,
+    -26.9
+   ],
+   "edge": 0,
+   "range10to95": 13.7,
+   "octaves": {
+    "63": -36,
+    "125": -35.9,
+    "250": -35.9,
+    "500": -35.6,
+    "1000": -30.1,
+    "2000": -47.9,
+    "4000": -61.2,
+    "8000": -74.7,
+    "16000": -77.1,
+    "31.5": -48.2
+   },
+   "loop": {
+    "wave": 0.044,
+    "waveLag": 11.74,
+    "pattern": 0.085,
+    "patternLag": 9.92
+   },
+   "onsets": [],
+   "render": {
+    "sources": 2,
+    "live": [],
+    "recordings": [
+     "117610"
+    ],
+    "seconds": 41.99995833333333,
+    "makeMs": 322,
+    "placeMs": 100,
+    "limited": 0
+   }
+  },
+  "light-b": {
+   "loudness": -24.01,
+   "truePeak": -8.81,
+   "seconds": 20,
+   "dc": [
+    1.6e-7,
+    -5.8e-7
+   ],
+   "rmsDb": [
+    -27,
+    -25.9
+   ],
+   "edge": 0.00002,
+   "range10to95": 6.5,
+   "octaves": {
+    "63": -40.9,
+    "125": -32,
+    "250": -32.8,
+    "500": -35.1,
+    "1000": -31.3,
+    "2000": -46.8,
+    "4000": -52.5,
+    "8000": -64.8,
+    "16000": -65.2,
+    "31.5": -57
+   },
+   "loop": {
+    "wave": 0.151,
+    "waveLag": 0.54,
+    "pattern": 0.083,
+    "patternLag": 10.73
+   },
+   "onsets": [],
+   "render": {
+    "sources": 4,
+    "live": [
+     "motor hum and turning lens"
+    ],
+    "recordings": [
+     "117610",
+     "866354"
+    ],
+    "seconds": 51.9999375,
+    "makeMs": 2374,
+    "placeMs": 1864,
+    "limited": 0
+   }
+  },
+  "light-c": {
+   "loudness": -24.01,
+   "truePeak": -9.62,
+   "seconds": 20,
+   "dc": [
+    -5.3e-7,
+    -0.0000067
+   ],
+   "rmsDb": [
+    -27.3,
+    -25.5
+   ],
+   "edge": 0.00002,
+   "range10to95": 6,
+   "octaves": {
+    "63": -45,
+    "125": -30.3,
+    "250": -31.9,
+    "500": -33.6,
+    "1000": -37.2,
+    "2000": -41.5,
+    "4000": -43.7,
+    "8000": -52.8,
+    "16000": -49,
+    "31.5": -56.8
+   },
+   "loop": {
+    "wave": 0.318,
+    "waveLag": 0.5,
+    "pattern": 0.203,
+    "patternLag": 6.98
+   },
+   "onsets": [],
+   "render": {
+    "sources": 4,
+    "makeMs": 1168,
+    "placeMs": 1004,
+    "limited": 0
+   }
+  },
+  "birds-a": {
+   "loudness": -24.01,
+   "truePeak": -11.58,
+   "seconds": 20,
+   "dc": [
+    7.8e-7,
+    3e-7
+   ],
+   "rmsDb": [
+    -36.4,
+    -29.4
+   ],
+   "edge": 0.00001,
+   "range10to95": 28.3,
+   "octaves": {
+    "63": -61.8,
+    "125": -56.4,
+    "250": -55.3,
+    "500": -55.2,
+    "1000": -33.5,
+    "2000": -38.4,
+    "4000": -40.3,
+    "8000": -58,
+    "16000": -72.7,
+    "31.5": -74.3
+   },
+   "loop": {
+    "wave": 0.057,
+    "waveLag": 1.26,
+    "pattern": 0.358,
+    "patternLag": 0.64
+   },
+   "onsets": [],
+   "render": {
+    "sources": 3,
+    "live": [],
+    "recordings": [
+     "538016",
+     "544119"
+    ],
+    "seconds": 51.6699375,
+    "makeMs": 224,
+    "placeMs": 318,
+    "limited": 0
+   }
+  },
+  "birds-b": {
+   "loudness": -24.04,
+   "truePeak": -5.98,
+   "seconds": 20,
+   "dc": [
+    0.000001,
+    6.7e-7
+   ],
+   "rmsDb": [
+    -32.5,
+    -27.6
+   ],
+   "edge": 0.00001,
+   "range10to95": 22.4,
+   "octaves": {
+    "63": -61.5,
+    "125": -52.1,
+    "250": -49.4,
+    "500": -45.6,
+    "1000": -31.5,
+    "2000": -36.3,
+    "4000": -38.4,
+    "8000": -52.5,
+    "16000": -61.8,
+    "31.5": -74
+   },
+   "loop": {
+    "wave": 0.042,
+    "waveLag": 0.62,
+    "pattern": 0.144,
+    "patternLag": 11.48
+   },
+   "onsets": [],
+   "render": {
+    "sources": 9,
+    "live": [
+     "fulmar 0",
+     "fulmar 1",
+     "fulmar 2",
+     "fulmar 3"
+    ],
+    "recordings": [
+     "538016",
+     "623933",
+     "544119"
+    ],
+    "seconds": 50.819874999999996,
+    "makeMs": 766,
+    "placeMs": 1420,
+    "limited": 0
+   }
+  },
+  "birds-c": {
+   "loudness": -24.02,
+   "truePeak": -2.53,
+   "seconds": 20,
+   "dc": [
+    0.0000025,
+    0.0000049
+   ],
+   "rmsDb": [
+    -29.1,
+    -29.1
+   ],
+   "edge": 0.00001,
+   "range10to95": 19.5,
+   "octaves": {
+    "63": -51.6,
+    "125": -46.8,
+    "250": -43.8,
+    "500": -39,
+    "1000": -33.9,
+    "2000": -34.2,
+    "4000": -36.9,
+    "8000": -46.8,
+    "16000": -55.1,
+    "31.5": -55.7
+   },
+   "loop": {
+    "wave": 0.027,
+    "waveLag": 8.44,
+    "pattern": 0.181,
+    "patternLag": 11.48
+   },
+   "onsets": [],
+   "render": {
+    "sources": 17,
+    "makeMs": 11733,
+    "placeMs": 1305,
+    "limited": -0.68
+   }
+  },
+  "thunder-a": {
+   "loudness": -24.01,
+   "truePeak": -2.86,
+   "seconds": 20,
+   "dc": [
+    1.7e-7,
+    0.0000011
+   ],
+   "rmsDb": [
+    -25.8,
+    -25.8
+   ],
+   "edge": 0.00001,
+   "range10to95": 31.4,
+   "octaves": {
+    "63": -28,
+    "125": -33.4,
+    "250": -36.2,
+    "500": -41.5,
+    "1000": -48.1,
+    "2000": -55.4,
+    "4000": -66.7,
+    "8000": -70.5,
+    "16000": -78.6,
+    "31.5": -35.7
+   },
+   "loop": {
+    "wave": 0.172,
+    "waveLag": 3.21,
+    "pattern": 0.142,
+    "patternLag": 3.37
+   },
+   "onsets": [],
+   "render": {
+    "sources": 4,
+    "live": [],
+    "recordings": [
+     "367702",
+     "544119"
+    ],
+    "seconds": 76.59991666666667,
+    "makeMs": 414,
+    "placeMs": 113,
+    "limited": 0
+   }
+  },
+  "thunder-b": {
+   "loudness": -24.01,
+   "truePeak": -2.56,
+   "seconds": 20,
+   "dc": [
+    2.2e-7,
+    7.9e-7
+   ],
+   "rmsDb": [
+    -25.3,
+    -26.2
+   ],
+   "edge": 0.00001,
+   "range10to95": 30.2,
+   "octaves": {
+    "63": -28.3,
+    "125": -32.3,
+    "250": -33.3,
+    "500": -58.3,
+    "1000": -65.5,
+    "2000": -68.3,
+    "4000": -70.4,
+    "8000": -73.5,
+    "16000": -81.5,
+    "31.5": -37.3
+   },
+   "loop": {
+    "wave": 0.082,
+    "waveLag": 1.81,
+    "pattern": 0.097,
+    "patternLag": 11.07
+   },
+   "onsets": [],
+   "render": {
+    "sources": 5,
+    "live": [
+     "far roll"
+    ],
+    "recordings": [
+     "367702",
+     "544119"
+    ],
+    "seconds": 75.40860416666668,
+    "makeMs": 691,
+    "placeMs": 1127,
+    "limited": -0.07
+   }
+  },
+  "thunder-c": {
+   "loudness": -24.01,
+   "truePeak": -6.38,
+   "seconds": 20,
+   "dc": [
+    -4.3e-7,
+    -9.8e-8
+   ],
+   "rmsDb": [
+    -27,
+    -28.8
+   ],
+   "edge": 0,
+   "range10to95": 30.9,
+   "octaves": {
+    "63": -29.9,
+    "125": -34.4,
+    "250": -43.1,
+    "500": -56.4,
+    "1000": -59.2,
+    "2000": -63.4,
+    "4000": -69.5,
+    "8000": -77.6,
+    "16000": -88.7,
+    "31.5": -36.6
+   },
+   "loop": {
+    "wave": 0.137,
+    "waveLag": 0.52,
+    "pattern": 0.104,
+    "patternLag": 10.33
+   },
+   "onsets": [],
+   "render": {
+    "sources": 10,
+    "makeMs": 7824,
+    "placeMs": 1010,
+    "limited": 0
+   }
+  },
+  "mix-placing-stereo": {
+   "loudness": -24.01,
+   "truePeak": -5.18,
+   "seconds": 20,
+   "dc": [
+    0.0000062,
+    -0.0000017
+   ],
+   "rmsDb": [
+    -25.9,
+    -28.1
+   ],
+   "edge": 0.00002,
+   "range10to95": 14.8,
+   "octaves": {
+    "63": -36.4,
+    "125": -35.3,
+    "250": -33.1,
+    "500": -34.6,
+    "1000": -35.3,
+    "2000": -36.8,
+    "4000": -40.5,
+    "8000": -44.6,
+    "16000": -53,
+    "31.5": -42.4
+   },
+   "loop": {
+    "wave": 0.031,
+    "waveLag": 7.86,
+    "pattern": 0.116,
+    "patternLag": 7.79
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.529,
+     "rise": 15.5,
+     "energy": {
+      "t": 7.526,
+      "riseDb": 14.2
+     },
+     "errorMs": -1,
+     "energyErrorMs": -4
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.594,
+     "rise": 8,
+     "energy": {
+      "t": 11.616,
+      "riseDb": 5.2
+     },
+     "errorMs": -36,
+     "energyErrorMs": -14
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 16.998,
+     "rise": 11.3,
+     "energy": {
+      "t": 16.998,
+      "riseDb": 8.4
+     },
+     "errorMs": -2,
+     "energyErrorMs": -2
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 2470,
+    "limited": 0,
+    "loudnessBeforeMatching": -15.03
+   }
+  },
+  "mix-placing-3d": {
+   "loudness": -24.01,
+   "truePeak": -5.51,
+   "seconds": 20,
+   "dc": [
+    0.0000029,
+    -0.0000042
+   ],
+   "rmsDb": [
+    -26,
+    -27
+   ],
+   "edge": 0.00002,
+   "range10to95": 13.8,
+   "octaves": {
+    "63": -37.5,
+    "125": -32.9,
+    "250": -31.3,
+    "500": -33.9,
+    "1000": -36.4,
+    "2000": -39.6,
+    "4000": -43.4,
+    "8000": -49.8,
+    "16000": -58.1,
+    "31.5": -47.6
+   },
+   "loop": {
+    "wave": 0.035,
+    "waveLag": 4.68,
+    "pattern": 0.107,
+    "patternLag": 5.33
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.535,
+     "rise": 14.7,
+     "energy": {
+      "t": 7.534,
+      "riseDb": 11
+     },
+     "errorMs": 5,
+     "energyErrorMs": 4
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.713,
+     "rise": 7.2,
+     "energy": {
+      "t": 11.64,
+      "riseDb": 3
+     },
+     "errorMs": 83,
+     "energyErrorMs": 10
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.004,
+     "rise": 11,
+     "energy": {
+      "t": 17.004,
+      "riseDb": 8.2
+     },
+     "errorMs": 4,
+     "energyErrorMs": 4
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 4761,
+    "limited": 0,
+    "loudnessBeforeMatching": -12.7
+   }
+  },
+  "mix-placing-bed": {
+   "loudness": -24.01,
+   "truePeak": -5.63,
+   "seconds": 20,
+   "dc": [
+    0.0000015,
+    0.0000021
+   ],
+   "rmsDb": [
+    -26.1,
+    -27.2
+   ],
+   "edge": 0.00002,
+   "range10to95": 15.4,
+   "octaves": {
+    "63": -37.6,
+    "125": -33.2,
+    "250": -31.4,
+    "500": -33.9,
+    "1000": -36.3,
+    "2000": -39.5,
+    "4000": -43.3,
+    "8000": -49.2,
+    "16000": -57,
+    "31.5": -47
+   },
+   "loop": {
+    "wave": 0.034,
+    "waveLag": 3.8,
+    "pattern": 0.103,
+    "patternLag": 5.4
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.535,
+     "rise": 14.3,
+     "energy": {
+      "t": 7.534,
+      "riseDb": 10.9
+     },
+     "errorMs": 5,
+     "energyErrorMs": 4
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.714,
+     "rise": 6.9,
+     "energy": {
+      "t": 11.63,
+      "riseDb": 2.5
+     },
+     "errorMs": 84,
+     "energyErrorMs": 0
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.004,
+     "rise": 10.5,
+     "energy": {
+      "t": 17.004,
+      "riseDb": 7.9
+     },
+     "errorMs": 4,
+     "energyErrorMs": 4
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 4686,
+    "limited": 0,
+    "loudnessBeforeMatching": -12.81
+   }
+  },
+  "mix-listen-outside": {
+   "loudness": -24.01,
+   "truePeak": -3.86,
+   "seconds": 20,
+   "dc": [
+    0.0000018,
+    0.0000076
+   ],
+   "rmsDb": [
+    -25.3,
+    -27.8
+   ],
+   "edge": 0.00004,
+   "range10to95": 14.6,
+   "octaves": {
+    "63": -36.1,
+    "125": -32.4,
+    "250": -31.6,
+    "500": -33.8,
+    "1000": -36.7,
+    "2000": -40.8,
+    "4000": -42.6,
+    "8000": -48.4,
+    "16000": -55.8,
+    "31.5": -45.2
+   },
+   "loop": {
+    "wave": 0.045,
+    "waveLag": 7.84,
+    "pattern": 0.142,
+    "patternLag": 7.77
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.543,
+     "rise": 6.1,
+     "energy": {
+      "t": 7.484,
+      "riseDb": 5.7
+     },
+     "errorMs": 13,
+     "energyErrorMs": -46
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.736,
+     "rise": 6.3,
+     "energy": {
+      "t": 11.642,
+      "riseDb": 3.5
+     },
+     "errorMs": 106,
+     "energyErrorMs": 12
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.176,
+     "rise": 6.4,
+     "energy": {
+      "t": 17.142,
+      "riseDb": 1
+     },
+     "errorMs": 176,
+     "energyErrorMs": 142
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 5031,
+    "limited": 0,
+    "loudnessBeforeMatching": -16.29
+   }
+  },
+  "mix-listen-deck": {
+   "loudness": -24.01,
+   "truePeak": -5.63,
+   "seconds": 20,
+   "dc": [
+    0.0000015,
+    0.0000021
+   ],
+   "rmsDb": [
+    -26.1,
+    -27.2
+   ],
+   "edge": 0.00002,
+   "range10to95": 15.4,
+   "octaves": {
+    "63": -37.6,
+    "125": -33.2,
+    "250": -31.4,
+    "500": -33.9,
+    "1000": -36.3,
+    "2000": -39.5,
+    "4000": -43.3,
+    "8000": -49.2,
+    "16000": -57,
+    "31.5": -47
+   },
+   "loop": {
+    "wave": 0.034,
+    "waveLag": 3.8,
+    "pattern": 0.103,
+    "patternLag": 5.4
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.535,
+     "rise": 14.3,
+     "energy": {
+      "t": 7.534,
+      "riseDb": 10.9
+     },
+     "errorMs": 5,
+     "energyErrorMs": 4
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.714,
+     "rise": 6.9,
+     "energy": {
+      "t": 11.63,
+      "riseDb": 2.5
+     },
+     "errorMs": 84,
+     "energyErrorMs": 0
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.004,
+     "rise": 10.5,
+     "energy": {
+      "t": 17.004,
+      "riseDb": 7.9
+     },
+     "errorMs": 4,
+     "energyErrorMs": 4
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 4964,
+    "limited": 0,
+    "loudnessBeforeMatching": -12.81
+   }
+  },
+  "mix-listen-wheelhouse": {
+   "loudness": -24.01,
+   "truePeak": -2.56,
+   "seconds": 20,
+   "dc": [
+    0.0000022,
+    0.0000058
+   ],
+   "rmsDb": [
+    -25.5,
+    -26.5
+   ],
+   "edge": 0,
+   "range10to95": 14.3,
+   "octaves": {
+    "63": -34.6,
+    "125": -33.4,
+    "250": -28.8,
+    "500": -35,
+    "1000": -43.2,
+    "2000": -52.3,
+    "4000": -59.8,
+    "8000": -78.2,
+    "16000": -92.6,
+    "31.5": -44.4
+   },
+   "loop": {
+    "wave": 0.054,
+    "waveLag": 9.41,
+    "pattern": 0.092,
+    "patternLag": 11.54
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.406,
+     "rise": 6.3,
+     "energy": {
+      "t": 7.502,
+      "riseDb": 9.6
+     },
+     "errorMs": -124,
+     "energyErrorMs": -28
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.46,
+     "rise": 5.7,
+     "energy": {
+      "t": 11.67,
+      "riseDb": 5.2
+     },
+     "errorMs": -170,
+     "energyErrorMs": 40
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.176,
+     "rise": 5.6,
+     "energy": {
+      "t": 17.014,
+      "riseDb": 5
+     },
+     "errorMs": 176,
+     "energyErrorMs": 14
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 6422,
+    "limited": -3.33,
+    "loudnessBeforeMatching": -15.06
+   }
+  },
+  "mix-mood-true": {
+   "loudness": -24.01,
+   "truePeak": -5.63,
+   "seconds": 20,
+   "dc": [
+    0.0000013,
+    0.0000021
+   ],
+   "rmsDb": [
+    -26.1,
+    -27.2
+   ],
+   "edge": 0.00002,
+   "range10to95": 15.4,
+   "octaves": {
+    "63": -37.6,
+    "125": -33.2,
+    "250": -31.4,
+    "500": -33.9,
+    "1000": -36.3,
+    "2000": -39.5,
+    "4000": -43.3,
+    "8000": -49.2,
+    "16000": -57,
+    "31.5": -47
+   },
+   "loop": {
+    "wave": 0.034,
+    "waveLag": 3.8,
+    "pattern": 0.103,
+    "patternLag": 5.4
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.535,
+     "rise": 14.3,
+     "energy": {
+      "t": 7.534,
+      "riseDb": 10.9
+     },
+     "errorMs": 5,
+     "energyErrorMs": 4
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.714,
+     "rise": 6.9,
+     "energy": {
+      "t": 11.63,
+      "riseDb": 2.5
+     },
+     "errorMs": 84,
+     "energyErrorMs": 0
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.004,
+     "rise": 10.5,
+     "energy": {
+      "t": 17.004,
+      "riseDb": 7.9
+     },
+     "errorMs": 4,
+     "energyErrorMs": 4
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 5170,
+    "limited": 0,
+    "loudnessBeforeMatching": -12.81
+   }
+  },
+  "mix-mood-filmic": {
+   "loudness": -24.01,
+   "truePeak": -7.33,
+   "seconds": 20,
+   "dc": [
+    -0.0000094,
+    0.0000047
+   ],
+   "rmsDb": [
+    -25.2,
+    -26.9
+   ],
+   "edge": 0.00004,
+   "range10to95": 11.3,
+   "octaves": {
+    "63": -32.4,
+    "125": -32.3,
+    "250": -32.2,
+    "500": -35.1,
+    "1000": -36.5,
+    "2000": -39.8,
+    "4000": -44.2,
+    "8000": -49.8,
+    "16000": -57.1,
+    "31.5": -40.8
+   },
+   "loop": {
+    "wave": 0.051,
+    "waveLag": 0.51,
+    "pattern": 0.078,
+    "patternLag": 10.82
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.541,
+     "rise": 13.6,
+     "energy": {
+      "t": 7.54,
+      "riseDb": 7.8
+     },
+     "errorMs": 11,
+     "energyErrorMs": 10
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.604,
+     "rise": 6.1,
+     "energy": {
+      "t": 11.63,
+      "riseDb": 3.3
+     },
+     "errorMs": -26,
+     "energyErrorMs": 0
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.01,
+     "rise": 12.8,
+     "energy": {
+      "t": 17.01,
+      "riseDb": 7.6
+     },
+     "errorMs": 10,
+     "energyErrorMs": 10
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 5218,
+    "limited": 0,
+    "loudnessBeforeMatching": -11.9
+   }
+  },
+  "mix-mood-close": {
+   "loudness": -24.01,
+   "truePeak": -5.85,
+   "seconds": 20,
+   "dc": [
+    0.0000012,
+    0.0000034
+   ],
+   "rmsDb": [
+    -26.4,
+    -27.2
+   ],
+   "edge": 0.00002,
+   "range10to95": 13.8,
+   "octaves": {
+    "63": -38.6,
+    "125": -33.9,
+    "250": -31.8,
+    "500": -34.1,
+    "1000": -36.2,
+    "2000": -37.4,
+    "4000": -42.2,
+    "8000": -50.1,
+    "16000": -58.2,
+    "31.5": -46.5
+   },
+   "loop": {
+    "wave": 0.031,
+    "waveLag": 0.85,
+    "pattern": 0.103,
+    "patternLag": 10.71
+   },
+   "onsets": [
+    {
+     "event": "slam",
+     "expected": 7.53,
+     "t": 7.541,
+     "rise": 13.8,
+     "energy": {
+      "t": 7.54,
+      "riseDb": 8.7
+     },
+     "errorMs": 11,
+     "energyErrorMs": 10
+    },
+    {
+     "event": "cliff",
+     "expected": 11.63,
+     "t": 11.72,
+     "rise": 5.9,
+     "energy": {
+      "t": 11.514,
+      "riseDb": 2.4
+     },
+     "errorMs": 90,
+     "energyErrorMs": -116
+    },
+    {
+     "event": "slap",
+     "expected": 17,
+     "t": 17.01,
+     "rise": 12.8,
+     "energy": {
+      "t": 17.01,
+      "riseDb": 7.7
+     },
+     "errorMs": 10,
+     "energyErrorMs": 10
+    }
+   ],
+   "render": {
+    "sources": 101,
+    "placeMs": 5098,
+    "limited": 0,
+    "loudnessBeforeMatching": -10.77
+   }
+  }
+ },
+ "sources": [
+  {
+   "for": "sea",
+   "url": "https://czasopisma.pan.pl/Content/98387",
+   "says": "A search summary of papers citing Bolin and Abom 2010 (JASA 127, 2771): sound of waves in air has a broad top near 1000 Hz for waves under 1 m and 250 to 400 Hz for bigger waves. The paper itself was not read, and the search did not say which citing paper this comes from; this link is one of its results.",
+   "ours": "Broad top at 125 to 500 Hz, falling above. Agrees roughly. Waves of 11 m were not in those data."
+  },
+  {
+   "for": "breaking wave",
+   "url": "https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1994_LOEWEN_MELVILLE-JOURNAL_OF_THE_ACOUSTICAL_SOCIETY_OF_AMERICA_vol_95.pdf",
+   "says": "Search summary: plunging waves in a tank raise the level below about 500 Hz, spilling waves do not. That is under water.",
+   "ours": "The fall adds strong sound from about 30 Hz up."
+  },
+  {
+   "for": "wires",
+   "url": "https://en.wikipedia.org/wiki/Aeolian_sound",
+   "says": "Pitch = about 0.2 x wind speed / wire thickness.",
+   "ours": "Used directly. A 12 mm wire at 26 m/s gives about 430 Hz. Wire sizes and the loudness law (wind speed to the third power) are guesses."
+  },
+  {
+   "for": "wind",
+   "url": "https://physics.byu.edu/docs/publication/4676",
+   "says": "Search summary: outdoor wind noise is strongest at low frequencies and falls about 26.7 dB per decade in one range. That is noise at a microphone.",
+   "ours": "Strongest below 500 Hz and falling above. Not the same quantity, so only the shape is compared."
+  },
+  {
+   "for": "rain",
+   "url": "https://science.nasa.gov/earth-science/oceanography/listening-to-raindrops/",
+   "says": "Small drops make bubbles that ring at about 13 to 25 kHz, heavy rain is loud over a wide range. That is under water.",
+   "ours": "Broad from 250 Hz to 8 kHz. No measured spectrum in air was found for rain on sea or bare steel, so the rain colour is a guess."
+  },
+  {
+   "for": "thunder",
+   "url": "https://archive.cmb.ac.lk/items/2d490745-be2f-49f6-8521-ae3dcefa1628",
+   "says": "Search summary: rumbles have a mean base pitch of 63 Hz. Another result says most peaks are at or below about 50 Hz.",
+   "ours": "Strongest band 31 Hz, next 63 Hz. The crooked path idea follows Few's string of pearls model."
+  },
+  {
+   "for": "bubbles",
+   "url": "https://gamma.cs.unc.edu/SoundingLiquids/soundingliquids.pdf",
+   "says": "Bubble pitch depends on size (Minnaert), damping and a small pitch rise follow van den Doel 2005.",
+   "ours": "Pitch 3.26 / radius in metres. The exact damping numbers are from memory and were not confirmed."
+  },
+  {
+   "for": "fulmar",
+   "url": "https://fssbirding.org.uk/fulmarsonogram.htm",
+   "says": "Sound picture by Fraser Simpson, looked at only, nothing copied. Rough notes about 9 a second slowing to 3, strongest at 1 to 2 kHz.",
+   "ours": "Read by eye."
+  },
+  {
+   "for": "herring gull",
+   "url": "https://fssbirding.org.uk/herringgullsonogram.htm",
+   "says": "Sound picture by Fraser Simpson, looked at only. Notes about every 0.3 s, near 1.3 kHz with overtones, sliding down.",
+   "ours": "Read by eye."
+  },
+  {
+   "for": "loudness",
+   "url": "https://www.itu.int/rec/R-REC-BS.1770",
+   "says": "BS.1770 filters and gating, coefficients written from memory.",
+   "ours": "Test tones at -23 and -33 read right to 0.01, and the gated test tone reads -23.01."
+  },
+  {
+   "for": "lighthouse",
+   "url": "https://www.southernstar.ie/news/iconic-lighthouse-a-shining-light-of-irish-coast-for-140-years-4152054",
+   "says": "From research/facts-sound.json: a former keeper says there was no fog signal at Galley Head.",
+   "ours": "No foghorn in any clip."
+  },
+  {
+   "for": "lighthouse",
+   "url": "https://www.irishlights.ie/tourism/our-lighthouses/galley-head.aspx",
+   "says": "From research/facts-sound.json, question e4: what turns the lens.",
+   "ours": "No gear noise. The hum level and lens speed are guesses."
+  }
+ ]
+}

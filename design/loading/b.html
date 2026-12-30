@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="loading"><head><meta charset="utf-8"><title>Loading screen B, Sea chart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+<style>
+#stage{background:var(--sea)}[data-mode=open] #stage{background:#000;transition:background 1.2s}
+.chart{position:absolute;inset:0;transition:opacity 1.5s,transform 2.6s cubic-bezier(.4,0,.6,1)}
+[data-mode=open] .chart{opacity:0;transform:scale(1.12)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart text{font:400 var(--t,14px) Barlow,"Segoe UI",Arial,sans-serif;fill:#9fb0ad}
+.chart .place{font:500 calc(var(--t,14px)*1.35) "Barlow Condensed","Arial Narrow",Arial,sans-serif;fill:#d3dad6}
+.chart .leg{fill:#edf0ec;transition:fill-opacity .4s;font-size:calc(var(--t,14px)*1.1);paint-order:stroke;stroke:#12292d;stroke-width:5px;stroke-linejoin:round}
+.failed #base .d{opacity:.1}#base .d{transition:opacity .4s}
+.lamp{position:absolute;width:0;height:0}
+.lamp i{position:absolute;border-radius:50%;inset:calc(var(--r)*-1);background:conic-gradient(#fff7d600 0deg,#fff7d64d 4deg,#fff7d600 8deg 90deg,#fff7d64d 94deg,#fff7d600 98deg 180deg,#fff7d64d 184deg,#fff7d600 188deg 270deg,#fff7d64d 274deg,#fff7d600 278deg);mask:radial-gradient(circle closest-side,#000,transparent);animation:turn 19.2s linear infinite;will-change:transform}
+@keyframes turn{to{transform:rotate(1turn)}}
+.first{z-index:0}.frame{pointer-events:none}
+[data-mode=open] .first{transition:opacity 2.4s .7s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.lamp i{animation:none}[data-mode=open] .chart{transform:none;transition-duration:.6s}[data-mode=open] .first{transition:opacity .6s linear}}
+</style></head><body>
+<main id="stage">
+<div class="chart" id="chart"><svg id="base" aria-hidden="true"></svg><div class="lamp" id="lamp"><i></i></div><svg id="track" aria-hidden="true"></svg></div>
+<div class="frame"><img src="img/first-frame.jpg" alt="" draggable="false" class="first"></div>
+<div class="words">
+<div class="status"><p class="big" id="now">Downloading</p><p class="small" id="detail">Starting</p></div>
+<div class="fail" role="alert"><p class="big" id="failname"></p><p class="small" id="failfile"></p><p class="small" id="failwhy"></p>
+<div><button type="button" id="retry">Retry</button><button type="button" id="skip">Continue without it</button></div></div>
+<button type="button" class="ask" id="ask"><span class="big">Press any key</span><span class="small" id="sub">This also starts the sound</span></button>
+</div>
+<p class="say" id="say" role="status"></p>
+</main>
+<footer class="bar"><button type="button" id="again">Play again</button><button type="button" id="fail">Show a failed file</button><p>Acted-out example, <span>made-up sizes</span></p></footer>
+<script src="shared.js"></script>
+<script>
+/* Night chart drawn from layout A in design/layouts.json. Metres, north up, start point at 0,0. */
+(function () {
+  var COAST = [[-1000,560],[-820,520],[-640,470],[-520,440],[-455,400],[-440,300],[-425,215],[-385,165],[-340,170],[-318,225],[-310,300],[-280,365],[-180,385],[-60,352],[60,372],[170,350],[300,385],[430,360],[560,400],[720,375],[860,420],[1000,400]];
+  var LIGHT = [-380,195], REEF = [-395,105,22];
+  var DEPTH = [[0,12],[60,28],[150,42],[350,60],[900,80]];
+  var FILL = { 900: '#132d32', 350: '#163439', 150: '#193b41', 60: '#1d444a' };
+  /* The three legs: download, textures, shaders. The last one arrives on the boat's heading, 290 degrees. */
+  var WIDE = [[1090,-110],[700,-255],[420,-215],[205,-90],[0,0]], TALL = [[440,-330],[330,-425],[225,-330],[140,-85],[0,0]];
+  var $ = function (id) { return document.getElementById(id); }, p = 0, path, len, cuts, boat, done, legs, still = Loading.reduced.matches;
+  function dist(x, y) {
+    var best = 1e9, i, a, b, t, dx, dy;
+    for (i = 1; i < COAST.length; i++) {
+      a = COAST[i-1]; b = COAST[i]; dx = b[0]-a[0]; dy = b[1]-a[1];
+      t = Math.max(0, Math.min(1, ((x-a[0])*dx + (y-a[1])*dy) / (dx*dx + dy*dy)));
+      best = Math.min(best, Math.hypot(x-a[0]-t*dx, y-a[1]-t*dy));
+    }
+    return best;
+  }
+  function depth(d) {
+    for (var i = 1; i < DEPTH.length; i++) if (d <= DEPTH[i][0]) return DEPTH[i-1][1] + (DEPTH[i][1]-DEPTH[i-1][1]) * (d-DEPTH[i-1][0]) / (DEPTH[i][0]-DEPTH[i-1][0]);
+    return 80;
+  }
+  /* The layout has a point every 100 m or so. Fold small crags in between, always the same ones. */
+  var ROUGH = (function () {
+    var pts = [[-2600,700],[-1500,610]].concat(COAST, [[1500,450],[2600,420]]), n = 1, i, a, b, L, r, out;
+    for (var turn = 0; turn < 4; turn++) {
+      out = [pts[0]];
+      for (i = 1; i < pts.length; i++) {
+        a = pts[i-1]; b = pts[i]; L = Math.hypot(b[0]-a[0], b[1]-a[1]);
+        n = (n * 16807) % 2147483647; r = (n / 2147483647 - .5) * Math.min(L, 160) * .3;
+        if (L > 9) out.push([(a[0]+b[0])/2 - (b[1]-a[1])/L*r, (a[1]+b[1])/2 + (b[0]-a[0])/L*r]);
+        out.push(b);
+      }
+      pts = out;
+    }
+    return pts;
+  })();
+  /* smooth line through points */
+  function curve(pts) {
+    var s = 'M' + pts[0], i, a, b, c, d;
+    for (i = 0; i < pts.length - 1; i++) {
+      a = pts[i-1] || pts[i]; b = pts[i]; c = pts[i+1]; d = pts[i+2] || c;
+      s += 'C' + [b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6, c[0]-(d[0]-b[0])/6, c[1]-(d[1]-b[1])/6, c[0], c[1]].map(function (n) { return n.toFixed(1); });
+    }
+    return s;
+  }
+  function layout() {
+    var W = $('chart').clientWidth, H = $('chart').clientHeight, tall = W / H < 1.15;
+    var k = tall ? Math.max(W / 900, H / 1750) : Math.max(W / 2000, H / 900);
+    var cx = tall ? -60 : 0, cy = tall ? -105 : H / k > 800 ? 40 : 75, t = Math.max(14, Math.min(28, W / 112));
+    if (W < 500) cx = -75;
+    var X = function (x) { return W/2 + (x-cx)*k; }, Y = function (y) { return H/2 - (y-cy)*k; }, P = function (q) { return [X(q[0]), Y(q[1])]; };
+    var coast = ROUGH.map(P), boxes = [];
+    function box(x, y, w, end) { boxes.push([end ? x-w : x, y-t*1.3, end ? x : x+w, y+t*.5]); }
+    var line = 'M' + coast.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L');
+    var land = line + 'V-50H' + coast[0][0] + 'Z', s = '', d, x, y, i, n;
+    document.documentElement.style.setProperty('--t', t + 'px');
+    [900,350,150,60].forEach(function (o) {
+      s += '<path d="'+line+'" fill="none" stroke="#3f6166" stroke-width="'+(2*o*k+2)+'" stroke-linejoin="round"/><path d="'+line+'" fill="none" stroke="'+FILL[o]+'" stroke-width="'+(2*o*k)+'" stroke-linejoin="round"/>';
+    });
+    /* depths, on a loose grid so they look sounded and not printed */
+    var l = P(LIGHT), r = P(REEF), lx = l[0] + (tall ? 88 : -88)*k, sx = W - 200*k - t*1.6, sy = H - t*1.9;
+    box(lx, l[1], t*6.5, !tall); box(lx, l[1]+t*1.1, t*6.5, !tall); box(r[0]-20*k-6, r[1]+5, t*3, true); box(sx, sy, 200*k); box(sx, sy-t*1.2, 200*k);
+    var o0 = P([0,0]); box(o0[0]-t*2, o0[1]+t*.4, t*6, true);
+    var wp = (tall ? TALL : WIDE).slice(1, 4).map(P); wp.forEach(function (q) { box(q[0]+(tall ? -t : t*.5), q[1]-(tall ? 0 : t*.5), t*9, tall); });
+    var step = Math.max(150, 95 / k), names = '';
+    for (y = cy + H/2/k, n = 0; y > cy - H/2/k; y -= step * .72, n++) for (x = Math.floor((cx - W/2/k) / step) * step + (n % 2) * step / 2, i = 0; x < cx + W/2/k; x += step, i++) {
+      var jx = x + Math.sin(n*7.3+i*3.1)*step*.16, jy = y + Math.cos(n*4.7+i*5.9)*step*.13, px = X(jx), py = Y(jy);
+      d = dist(jx, jy);
+      var above = COAST.some(function (q, j) { return j && jx >= COAST[j-1][0] && jx <= q[0] && jy > COAST[j-1][1] - 30; });
+      if (above || d < 45 || px < 16 || px > W-34 || py < 20 || py > H-12) continue;
+      if (Math.hypot(jx, jy) * k < 74 || Math.hypot(jx-REEF[0], jy-REEF[1]) * k < 60 || Math.hypot(jx-LIGHT[0], jy-LIGHT[1]) * k < 70) continue;
+      if (boxes.some(function (q) { return px+t*1.4 > q[0]-6 && px < q[2]+6 && py > q[1]-4 && py-t < q[3]+4; })) continue;
+      if (px < Math.min(620, W) + 40 && py > H - (tall ? 150 : 210) * t / 14) continue;
+      if ((tall ? TALL : WIDE).some(function (q, j, all) { if (!j) return false; for (var m = 0; m <= 1; m += .1) if (Math.hypot(jx-all[j-1][0]-(q[0]-all[j-1][0])*m, jy-all[j-1][1]-(q[1]-all[j-1][1])*m) * k < 46) return true; })) continue;
+      names += '<text class="d" x="'+px.toFixed(0)+'" y="'+py.toFixed(0)+'">'+Math.round(depth(d))+'</text>';
+    }
+    s += names + '<path d="'+land+'" fill="#24231f"/><path d="'+line+'" fill="none" stroke="#b3bdba" stroke-width="1.6" stroke-linejoin="round"/>';
+    /* short ticks on the land side: the chart sign for a cliff */
+    var hach = '';
+    for (i = 1; i < coast.length; i++) { var a = coast[i-1], b = coast[i], L = Math.hypot(b[0]-a[0], b[1]-a[1]), m; for (m = L > 9 ? 4 : L/2; m < L; m += 9) { x = a[0]+(b[0]-a[0])*m/L; y = a[1]+(b[1]-a[1])*m/L; hach += 'M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+((b[1]-a[1])/L*8).toFixed(1)+' '+(-(b[0]-a[0])/L*8).toFixed(1); } }
+    s += '<path d="'+hach+'" stroke="#8b8a80" stroke-width="1" fill="none"/>';
+    s += '<circle cx="'+r[0]+'" cy="'+r[1]+'" r="'+Math.max(9, REEF[2]*k)+'" fill="#0c1213" fill-opacity=".45" stroke="#d3dad6" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/><path d="M'+(r[0]-5)+' '+r[1]+'h10M'+r[0]+' '+(r[1]-5)+'v10" stroke="#d3dad6" stroke-width="1.4"/>';
+    s += '<text x="'+(r[0]-Math.max(9,REEF[2]*k)-6)+'" y="'+(r[1]+5)+'" text-anchor="end">Reef</text>';
+    s += '<text class="place" x="'+lx+'" y="'+(l[1]-4)+'" text-anchor="'+(tall?'start':'end')+'">Lighthouse</text><text x="'+lx+'" y="'+(l[1]+t*1.05)+'" text-anchor="'+(tall?'start':'end')+'">lamp 48 m up</text>';
+    var cliff = P([tall ? 120 : 250, 470]); if (cliff[1] > t * 1.6) s += '<text class="place" x="'+cliff[0]+'" y="'+cliff[1]+'" text-anchor="middle">Cliffs, 70 m</text>';
+    /* scale and north */
+    s += '<path d="M'+sx+' '+(sy-6)+'v6h'+(200*k)+'v-6M'+(sx+100*k)+' '+(sy-4)+'v4" fill="none" stroke="#b3bdba" stroke-width="1.4"/><text x="'+(sx+200*k)+'" y="'+(sy-t*.8)+'" text-anchor="end">200 m</text>';
+    $('base').innerHTML = s;
+    /* a drawn star, not a letter, for the lamp */
+    var star = '', q; for (q = 0; q < 10; q++) { var rr = q % 2 ? 4 : 10, an = q * Math.PI / 5; star += (q ? 'L' : 'M') + (l[0]+Math.sin(an)*rr).toFixed(1) + ' ' + (l[1]-Math.cos(an)*rr).toFixed(1); }
+    $('lamp').style.left = l[0] + 'px'; $('lamp').style.top = l[1] + 'px'; $('lamp').style.setProperty('--r', 330*k + 'px');
+    var way = (tall ? TALL : WIDE).map(P), dd = curve(way), o = P([0,0]);
+    $('track').innerHTML = '<path d="'+star+'Z" fill="#fff7d6"/><path d="'+dd+'" fill="none" stroke="#edf0ec" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/><path id="done" d="'+dd+'" fill="none" stroke="#ff7a5c" stroke-width="'+t/5.2+'" stroke-linecap="round"/><g id="marks"></g><circle cx="'+o[0]+'" cy="'+o[1]+'" r="'+t*1.5+'" fill="none" stroke="#edf0ec" stroke-width="1.5"/><g id="boat"><path d="M0-15C5-8 6-2 6 11L-6 11C-6-2-5-8 0-15Z" fill="#edf0ec" stroke="#12292d" stroke-width="2.5" transform="scale('+t/12+')"/></g>';
+    done = $('done'); boat = $('boat'); len = done.getTotalLength(); done.style.strokeDasharray = len + ' ' + len;
+    /* legs are cut where each stage ends */
+    var marks = '', label = ['Files downloaded', 'Textures ready', 'Start point']; cuts = [.6, .85, 1];
+    cuts.forEach(function (c, j) {
+      var a = done.getPointAtLength(c*len), dy = j === 2 ? 0 : tall ? 5 : -t*.55, dx = j === 2 ? -t*2.1 : tall ? (j ? t : -t) : t*.7;
+      if (j < 2) marks += '<circle cx="'+a.x+'" cy="'+a.y+'" r="'+t*.32+'" fill="#12292d" stroke="#edf0ec" stroke-width="1.6"/>';
+      marks += '<text class="leg" x="'+(a.x+dx)+'" y="'+(a.y+dy+(j===2?t*.35:0))+'" text-anchor="'+(j===2||(tall&&!j)?'end':'start')+'">'+label[j]+'</text>';
+    });
+    $('marks').innerHTML = marks; legs = $('marks').querySelectorAll('text');
+    draw();
+  }
+  function draw() {
+    if (!done) return;
+    var at = p * len, a = done.getPointAtLength(Math.max(0, at-3)), b = done.getPointAtLength(Math.min(len, Math.max(at, 3) + 3)), c = done.getPointAtLength(at);
+    done.style.strokeDashoffset = len - at; done.style.opacity = at > 1 ? 1 : 0;
+    boat.setAttribute('transform', 'translate('+c.x+' '+c.y+') rotate('+(Math.atan2(b.x-a.x, a.y-b.y)*180/Math.PI)+')');
+    legs.forEach(function (el, j) { el.style.fillOpacity = p >= cuts[j] - .001 ? 1 : .62; });
+  }
+  addEventListener('resize', layout); layout();
+  Loading.run({
+    reset: function () { p = 0; draw(); },
+    /* with reduced motion the boat moves in ten steps instead of gliding */
+    progress: function (s) { var v = still ? Math.floor(s.p * 10 + .001) / 10 : s.p; if (v !== p) { p = v; draw(); } }
+  });
+})();
+</script>
+</body></html>

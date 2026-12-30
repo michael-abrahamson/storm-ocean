@@ -1,0 +1,599 @@
+{
+ "looks": [
+  {
+   "id": "look1",
+   "name": "Amber deck",
+   "feeling": "An old working boat. Warm, tired and safe against a black sea.",
+   "seen": "Warm 2700 K lamps on the wheelhouse, deck and mast.",
+   "good": "The boat is easy to find in every moment. The amber pool on the water is the strongest colour contrast.",
+   "bad": "All the paint turns yellow, so the boat loses its own colours. In heavy rain the glow turns to brown haze.",
+   "cost": "Eight lamps. Medium work for the graphics card.",
+   "colours": [
+    "#0c0c0c",
+    "#686868",
+    "#9a7642",
+    "#22211f",
+    "#b6976b"
+   ],
+   "frames": [
+    {
+     "id": "look1-1",
+     "moment": "Calm start",
+     "seen": "Broken heavy cloud, weak moon, light rain, clear to 3 km. An amber pool lies on the water beside the hull.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look1-2",
+     "moment": "Squall coming",
+     "seen": "A dark shelf of cloud and a rain curtain close in from the left. The wind is rising. The amber pool stands out as the left side goes dark.",
+     "settings": {
+      "visibilityKm": 1.5,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 0.5,
+      "gust": 0.5,
+      "mainWaveHeightM": 16.4,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look1-3",
+     "moment": "Squall hits",
+     "seen": "Driving rain, 700 m visibility, the moon is gone. The lamps turn the rain round the boat amber.",
+     "settings": {
+      "visibilityKm": 0.7,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 2.8,
+      "gust": 1.0,
+      "mainWaveHeightM": 17.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look1-4",
+     "moment": "Worst moment",
+     "seen": "The biggest wave. The bow climbs, spray blows over the boat, one far lightning strike glows through the rain. The spray over the bow glows amber.",
+     "settings": {
+      "visibilityKm": 0.9,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 2.4,
+      "gust": 1.0,
+      "mainWaveHeightM": 24.0,
+      "lightning": true,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look1-5",
+     "moment": "Moon returns",
+     "seen": "The rain has passed. The moon lights the water again and the wet boat shines. Amber on the hull, cold moon glitter behind it.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 0.0,
+      "gust": 0.35,
+      "mainWaveHeightM": 15.2,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look1-6",
+     "moment": "Close view",
+     "seen": "35 mm view from beside the aft deck, in calm start weather. Warm light on the deck, net drum and nearby water.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       190,
+       190,
+       190,
+       190,
+       150,
+       150,
+       170,
+       40
+      ],
+      "beam": 2.0,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": -0.8,
+      "lensMm": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "look2",
+   "name": "White work lights",
+   "feeling": "A modern boat at work. Hard, clear and exposed.",
+   "seen": "White 5500 K LED floodlights on the wheelhouse, deck and mast, with warm windows.",
+   "good": "Shows the most detail: wet steel, net, rails, foam and rain. Paint keeps its true colours.",
+   "bad": "White lamps, white foam and white moon look alike, so there is little colour. Rain and spray wash out the wheelhouse in the squall.",
+   "cost": "Eight lamps with sharp shadows. The heaviest of the three.",
+   "colours": [
+    "#0f0f0f",
+    "#6a6a6a",
+    "#b0aca1",
+    "#262626",
+    "#c6c3be"
+   ],
+   "frames": [
+    {
+     "id": "look2-1",
+     "moment": "Calm start",
+     "seen": "Broken heavy cloud, weak moon, light rain, clear to 3 km. White light on the water close to the hull. Only the windows are warm.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look2-2",
+     "moment": "Squall coming",
+     "seen": "A dark shelf of cloud and a rain curtain close in from the left. The wind is rising. White foam stands out hard against the dark squall.",
+     "settings": {
+      "visibilityKm": 1.5,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 0.5,
+      "gust": 0.5,
+      "mainWaveHeightM": 16.4,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look2-3",
+     "moment": "Squall hits",
+     "seen": "Driving rain, 700 m visibility, the moon is gone. The lamps turn the rain round the boat white.",
+     "settings": {
+      "visibilityKm": 0.7,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 2.8,
+      "gust": 1.0,
+      "mainWaveHeightM": 17.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look2-4",
+     "moment": "Worst moment",
+     "seen": "The biggest wave. The bow climbs, spray blows over the boat, one far lightning strike glows through the rain. The spray over the bow is lit bright white.",
+     "settings": {
+      "visibilityKm": 0.9,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 2.4,
+      "gust": 1.0,
+      "mainWaveHeightM": 24.0,
+      "lightning": true,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look2-5",
+     "moment": "Moon returns",
+     "seen": "The rain has passed. The moon lights the water again and the wet boat shines. White deck light and moon glitter look close in colour.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 0.0,
+      "gust": 0.35,
+      "mainWaveHeightM": 15.2,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look2-6",
+     "moment": "Close view",
+     "seen": "35 mm view from beside the aft deck, in calm start weather. Sharp shadows, bright wet surfaces, green net and warm windows.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 5500,
+      "lampMix": 1.9,
+      "lampPower": [
+       330,
+       330,
+       330,
+       330,
+       260,
+       260,
+       380,
+       60
+      ],
+      "beam": 2.0,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": -0.8,
+      "lensMm": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "look3",
+   "name": "Lantern in the dark",
+   "feeling": "Small and alone. The lighthouse is the only strong thing out there.",
+   "seen": "Bright warm windows, one shaded 2700 K deck lamp and the red side light.",
+   "good": "The most night-like. The lighthouse beam leads the eye and the windows feel lived in.",
+   "bad": "Most of the deck is hidden. The boat is hard to read in the squall. The green light is on the far side and cannot be seen from this camera.",
+   "cost": "One deck lamp, the windows and the small lights. The lightest of the three.",
+   "colours": [
+    "#0b0b0b",
+    "#676767",
+    "#e5d5b4",
+    "#262626",
+    "#665649"
+   ],
+   "frames": [
+    {
+     "id": "look3-1",
+     "moment": "Calm start",
+     "seen": "Broken heavy cloud, weak moon, light rain, clear to 3 km. Warm windows and a red side light. The beam is the strongest light.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look3-2",
+     "moment": "Squall coming",
+     "seen": "A dark shelf of cloud and a rain curtain close in from the left. The wind is rising. The boat is a small warm spot under the dark squall.",
+     "settings": {
+      "visibilityKm": 1.5,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 0.5,
+      "gust": 0.5,
+      "mainWaveHeightM": 16.4,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look3-3",
+     "moment": "Squall hits",
+     "seen": "Driving rain, 700 m visibility, the moon is gone. Only the windows and one lamp show through the rain.",
+     "settings": {
+      "visibilityKm": 0.7,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 2.8,
+      "gust": 1.0,
+      "mainWaveHeightM": 17.0,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look3-4",
+     "moment": "Worst moment",
+     "seen": "The biggest wave. The bow climbs, spray blows over the boat, one far lightning strike glows through the rain. The boat is nearly lost against the wave.",
+     "settings": {
+      "visibilityKm": 0.9,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.006,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 2.4,
+      "gust": 1.0,
+      "mainWaveHeightM": 24.0,
+      "lightning": true,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look3-5",
+     "moment": "Moon returns",
+     "seen": "The rain has passed. The moon lights the water again and the wet boat shines. The hull stays dark against moon glitter.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 0.0,
+      "gust": 0.35,
+      "mainWaveHeightM": 15.2,
+      "lightning": false,
+      "exposureShift": 0.0,
+      "lensMm": 24
+     }
+    },
+    {
+     "id": "look3-6",
+     "moment": "Close view",
+     "seen": "35 mm view from beside the aft deck, in calm start weather. One pool of light by the door. The rest of the deck is dark.",
+     "settings": {
+      "visibilityKm": 3.0,
+      "moonBearing": 280,
+      "moonHeight": 20,
+      "moonStrength": 0.3,
+      "lampKelvin": 2700,
+      "lampMix": 1.9,
+      "lampPower": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       120
+      ],
+      "beam": 3.5,
+      "rain": 0.3,
+      "gust": 0.15,
+      "mainWaveHeightM": 11.0,
+      "lightning": false,
+      "exposureShift": -0.8,
+      "lensMm": 35
+     }
+    }
+   ]
+  }
+ ],
+ "recommendation": "Amber deck. It keeps the boat readable in all five moments and gives the clearest contrast with the black sea. Use the stronger lighthouse beam from Lantern in the dark with it. That mix has not been drawn yet."
+}

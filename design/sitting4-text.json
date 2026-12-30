@@ -1,0 +1,25 @@
+{
+ "hero": "grey/opening-7.jpg",
+ "heroAlt": "The grey test version: the trawler, the cliff and the lighthouse",
+ "intro": "Sittings 4 and 5 are here together: what you hear, the birds, and how the final picture is drawn. My advice is already ticked everywhere, so you only change what you do not like.",
+ "meta": "Private design board for a night storm ocean scene: sound, birds, picture rendering, speed tests and tuning panel, with earlier choices below.",
+ "sound": "Use headphones and start at a low volume. Every clip is the same 20 seconds of storm at the same loudness, so only the sound itself changes. Nobody on the team can hear, so I checked them by measuring. Your ears decide.",
+ "first": "This is the full mix I advise, with all my ticks below. If you like it, you can keep everything and go on to the birds.",
+ "times": [["3 s","a wave breaks to the left"],["7.5 s","the bow slams, then water runs over the deck"],["11.6 s","a big wave hits the cliff far off"],["12.5 s","the rain arrives"],["14.2 s","the propeller lifts out and races"],["17 s","a slap on the left side"],["18 s","a trough, and it goes quiet"]],
+ "groups": {
+  "placing": ["How the sound is placed", "Which way should the sound come to you?"],
+  "listen": ["Where you listen from", "The final page can change this with the camera. This picks the main one."],
+  "mood": ["Mood of the mix", "How natural or how dramatic should it be?"],
+  "sea": ["Open sea", "The deep rumble and hiss all around."],
+  "break": ["Breaking waves", "A crest tears and falls at 3 seconds."],
+  "hull": ["Waves on the boat", "The slam at 7.5 seconds, then water on deck."],
+  "cliff": ["Waves on the cliff", "Heard from 90 m away, closer than in the full mix."],
+  "wind": ["Wind", "The roar, the gusts and the whistle in the wires."],
+  "rain": ["Rain", "It starts at 12.5 seconds."],
+  "boat": ["Engine and boat sound", "Listen for the propeller racing at 14.2 seconds."],
+  "light": ["Lighthouse sound", "Heard close to the tower."],
+  "birds": ["Bird calls", "Fulmars live on the cliff, and gulls follow the boat."],
+  "thunder": ["Thunder sound", "One far strike in the ten minutes."]
+ },
+ "mixes": ["placing", "listen", "mood"]
+}

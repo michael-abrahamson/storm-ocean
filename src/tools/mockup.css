@@ -1,0 +1,6 @@
+html, body { height: 100%; margin: 0; background: #000; }
+.mock-picture { position: fixed; inset: 0; background: var(--night) center / cover; }
+.mock-grey { background: #8a8f90; }
+.mock-note { position: fixed; left: 334px; bottom: 12px; z-index: 30; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 334px - max(24vw, 380px)); box-sizing: border-box; padding: 8px 12px; border-radius: 4px; background: #0d1112eb; color: #e9edeb; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+.mock-note p { margin: 0; }
+.mock-note .so-button { flex: none; }

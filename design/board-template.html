@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Storm ocean design board</title>
+<meta name="claude:search" content="Design review board for a realistic night storm ocean scene with a trawler, sea cliff and lighthouse. Compare three world maps, three storyboarded openings, a steering storyboard, real reference photos with credits, a gap report and a ranked technique list. Pick lettered options and copy the choices. Dark sea colours, wide pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1213;--sea:#12292d;--rock:#24231f;--ink:#edf0ec;--dim:#b3bdba;--red:#ff7a5c;--line:#34484b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+a{color:var(--ink);text-underline-offset:3px}
+h1,h2,h3,legend{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px);margin:0 0 12px}h2{font-size:clamp(32px,4vw,44px);margin:0 0 12px}h3{font-size:28px;margin:0 0 8px}h4{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}.lead{font-size:18px}.cap,small{color:var(--dim)}
+.band{padding:clamp(32px,4.5vw,68px) max(16px,calc((100vw - 1280px)/2),4vw)}.sea{background:var(--sea)}.rock{background:var(--rock)}
+.scroll{overflow-x:auto}
+header img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;min-height:230px}
+header .band{padding-block:28px 36px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);display:flex;overflow-x:auto;padding-inline:max(8px,calc((100vw - 1304px)/2))}
+nav a{flex:none;padding:12px;min-height:46px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.refnav{position:static;background:none;border:0;padding:0;margin:0 -12px 16px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0 18px}legend{font-size:26px;font-weight:700;padding:0;float:left;width:100%;margin-bottom:6px}fieldset>p{clear:both}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.opts label{display:flex;gap:12px;padding:14px;background:var(--bg);border:2px solid var(--line);border-radius:4px;cursor:pointer}
+.opts label:has(:checked){border-color:var(--red)}.opts input{accent-color:var(--red);width:20px;height:20px;flex:none;margin:3px 0 0}
+.opts b,.opts small{display:block}.opts small{font-size:15px;line-height:1.45;margin-top:4px}.opts i{font-style:normal;color:var(--red);font-weight:600;font-size:14.5px}
+button.act{font:600 17px Barlow,Arial,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--red);color:#1a0b07;cursor:pointer}
+#out{width:100%;min-height:290px;margin-top:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:14px;font:16px/1.5 Barlow,Arial,sans-serif;resize:vertical}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.find{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 40px}.find h3{font-size:23px}
+.lay,.sub{margin-top:52px}.map{min-width:900px}.map svg,.side svg{display:block;width:100%;height:auto}.side{min-width:760px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 36px;margin:20px 0}.cols ul{margin:0;padding-left:20px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;margin-top:18px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px}
+figure{margin:0}.pic{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}.pic img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}.ref .pic img{aspect-ratio:3/2}
+figcaption{padding-top:10px}.shot h4{font-size:19px}.shot h4 span{color:var(--red);font-weight:500;white-space:nowrap}
+.ref small{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}.ref small a{color:inherit}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0;font-size:15px}dt{color:var(--dim)}dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}td:first-child{font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}.tools label{font-weight:600}select{display:block;font:16px Barlow,Arial,sans-serif;min-height:46px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin-top:4px}
+.tech{list-style:none;padding:0;margin:0}.tech>li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:20px 0}.tech>li[hidden]{display:none}
+.rk{font:700 34px/1 "Barlow Condensed",Arial,sans-serif;color:var(--dim)}.tech h4{font-size:20px}.meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim);font-size:15px}.meta b{color:var(--ink)}.meta .d-use{color:var(--red)}
+@media(min-width:900px){.tech>li>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px}.tech dl{grid-column:2;grid-row:1/9}.tech h4,.tech p{grid-column:1}}
+.plain{padding-left:20px;columns:2 340px;column-gap:44px}.plain li{break-inside:avoid;margin-bottom:9px}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:46px}details ul{columns:2 340px;column-gap:44px;padding-left:20px}
+dialog{border:0;padding:0;background:#000;color:var(--ink);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}dialog[open]{display:grid;place-items:center}dialog img{max-width:100vw;max-height:calc(100dvh - 60px);width:100%;height:100%;object-fit:contain}dialog button{position:absolute;right:16px;bottom:8px}
+@media(max-width:640px){.shots,.views{grid-template-columns:minmax(0,1fr)}.tech>li{grid-template-columns:42px minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--dim);font-weight:400}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><img src="f/{{HERO}}.jpg" alt="{{HEROALT}}"><div class="band"><h1>Storm ocean design board</h1><p class="lead">{{INTRO}}</p></div></header>
+<nav aria-label="Sections"><a href="#choices">Your choices</a><a href="#findings">What I found</a><a href="#maps">Maps</a><a href="#openings">Openings</a><a href="#steering">Steering</a><a href="#references">Photos</a><a href="#gaps">Gap report</a><a href="#techniques">Techniques</a></nav>
+<main>
+<section class="band sea" id="choices"><h2>Your choices</h2><p>My recommendation is already picked in each one. Change what you like, then copy the list and paste it in our chat.</p><form>{{CHOICES}}</form><button class="act" id="copy" type="button">Copy my choices</button><textarea id="out" readonly aria-label="Your choices as text"></textarea></section>
+<section class="band" id="findings"><h2>What I found that changes the design</h2><ul class="find">{{FINDINGS}}</ul></section>
+<section class="band rock" id="maps"><h2>Three world maps</h2><p>North is up. The grid squares are 250 m. Numbers 1 to 5 are the fixed cameras: wide shot, boat deck, water level, cliff base, and looking up at the lighthouse. The coast is invented.</p><p>{{EDGE}}</p>{{MAPS}}</section>
+<section class="band" id="openings"><h2>Three openings</h2><p>{{SKETCH}}</p>{{OPEN}}</section>
+<section class="band sea" id="steering"><h2>The first five minutes of steering</h2><p>{{STEERLEAD}}</p><div class="shots">{{STEER}}</div></section>
+<section class="band" id="references"><h2>{{NREF}} real photos to copy from</h2><p>All are free to use. The title, author and licence are under each one. Press a photo to enlarge it.</p><nav class="refnav" aria-label="Photo subjects">{{REFNAV}}</nav>{{REFS}}</section>
+<section class="band rock" id="gaps"><h2>Gap report</h2><p>What the scene needs, what we have and how we can get the rest for nothing.</p><table class="stack"><thead><tr><th>Item</th><th>We have</th><th>Missing</th><th>Options</th><th>Licence</th><th>Cost</th><th>Risk</th></tr></thead><tbody>{{GAP}}</tbody></table><details><summary>Facts I checked, with sources</summary><ul>{{FACTS}}</ul></details></section>
+<section class="band" id="techniques"><h2>{{NPL}} techniques, best value first</h2><p>{{TECHLEAD}}</p><div class="tools"><label for="fg">Group<select id="fg"><option value="">All groups</option>{{GROUPS}}</select></label><label for="fd">Decision<select id="fd"><option value="">All decisions</option><option value="use">Use</option><option value="test">Test</option><option value="leave out">Leave out</option></select></label></div><p id="cnt" class="cap" aria-live="polite"></p><ol class="tech">{{TECH}}</ol></section>
+<section class="band sea" id="leftout"><h2>Good techniques we leave out</h2><p>These {{NNOT}} are worth knowing about, but do not suit this scene.</p><ul class="plain">{{NOTABLE}}</ul><details><summary>The other {{NREST}} guide entries we do not need</summary>{{REST}}</details></section>
+</main>
+<dialog id="big" aria-label="Enlarged picture"><img alt=""><button class="act" type="button">Close</button></dialog>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='storm-board-s1';
+for(const r of $$('.stack tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=r.closest('table').rows[0].cells[i].textContent);
+const read=()=>Object.fromEntries($$('form input:checked').map(i=>[i.name,i.value]));
+const show=()=>{$('#out').value='My choices for sitting 1:\n'+$$('fieldset').map(f=>f.dataset.q+': '+f.querySelector('input:checked').nextElementSibling.querySelector('b').textContent).join('\n')};
+try{for(const [n,v] of Object.entries(JSON.parse(localStorage.getItem(K)||'{}'))){const i=document.getElementById(n+'-'+v);if(i)i.checked=true}}catch{}
+if($('#out')){show();$('form').addEventListener('change',()=>{show();try{localStorage.setItem(K,JSON.stringify(read()))}catch{}});
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#out').value);b.textContent='Copied'}catch{$('#out').select();b.textContent='Press Ctrl+C to copy'}setTimeout(()=>b.textContent='Copy my choices',2500)});}
+const filt=()=>{let n=0;for(const l of $$('.tech>li')){l.hidden=!!($('#fg').value&&l.dataset.g!==$('#fg').value)||!!($('#fd').value&&l.dataset.d!==$('#fd').value);n+=!l.hidden}$('#cnt').textContent=n+' shown'};
+$('#fg').addEventListener('change',filt);$('#fd').addEventListener('change',filt);filt();
+for(const m of $$('.map'))m.parentNode.scrollLeft=m.offsetWidth*.42-m.parentNode.clientWidth/2;
+const d=$('#big');for(const b of $$('.pic'))b.addEventListener('click',()=>{const i=b.firstElementChild;d.firstElementChild.src=i.src;d.firstElementChild.alt=i.alt;d.showModal()});
+d.addEventListener('click',()=>d.close());
+}</script></body></html>

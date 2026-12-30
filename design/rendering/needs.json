@@ -1,0 +1,156 @@
+[
+ {
+  "name": "Moon light on the sea, moon 20 degrees up",
+  "value": "about 0.1 lux",
+  "why": "Sets how dark the whole night is.",
+  "source": "https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_60-5-3.pdf",
+  "guess": false
+ },
+ {
+  "name": "Sky brightness, clear night with a full moon",
+  "value": "0.0043 to 0.0069 cd/m2",
+  "why": "The dim light that fills the shadows.",
+  "source": "https://ar5iv.labs.arxiv.org/html/1307.2038",
+  "guess": false
+ },
+ {
+  "name": "Moon to sky ratio on level ground",
+  "value": "about 6 to 1 in a clear sky",
+  "why": "Decides how dark shadows are. Cloud lowers it.",
+  "source": "Our own calculation: 0.1 lux from the moon, and 3.14 x 0.0055 = 0.017 lux from an even sky.",
+  "guess": false
+ },
+ {
+  "name": "Moonlight through thick storm cloud",
+  "value": "lets through 0.07 to 0.17 (Navy chart: about 0.1 for black storm cloud)",
+  "why": "Used when cloud covers the moon.",
+  "source": "https://www.smhi.se/download/18.38e7941719209b36a1fc74e/1728370731276/RMK_81.pdf",
+  "guess": false
+ },
+ {
+  "name": "Brightness of the moon itself",
+  "value": "2500 to 5400 cd/m2",
+  "why": "Lets the moon be truly bright.",
+  "source": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(luminance)",
+  "guess": false
+ },
+ {
+  "name": "Deck lamp strength",
+  "value": "5,000 to 32,000 lumens each",
+  "why": "Sets the pool of light on the deck. We start at 5,000 because the look is dim and warm.",
+  "source": "https://nauticexpo.com/prod/haixing-maritime-electric-group/product-200380-605745.html",
+  "guess": false
+ },
+ {
+  "name": "Deck lamp colour",
+  "value": "2700 K",
+  "why": "Your approved Amber deck look. Real modern lamps are whiter, 5000 to 5700 K.",
+  "source": "design/looks/final/final.json, a choice of ours",
+  "guess": false
+ },
+ {
+  "name": "Deck light against moon light",
+  "value": "about 400 to 1",
+  "why": "Why the deck glows and the sea is black.",
+  "source": "Guess, our own calculation: a 5,000 lumen lamp spread over 155 degrees, 5 m away, gives about 41 lux. The moon gives 0.1.",
+  "guess": true
+ },
+ {
+  "name": "Navigation lights",
+  "value": "2 nm: 4.3 cd; 3 nm: 12 cd; 5 nm: 52 cd",
+  "why": "Must look tiny beside the deck lamps.",
+  "source": "https://www.law.cornell.edu/cfr/text/33/84.14",
+  "guess": false
+ },
+ {
+  "name": "Lighthouse beam",
+  "value": "2,500,000 cd for the old Fastnet light",
+  "why": "Sets how far the beam shows in rain.",
+  "source": "https://en.wikipedia.org/wiki/Fastnet_Lighthouse",
+  "guess": false
+ },
+ {
+  "name": "Water: how much it bends light",
+  "value": "1.335 at 500 nm (about 1.33 across visible)",
+  "why": "Gives 2 percent mirror looking straight down and nearly all at a low angle.",
+  "source": "https://en.wikipedia.org/wiki/Optical_properties_of_water_and_ice",
+  "guess": false
+ },
+ {
+  "name": "Water: loss of red light",
+  "value": "0.34 per metre",
+  "why": "Makes deep water blue-green black.",
+  "source": "https://omlc.org/spectra/water/data/pope97.txt",
+  "guess": false
+ },
+ {
+  "name": "Water: loss of green light",
+  "value": "0.0565 per metre",
+  "why": "Makes deep water blue-green black.",
+  "source": "https://omlc.org/spectra/water/data/pope97.txt",
+  "guess": false
+ },
+ {
+  "name": "Water: loss of blue light",
+  "value": "0.0092 per metre",
+  "why": "Makes deep water blue-green black.",
+  "source": "https://omlc.org/spectra/water/data/pope97.txt",
+  "guess": false
+ },
+ {
+  "name": "Mist and rain thickness",
+  "value": "0.0013 per metre at 3 km view, 0.0056 at 700 m",
+  "why": "Sets how far you can see.",
+  "source": "https://en.wikipedia.org/wiki/Visibility (3.912 divided by the distance)",
+  "guess": false
+ },
+ {
+  "name": "Camera exposure",
+  "value": "EV 4 for the lit deck, EV -4 for the moonlit sea",
+  "why": "Eight stops apart, so the deck and the sea cannot both be fully bright.",
+  "source": "Guess, our own calculation from the lamp and moon values above. A high full moon is listed as EV -3 to -2: https://en.wikipedia.org/wiki/Exposure_value",
+  "guess": true
+ },
+ {
+  "name": "Exposure in our test picture",
+  "value": "AgX 4.46 for the calm view, 2.56 for the close view",
+  "why": "Middle grey of your approved picture lands at 118 of 255 in all three curves.",
+  "source": "Measured, design/rendering/tone.html",
+  "guess": false
+ },
+ {
+  "name": "Movement of every pixel",
+  "value": "needed",
+  "why": "Smoothing from past frames and ray traced reflections both need it.",
+  "source": "Not built yet",
+  "guess": false
+ },
+ {
+  "name": "Clean first pass (depth and direction)",
+  "value": "needed",
+  "why": "Reflections, spray edges and corner darkening read it.",
+  "source": "The reflection test makes its own",
+  "guess": false
+ },
+ {
+  "name": "Smoothing for reflections",
+  "value": "needed",
+  "why": "Removes the dots seen close up. Guess: 0.3 ms.",
+  "source": "Guess",
+  "guess": true
+ },
+ {
+  "name": "Graphics memory",
+  "value": "ray tracing shapes 22.5 MB, baked light 5 to 16 MB",
+  "why": "Card has 6 GB. The risk tests used at most 2.1 GB, including other open programs.",
+  "source": "Measured for ray tracing and the tests. Baked light is worked out.",
+  "guess": false
+ },
+ {
+  "name": "Ray tracing hardware",
+  "value": "not available in a normal browser",
+  "why": "So we follow rays with ordinary graphics code.",
+  "source": "https://github.com/gpuweb/gpuweb/issues/535 and https://developer.chrome.com/docs/web-platform/webgpu/news",
+  "guess": false
+ }
+]

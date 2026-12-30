@@ -1,0 +1,492 @@
+[
+ {
+  "id": "boat-bara-segal",
+  "question": "Real trawler 1: Bara Segal (Irish)",
+  "value": {
+   "loa_m": 23.48,
+   "registered_m": 20.48,
+   "beam_m": 6.7,
+   "depth_m": 3.7,
+   "draught_m": null,
+   "displacement_t": null,
+   "gross_tonnage": 130,
+   "engine_kw": 360,
+   "built": "1983, France"
+  },
+  "answer": "Bara Segal was an Irish-owned steel stern trawler 23.5 m long, 6.7 m wide and 3.7 m deep with a 360 kW engine.",
+  "source_title": "MCIB report on the Bara Segal collision, 2002",
+  "source_url": "https://www.maiu.gov.ie/assets/files/pdf/bara_segal_full_report.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "boat-tit-bonhomme",
+  "question": "Real trawler 2: Tit Bonhomme (lost off West Cork, 2012)",
+  "value": {
+   "loa_m": 21.06,
+   "registered_m": 18.62,
+   "beam_m": 6.7,
+   "depth_m": 3.36,
+   "draught_m": null,
+   "displacement_t": null,
+   "gross_tonnage": 123,
+   "engine_kw": 501,
+   "built": "1988, France",
+   "drawing": "Builder's drawing is Appendix 7.1, page 23 of the report"
+  },
+  "answer": "Tit Bonhomme was a 21 m steel trawler with a shelter deck and transom stern, and the report includes the builder's drawing (free to read, not free to reuse; we could not render the page here).",
+  "source_title": "MCIB report on the sinking of the Tit Bonhomme",
+  "source_url": "https://www.maiu.gov.ie/assets/files/pdf/tit_bonhomme_revised_report_09042013.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "boat-searcher",
+  "question": "Real trawler 3: Searcher (Scotland)",
+  "value": {
+   "loa_m": 23.71,
+   "beam_m": 7.4,
+   "draught_m": 2.98,
+   "depth_m": null,
+   "gross_tonnage": 227,
+   "engine_kw": 492,
+   "built": 1988,
+   "propeller": "variable pitch in a Kort nozzle",
+   "net_drums": "2 split"
+  },
+  "answer": "Searcher is a 23.7 m steel trawler, 7.4 m wide with 3.0 m draught, the closest match to our 24 by 7.5 m.",
+  "source_title": "findafishingboat advert 131241 (archived)",
+  "source_url": "https://findafishingboat.com/trawler/ad-131241",
+  "confidence": "likely"
+ },
+ {
+  "id": "boat-adventurer",
+  "question": "Modern comparison with a drawing-quality data sheet",
+  "value": {
+   "loa_m": 23.95,
+   "lbp_m": 20.0,
+   "beam_m": 9.2,
+   "depth_m": 4.0,
+   "engine_hp": 1500,
+   "propeller_m": 2.7,
+   "gross_tonnage": 337
+  },
+  "answer": "The Macduff 23.95 m stern trawler is newer and much fatter than we want, but its photo shows a full profile.",
+  "source_title": "Macduff Ship Design data sheet",
+  "source_url": "https://www.macduffshipdesign.com/wp-content/uploads/2018/06/23.95m-Stern-Trawler-Adventurer-Data-Sheet.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "boat-displacement",
+  "question": "Displacement and draught for our boat",
+  "value": {
+   "suggested_draught_m": 3.3,
+   "rough_displacement_t": 260,
+   "basis": "our own estimate: 20.5 x 7.5 x 3.3 x 0.5 x 1.025"
+  },
+  "answer": "No real displacement figure was found; about 260 t with 3.3 m draught is only our estimate to tune.",
+  "source_title": "Own estimate",
+  "source_url": "",
+  "confidence": "not found"
+ },
+ {
+  "id": "boat-drawings",
+  "question": "Free general arrangement or lines drawings",
+  "value": {
+   "usable": "FAO Fishing Boat Design series has 15 m and 21 m steel drawings only",
+   "in_report": "https://www.maiu.gov.ie/assets/files/pdf/tit_bonhomme_revised_report_09042013.pdf"
+  },
+  "answer": "No openly licensed 24 m lines plan was found; the Tit Bonhomme builder's drawing can be looked at but not reused.",
+  "source_title": "FAO fishing safety and design pages",
+  "source_url": "https://www.fao.org/fishing-safety/about/vessels-and-equipment/",
+  "confidence": "not found"
+ },
+ {
+  "id": "prop-wheelhouse-mast",
+  "question": "Wheelhouse and mast height above water",
+  "value": {
+   "wheelhouse_top_above_water_m": "6 to 7",
+   "masthead_light_above_hull_m": ">=7.5 for a 7.5 m beam (max needed 12)",
+   "mast_top_above_water_m": "11 to 13"
+  },
+  "answer": "The forward masthead light must be at least 6 m above the hull, or the beam if wider, so ours sits 7.5 m or more up; the other heights are judged from photos.",
+  "source_title": "COLREGs Annex I section 2(a), reproduced by Cult of Sea",
+  "source_url": "https://cultofsea.com/colregs/annexes/annex-1-positioning-and-technical-details-of-lights-and-shapes/",
+  "confidence": "likely"
+ },
+ {
+  "id": "prop-lamps",
+  "question": "Lamp positions",
+  "value": {
+   "white_masthead": "high on forward mast",
+   "trawling": "green over white all-round on the mast",
+   "sides": "red port, green starboard on wheelhouse wings",
+   "stern": "white, low aft",
+   "deck_floods": "wheelhouse front and back, and gantry"
+  },
+  "answer": "A trawler at work shows green over white on the mast, side lights, a stern light and floodlights over the deck.",
+  "source_title": "US Coast Guard Navigation Rules 20-31 (Rule 26)",
+  "source_url": "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/Rules20-31.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "prop-propeller",
+  "question": "Propeller and rudder",
+  "value": {
+   "propeller_m": "2.0 (real: 2.0 on 22.7 m Mianda; 2.7 on wide modern 23.95 m)",
+   "nozzle": "yes",
+   "rudder": "single plate behind the nozzle, about 2 m tall x 1.2 m (judged from photos)"
+  },
+  "answer": "Use a 2 m propeller in a nozzle with one rudder behind it.",
+  "source_title": "findafishingboat advert 137149, Mianda",
+  "source_url": "https://www.findafishingboat.com/mianda/ad-137149",
+  "confidence": "likely"
+ },
+ {
+  "id": "prop-bulwark",
+  "question": "Bulwark height",
+  "value": {
+   "height_m": 1.0
+  },
+  "answer": "Make the bulwark or rail 1 m above the deck.",
+  "source_title": "US rule 46 CFR 28.410 (fishing vessels)",
+  "source_url": "https://www.law.cornell.edu/cfr/text/46/28.410",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "prop-netdrum",
+  "question": "Net drum size",
+  "value": {
+   "flange_diameter_m": "1.8 to 2.0",
+   "width_each_m": "1.0 to 1.5",
+   "basis": "judged from photos with people for scale"
+  },
+  "answer": "No drum drawing was found; from photos a split drum is about 2 m across.",
+  "source_title": "Own judgement from photo trawler-deck/04",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Irish_fishing_boat.jpg",
+  "confidence": "not found"
+ },
+ {
+  "id": "lh-galley",
+  "question": "Lighthouse 1: Galley Head, Co. Cork (recommended)",
+  "value": {
+   "tower_m": 21,
+   "light_above_high_water_m": 53,
+   "colour": "white tower, lantern and dome; red gallery rail; white walls and keepers' houses",
+   "character": "Fl(5) W 20s",
+   "range_nm": 23,
+   "optic": "first-order biform by Chance Brothers, 1907, kept at electrification in 1969; present state not checked",
+   "glazing": "16 faces, clear towards the sea, blanked towards land"
+  },
+  "answer": "Galley Head is a short white tower on a low dark headland in West Cork with five white flashes every 20 seconds.",
+  "source_title": "Irish Lights, Galley Head",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/galley-head.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "lh-hook",
+  "question": "Lighthouse 2: Hook Head, Co. Wexford",
+  "value": {
+   "tower_m": 35,
+   "light_above_high_water_m": 46,
+   "colour": "white with two black bands",
+   "character": "Fl W 3s",
+   "optic": "third-order revolving (1911); may not be current",
+   "old_tower_width_m": 12
+  },
+  "answer": "Hook Head is a very thick 35 m black and white tower, too big for our headland.",
+  "source_title": "Irish Lights, Hook Head",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/hook-head.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "lh-kinsale",
+  "question": "Lighthouse 3: Old Head of Kinsale",
+  "value": {
+   "tower_m": 30,
+   "light_above_high_water_m": 72,
+   "colour": "black with two white bands",
+   "character": "Fl(2) W 10s",
+   "optic_1907": "first-order biform"
+  },
+  "answer": "Old Head of Kinsale is a 30 m banded tower with its light 72 m up, too high for our map.",
+  "source_title": "Irish Lights, Old Head of Kinsale",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/old-head-of-kinsale.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "lh-galley-sizes",
+  "question": "Galley Head diameters, lantern and wall material",
+  "value": {
+   "shaft_diameter_m": 6.5,
+   "gallery_diameter_m": 7,
+   "lantern_diameter_m": 4.8,
+   "lantern_height_above_gallery_m": 9,
+   "wall": "painted masonry",
+   "method": "scaled from photo lighthouse-tower/01 with 21 m tower height"
+  },
+  "answer": "Scaled from the photo, the tower is about 6.5 m wide with a tall lantern about 4.8 m wide.",
+  "source_title": "Own measurement on a Commons photo",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Majak_irsko.jpg",
+  "confidence": "likely"
+ },
+ {
+  "id": "lh-beams",
+  "question": "Galley Head number of beams and turning",
+  "value": {
+   "beams": 5,
+   "rotation_s": 20
+  },
+  "answer": "Fl(5) every 20 s means a group of five flashes, which we can build as five beams turning once in 20 s (our reading, the real optic layout was not found).",
+  "source_title": "Irish Lights, Galley Head",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/galley-head.aspx",
+  "confidence": "likely"
+ },
+ {
+  "id": "lh-choice",
+  "question": "Which tower suits us",
+  "value": {
+   "pick": "Galley Head",
+   "note": "Our layout has ground 25 m and lamp 48 m, so either raise the ground to about 30 m or stretch the 21 m tower to about 25 m."
+  },
+  "answer": "Copy Galley Head: right size, right county, white walls that catch the beam and moon.",
+  "source_title": "Comparison of the three Irish Lights pages",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/galley-head.aspx",
+  "confidence": "likely"
+ },
+ {
+  "id": "lh-december",
+  "question": "What is there in December",
+  "value": {
+   "rails": "red gallery rail",
+   "buildings": "two keepers' houses (now holiday lets), outbuildings",
+   "walls": "white boundary wall round the station and stone field walls",
+   "staff": "automated, no keeper"
+  },
+  "answer": "The station is unmanned but the keepers' houses are let out, so one or two lit windows are plausible in December.",
+  "source_title": "Discover Ireland, Galley Head lightkeepers' cottages",
+  "source_url": "https://www.discoverireland.ie/accommodation/galley-head-lightkeeper-s-cottages-irish-landmark-trust",
+  "confidence": "likely"
+ },
+ {
+  "id": "rock-type",
+  "question": "Rock of south-west Irish cliffs",
+  "value": {
+   "type": "Old Red Sandstone (sandstone, siltstone, mudstone)",
+   "colours": "grey, grey-green, purple, dark red"
+  },
+  "answer": "The cliffs are folded Old Red Sandstone, mostly grey to grey-green at the coast with some purple and red.",
+  "source_title": "Geological Society geosite, Mizen Head",
+  "source_url": "https://geolsoc.org.uk/GeositesMizen",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "rock-layers",
+  "question": "Layer thickness, tilt and joint spacing",
+  "value": {
+   "tilt_deg": "50 to near vertical",
+   "bed_thickness_m": "0.1 to 2 (from photos)",
+   "joint_spacing_m": "0.5 to 3 (from photos)"
+  },
+  "answer": "Make steeply tilted thin beds with cross cracks; no measured thickness or joint spacing was found.",
+  "source_title": "Own judgement from Mizen Head and Galley Head photos",
+  "source_url": "https://commons.wikimedia.org/wiki/File:County_Cork_Mizen_Head_018.jpg",
+  "confidence": "not found"
+ },
+ {
+  "id": "rock-wet",
+  "question": "How dark the rock gets when wet",
+  "value": {
+   "albedo_multiplier": "about 0.5 to 0.7"
+  },
+  "answer": "Wet rough rock keeps roughly half to two thirds of its dry brightness and becomes much shinier.",
+  "source_title": "Lagarde, Water drop 3b: physically based wet surfaces",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "likely"
+ },
+ {
+  "id": "zone-order",
+  "question": "Order of seaweed and lichen bands",
+  "value": {
+   "bottom_to_top": [
+    "brown wrack and barnacles (between tides)",
+    "black lichen Verrucaria maura",
+    "grey and yellow lichens",
+    "grass"
+   ]
+  },
+  "answer": "From the sea up: brown weed and barnacles, a black lichen band, grey and orange-yellow lichen, then grass.",
+  "source_title": "MarLIN, Verrucaria maura on upper littoral fringe rock",
+  "source_url": "https://marlin.ac.uk/habitats/detail/37",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "zone-height",
+  "question": "Height of the black lichen and seaweed zones",
+  "value": {
+   "our_guess": {
+    "weed_top_above_mean_sea_m": 1.5,
+    "black_band_top_above_mean_sea_m": 8
+   }
+  },
+  "answer": "On very exposed shores the black band is wide and sits above high tide, but no height in metres was found, so 8 m is our guess.",
+  "source_title": "Wikipedia, Ballantine scale",
+  "source_url": "https://en.wikipedia.org/wiki/Ballantine_scale",
+  "confidence": "not found"
+ },
+ {
+  "id": "wet-rule",
+  "question": "How wetness changes any surface",
+  "value": {
+   "albedo_multiplier_range": [
+    0.2,
+    1.0
+   ],
+   "porous": "darkens most",
+   "non_porous": "barely darkens",
+   "roughness": "moves towards water (very smooth)",
+   "metal": "no darkening"
+  },
+  "answer": "Water darkens porous materials, hardly darkens sealed ones, and makes all of them shinier.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "wet-why",
+  "question": "Why wet things look darker",
+  "value": {
+   "cause": "light is trapped in the water film and absorbed more"
+  },
+  "answer": "The water film bounces light back into the surface, so more is absorbed.",
+  "source_title": "Lekner and Dorf, Why some things are darker when wet (1988), Applied Optics",
+  "source_url": "https://opg.optica.org/abstract.cfm?URI=ao-27-7-1278",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "wet-plaster",
+  "question": "Wet values for concrete and painted plaster",
+  "value": {
+   "albedo_times": "0.6 to 0.8",
+   "roughness_dry_to_wet": "0.9 to 0.3",
+   "note": "starting values to tune; only the general rule and the wood sample come from the source"
+  },
+  "answer": "Start concrete and painted plaster at 0.6 to 0.8 times dry brightness when wet.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "likely"
+ },
+ {
+  "id": "wet-rock",
+  "question": "Wet values for rock",
+  "value": {
+   "albedo_times": "0.5 to 0.7",
+   "roughness_dry_to_wet": "0.8 to 0.15",
+   "note": "starting values to tune; only the general rule and the wood sample come from the source"
+  },
+  "answer": "Start rock at 0.5 to 0.7 times dry brightness when wet.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "likely"
+ },
+ {
+  "id": "wet-paint",
+  "question": "Wet values for boat paint",
+  "value": {
+   "albedo_times": "0.9 to 1.0",
+   "roughness_dry_to_wet": "0.4 to 0.1",
+   "note": "starting values to tune; only the general rule and the wood sample come from the source"
+  },
+  "answer": "Start boat paint at 0.9 to 1.0 times dry brightness when wet.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "likely"
+ },
+ {
+  "id": "wet-wood",
+  "question": "Wet values for wood",
+  "value": {
+   "albedo_times": "0.4 to 0.8 (one measured sample: red 0.82, green 0.58, blue 0.38)",
+   "roughness_dry_to_wet": "0.7 to 0.2",
+   "note": "starting values to tune; only the general rule and the wood sample come from the source"
+  },
+  "answer": "Start wood at 0.4 to 0.8 times dry brightness when wet.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "likely"
+ },
+ {
+  "id": "wet-rope",
+  "question": "Wet values for rope and net",
+  "value": {
+   "albedo_times": "0.5 to 0.7",
+   "roughness_dry_to_wet": "0.9 to 0.4",
+   "note": "starting values to tune; only the general rule and the wood sample come from the source"
+  },
+  "answer": "Start rope and net at 0.5 to 0.7 times dry brightness when wet.",
+  "source_title": "Lagarde, Water drop 3b",
+  "source_url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+  "confidence": "not found"
+ },
+ {
+  "id": "size-checker",
+  "question": "Checker plate pattern",
+  "value": {
+   "bar_length_mm": 27,
+   "bar_width_mm": "5 to 9",
+   "pitch_mm": "45 to 54",
+   "raised_mm": "1 to 2",
+   "sheet_m": "1 x 2"
+  },
+  "answer": "Raised bars about 27 mm long, about 50 mm apart and 1 to 2 mm high.",
+  "source_title": "Tata Steel Durbar floor plate",
+  "source_url": "https://tatasteeluk.com/products/hot-rolled/durbar-floor-plate",
+  "confidence": "likely"
+ },
+ {
+  "id": "size-net",
+  "question": "Net mesh and twine",
+  "value": {
+   "mesh_mm": "80 to 120",
+   "twine_mm": "4 to 5"
+  },
+  "answer": "Trawl codend mesh is 80 to 120 mm with 4 to 5 mm twine.",
+  "source_title": "Scottish Marine and Freshwater Science 6(3), codend study",
+  "source_url": "https://www.gov.scot/publications/scottish-marine-freshwater-science-volume-6-number-3-effects-codend/",
+  "confidence": "confirmed"
+ },
+ {
+  "id": "size-rope",
+  "question": "Rope sizes",
+  "value": {
+   "trawl_combination_rope_mm": "16 to 22",
+   "mooring_rope_mm": "30 to 50 (our judgement)"
+  },
+  "answer": "Gear ropes are about 16 to 22 mm thick; mooring ropes thicker.",
+  "source_title": "NOAA trawl gear listing",
+  "source_url": "https://repository.library.noaa.gov/view/noaa/10937/noaa_10937_DS1.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "size-weld",
+  "question": "Weld seams",
+  "value": {
+   "fillet_leg_mm": "4 to 7",
+   "visible_seam_width_mm": "6 to 10 (judgement)"
+  },
+  "answer": "Weld seams are under 1 cm wide, with 4 to 7 mm leg on light plate.",
+  "source_title": "UK MCA MGN 629 Part 5, Welding",
+  "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/896377/MGN629_Part_5_Welding_R07.20.pdf",
+  "confidence": "likely"
+ },
+ {
+  "id": "size-rust",
+  "question": "Rust streak size",
+  "value": {
+   "width_mm": "10 to 100",
+   "length_m": "0.1 to 1.5"
+  },
+  "answer": "No source was found; from photos streaks are a few centimetres wide and up to about 1.5 m long, starting at scuppers, welds and fittings.",
+  "source_title": "Own judgement from hull photos",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Chalutiers_%C3%A0_chalutage_lat%C3%A9ral_dans_le_port_de_La_Rochelle_(1).jpg",
+  "confidence": "not found"
+ }
+]

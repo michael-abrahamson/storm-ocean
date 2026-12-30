@@ -1,0 +1,84 @@
+/**
+ * Records the storm without a picture and checks what you would hear. Parts run side by side.
+ * Needs the page on http://localhost:5178. Run: npm run test:sound
+ */
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { runBench, WORK } from './bench.mjs';
+
+const REPORT = `await bench.send(name, r); return JSON.stringify({ ...r, sides: undefined, windows: bench.windows(r.sides), loop: bench.M.loopCheck(r.sides) });`;
+const PARTS = {
+  outside: `const name = 'game-outside'; const r = await bench.sail({ seconds: 120, minute: 3.4, view: 0 });`,
+  places: `const name = 'game-places'; const r = await bench.sail({ seconds: 60, minute: 6.6, view: 0, views: [[20, 2], [40, 6]] });`,
+  opening: `const name = 'game-opening'; const r = await bench.sail({ seconds: 40, view: 'opening', lightning: 6 });`,
+  crowd: `const name = 'game-crowd'; const r = await bench.sail({ seconds: 25, minute: 6.8, view: 0, values: { 'sound.voices': 10, 'storm.windSpeed': 45, 'sea.waveHeight': 18 } });`,
+};
+const lines = [];
+const check = (name, ok, detail) => lines.push({ ok, text: `${ok ? 'ok  ' : 'FAIL'} ${name}: ${detail}` });
+const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
+const power = (list) => 10 * Math.log10(mean(list.map((v) => 10 ** (v / 10))));
+
+function all(name, r) {
+  check(`${name}: never clips`, r.truePeak < -1, `highest peak ${r.truePeak.toFixed(1)} dB`);
+  const last = new Map();
+  let shortest = Infinity;
+  for (const { when, clip, from } of r.log.toSorted((a, b) => a.when - b.when)) {
+    const key = `${clip}${from}`;
+    if (last.has(key)) shortest = Math.min(shortest, when - last.get(key));
+    last.set(key, when);
+  }
+  check(`${name}: no hit repeats within 30 s`, shortest >= 29.99, shortest === Infinity ? 'none came twice' : `soonest again after ${shortest.toFixed(0)} s`);
+}
+const judge = {
+  outside(r) {
+    check('loudness is even with the approved clip', Math.abs(r.loudness + 23.75) < 2.5, `${r.loudness.toFixed(1)} LUFS, the clip has -23.75`);
+    const slow = Array.from({ length: Math.floor(r.windows.length / 40) }, (_, i) => power(r.windows.slice(i * 40, i * 40 + 40)));
+    check('stays even over two minutes', Math.max(...slow) - Math.min(...slow) < 16, `4 second parts lie between ${Math.min(...slow).toFixed(0)} and ${Math.max(...slow).toFixed(0)} dB`);
+    const sorted = r.windows.toSorted((a, b) => a - b);
+    const quiet = sorted[Math.floor(sorted.length * 0.1)];
+    const loud = sorted[Math.floor(sorted.length * 0.95)];
+    check('has quiet gaps', loud - quiet > 7, `quiet moments are ${(loud - quiet).toFixed(1)} dB under the loud ones`);
+    const cliff = r.log.filter((l) => l.clip === 'cliffThump' && l.when < 119);
+    const sea = r.log.filter((l) => l.clip === 'bowThump' || l.clip === 'slap');
+    check('the cliff is heard, with gaps', cliff.length >= 8 && cliff.length <= 40, `${cliff.length} hits in two minutes`);
+    check('the boat meets waves', sea.length >= 6, `${sea.length} hits on the hull`);
+    const late = cliff.map((l) => { const e = r.seen.filter((s) => s.what === 'surf').reduce((a, b) => (Math.abs(l.when - b.t - b.far / 340) < Math.abs(l.when - a.t - a.far / 340) ? b : a)); return Math.abs(l.when - e.t - e.far / 340); });
+    check('far hits arrive late by their distance', Math.max(...late) < 0.08, `at most ${(Math.max(...late) * 1000).toFixed(0)} ms off`);
+    // The strongest gust: the background, without the hits, must be louder in the ten seconds after it than before it.
+    const wind = r.windows.map((_, i) => r.track[Math.min(r.track.length - 1, i * 3)][1]);
+    const [SPAN, COMES] = [100, 60];
+    let at = SPAN;
+    const rise = (i) => mean(wind.slice(i + COMES, i + COMES + SPAN)) - mean(wind.slice(i - SPAN, i));
+    for (let i = SPAN; i < wind.length - SPAN - COMES; i++) if (rise(i) > rise(at)) at = i;
+    const low = (list) => list.toSorted((a, b) => a - b)[Math.floor(list.length * 0.3)];
+    const louder = low(r.windows.slice(at + COMES, at + COMES + SPAN)) - low(r.windows.slice(at - SPAN, at));
+    check('you hear a gust arrive', louder > 4, `${louder.toFixed(1)} dB louder when the wind rises ${rise(at).toFixed(0)} m/s, ${(at / 10).toFixed(0)} s into the recording`);
+  },
+  places(r) {
+    const part = (a, b) => power(r.windows.slice(a * 10, b * 10));
+    const [outside, deck, inside] = [part(5, 19), part(25, 39), part(45, 59)];
+    check('the closed wheelhouse is quieter than the deck', deck - inside > 4 && deck - inside < 22, `outside ${outside.toFixed(1)}, deck ${deck.toFixed(1)}, wheelhouse ${inside.toFixed(1)} dB`);
+  },
+  opening(r) {
+    const thunder = r.log.filter((l) => /thunder|farRoll/.test(l.clip));
+    check('thunder comes by distance', thunder.length === 3 && Math.min(...thunder.map((l) => l.when)) > 6 + 9000 / 345, `9 km away, heard after ${(Math.min(...thunder.map((l) => l.when)) - 6).toFixed(1)} s`);
+  },
+  crowd(r) {
+    const most = Math.max(...r.track.map((t) => t[5]));
+    check('drops sounds when it gets crowded', most <= 10 + 20 + 12, `at most ${most} at once with room for 10 hits, ${r.dropped} left out`);
+  },
+};
+
+if (process.argv[2]) {
+  const text = await runBench(`${PARTS[process.argv[2]]} ${REPORT}`);
+  const r = JSON.parse(text);
+  all(process.argv[2], r);
+  judge[process.argv[2]](r);
+  console.log(lines.map((l) => l.text).join('\n'));
+  console.log(`     ${process.argv[2]}: ${r.loudness.toFixed(1)} LUFS, sound work ${(r.audioShare * 100).toFixed(0)} % of one core, saved as ${path.relative(process.cwd(), WORK)}/game-${process.argv[2]}.wav`);
+  if (process.env.LOG) console.log(r.log.map((l) => `${l.when.toFixed(1)} ${l.clip} ${l.loud.toFixed(0)} ${l.distance.toFixed(0)}m`).join(' | '), `\n${r.track.filter((_, i) => i % 150 === 0).map((t) => t.map((v) => +v.toFixed(2)).join(' ')).join('\n')}`);
+  process.exitCode = lines.every((l) => l.ok) ? 0 : 1;
+} else {
+  const codes = await Promise.all(Object.keys(PARTS).map((name) => new Promise((done) => spawn(process.execPath, [import.meta.filename, name], { stdio: 'inherit' }).on('exit', done))));
+  process.exitCode = codes.some(Boolean) ? 1 : 0;
+}

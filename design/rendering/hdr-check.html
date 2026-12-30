@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>HDR check</title>
+<style>body{margin:0;background:#000;color:#bbb;font:18px/1.5 system-ui,sans-serif;padding:24px}h1{font-size:22px;color:#ddd;margin:0 0 6px}.r{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0}figure{margin:0}canvas{display:block;width:560px;height:360px}figcaption{padding-top:8px}#s{color:#8a8a8a;font-size:15px;white-space:pre-line}</style>
+<h1>Turn on HDR in Windows (press Windows + Alt + B), open this page in Chrome, and see if the lamps on the right are brighter than the ones on the left.</h1>
+<div>Look at the bottom row. Left: the bars from 1 to 8 all look the same white. Right, if HDR works: each bar is brighter than the one before.</div>
+<div class="r"><figure><canvas id="a" width="560" height="360"></canvas><figcaption>Normal picture</figcaption></figure><figure><canvas id="b" width="560" height="360"></canvas><figcaption>HDR picture</figcaption></figure></div>
+<div id="s">Starting...</div>
+<script>
+// Works by double-click, no server needed. Both sides draw exactly the same light values.
+const S=document.getElementById('s'),result=window.result={};
+const code=`@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.0-1.0,f32(i>>1u)*4.0-1.0,0.0,1.0);}
+fn srgb(c:vec3f)->vec3f{return select(1.055*pow(max(c,vec3f(1e-6)),vec3f(1.0/2.4))-.055,c*12.92,c<=vec3f(.0031308));}
+@fragment fn fs(@builtin(position) q:vec4f)->@location(0) vec4f{let p=q.xy;var c=vec3f(.006);
+ if(p.y<230.0){let m=length(p-vec2f(150.0,95.0));c+=vec3f(1,.97,.92)*(8.0*(1.0-smoothstep(27.0,29.0,m))+.35*exp(-max(m-28.0,0.0)/26.0));
+  let l=length(p-vec2f(400.0,120.0));c+=vec3f(1,.56,.22)*(8.0*(1.0-smoothstep(9.0,11.0,l))+.6*exp(-max(l-10.0,0.0)/22.0));}
+ else if(p.x>20.0&&p.x<540.0&&p.y>260.0&&p.y<340.0){let k=floor((p.x-20.0)/104.0);if(fract((p.x-20.0)/104.0)<.94){c=vec3f(array<f32,5>(.5,1.0,2.0,4.0,8.0)[u32(k)]);}}
+ return vec4f(srgb(c),1.0);}`;
+(async()=>{try{
+ if(!navigator.gpu)throw Error('This browser has no WebGPU. Use Chrome.');
+ const ad=await navigator.gpu.requestAdapter({powerPreference:'high-performance'}),dev=await ad.requestDevice(),errs=[];dev.addEventListener('uncapturederror',e=>errs.push(e.error.message));
+ const m=dev.createShaderModule({code});
+ for(const [id,mode] of [['a','standard'],['b','extended']]){const cx=document.getElementById(id).getContext('webgpu');cx.configure({device:dev,format:'rgba16float',alphaMode:'opaque',toneMapping:{mode},usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
+  const p=dev.createRenderPipeline({layout:'auto',vertex:{module:m},fragment:{module:m,targets:[{format:'rgba16float'}]}});const t=cx.getCurrentTexture(),e=dev.createCommandEncoder(),r=e.beginRenderPass({colorAttachments:[{view:t.createView(),loadOp:'clear',storeOp:'store'}]});r.setPipeline(p);r.draw(3);r.end();
+  const b=dev.createBuffer({size:256*5,usage:9});for(let k=0;k<5;k++)e.copyTextureToBuffer({texture:t,origin:[60+k*104,300]},{buffer:b,offset:256*k,bytesPerRow:256},[1,1]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const f=new Float16Array(b.getMappedRange());
+  result[mode]={mode:cx.getConfiguration?.()?.toneMapping?.mode,values:[0,1,2,3,4].map(k=>+f[k*128].toFixed(3))};}
+ result.screenIsHdrNow=matchMedia('(dynamic-range: high)').matches;result.errors=errs;result.rayFeatures=[...ad.features].filter(x=>/ray/i.test(x));result.card=ad.info.description||ad.info.vendor;
+ S.textContent=(result.screenIsHdrNow?'Your screen says: HDR is ON.':'Your screen says: HDR is OFF, so both sides look the same for now.')+'\nBrowser accepted HDR mode: '+(result.extended.mode==='extended'?'yes':'no');
+}catch(e){result.failed=e.message;S.textContent=e.message;}result.done=true;window.ready=true;})();
+</script></html>

@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Cloud method test (throwaway)</title>
+<style>html,body{margin:0;background:#000;color:#aaa;font:14px sans-serif}canvas{display:block;max-width:100%}#hud{padding:6px}button{margin-right:6px}</style>
+<canvas id="c" width="1290" height="540"></canvas>
+<div id="hud"><button data-m="A">A photo</button><button data-m="B">B sheets</button><button data-m="C">C volume</button><button data-m="D">D mixed</button><span id="t"></span></div>
+<script type="module">
+// Throwaway Phase 1 test. No libraries. Nothing here goes into the final scene.
+const NOISE = /* wgsl */`
+fn pcg(v0:vec3u)->vec3u{var v=v0*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>vec3u(16u);v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+fn h3(p:vec3i,per:i32,seed:u32)->vec3f{let q=((p%per)+per)%per;return vec3f(pcg(vec3u(q)+vec3u(seed*71u,seed*13u,seed*37u)))/4294967295.0;}
+fn worley(x:vec3f,per:i32,seed:u32)->f32{let p=x*f32(per);let i=vec3i(floor(p));let f=fract(p);var d=9.0;
+ for(var a=-1;a<2;a++){for(var b=-1;b<2;b++){for(var c=-1;c<2;c++){let o=vec3i(a,b,c);let r=vec3f(o)+h3(i+o,per,seed)-f;d=min(d,dot(r,r));}}}return 1.0-clamp(sqrt(d),0.0,1.0);}
+fn grad(p:vec3i,per:i32,seed:u32,f:vec3f)->f32{return dot(h3(p,per,seed)*2.0-1.0,f);}
+fn perlin(x:vec3f,per:i32,seed:u32)->f32{let p=x*f32(per);let i=vec3i(floor(p));let f=fract(p);let u=f*f*f*(f*(f*6.0-15.0)+10.0);
+ let a=mix(grad(i,per,seed,f),grad(i+vec3i(1,0,0),per,seed,f-vec3f(1,0,0)),u.x);
+ let b=mix(grad(i+vec3i(0,1,0),per,seed,f-vec3f(0,1,0)),grad(i+vec3i(1,1,0),per,seed,f-vec3f(1,1,0)),u.x);
+ let c=mix(grad(i+vec3i(0,0,1),per,seed,f-vec3f(0,0,1)),grad(i+vec3i(1,0,1),per,seed,f-vec3f(1,0,1)),u.x);
+ let d=mix(grad(i+vec3i(0,1,1),per,seed,f-vec3f(0,1,1)),grad(i+vec3i(1,1,1),per,seed,f-vec3f(1,1,1)),u.x);
+ return mix(mix(a,b,u.y),mix(c,d,u.y),u.z);}
+fn pfbm(x:vec3f,per:i32,oct:i32,seed:u32)->f32{var s=0.0;var a=1.0;var n=0.0;var p=per;for(var k=0;k<oct;k++){s+=a*perlin(x,p,seed+u32(k));n+=a;a*=0.5;p*=2;}return s/n;}
+fn wfbm(x:vec3f,per:i32,seed:u32)->f32{return worley(x,per,seed)*0.625+worley(x,per*2,seed+1u)*0.25+worley(x,per*4,seed+2u)*0.125;}
+fn remap(v:f32,a:f32,b:f32,c:f32,d:f32)->f32{return c+(v-a)/(b-a)*(d-c);}
+`;
+const GEN3 = NOISE + /* wgsl */`
+@group(0) @binding(0) var o:texture_storage_3d<rgba8unorm,write>;
+@compute @workgroup_size(4,4,4) fn base(@builtin(global_invocation_id) id:vec3u){let x=(vec3f(id)+0.5)/vec3f(textureDimensions(o));
+ let p=clamp(pfbm(x,4,5,1u)*1.1+0.5,0.0,1.0);let w=wfbm(x,4,11u);let pw=remap(p,0.0,1.0,w,1.0);
+ let f=wfbm(x,8,21u);let s=clamp(remap(pw,f-1.0,1.0,0.0,1.0),0.0,1.0);
+ textureStore(o,id,vec4f(clamp((s-0.45)/0.5,0.0,1.0),clamp(pfbm(x,4,4,41u)+0.5,0.0,1.0),clamp(pfbm(x,4,4,51u)+0.5,0.0,1.0),1.0));}
+@compute @workgroup_size(4,4,4) fn detail(@builtin(global_invocation_id) id:vec3u){let x=(vec3f(id)+0.5)/vec3f(textureDimensions(o));
+ textureStore(o,id,vec4f(wfbm(x,4,61u),wfbm(x,8,71u),clamp(pfbm(x,4,4,81u)+0.5,0.0,1.0),1.0));}
+`;
+const GEN2 = NOISE + /* wgsl */`
+@group(0) @binding(0) var o:texture_storage_2d<rgba8unorm,write>;
+@compute @workgroup_size(8,8) fn weather(@builtin(global_invocation_id) id:vec3u){let x=vec3f((vec2f(id.xy)+0.5)/vec2f(textureDimensions(o)),0.37);
+ let a=pfbm(x,5,5,101u);let b=pfbm(x,7,4,111u);let c=pfbm(x,4,5,121u);
+ textureStore(o,id.xy,vec4f(clamp(a*1.6+0.5,0.0,1.0),clamp(b*1.5+0.5,0.0,1.0),clamp(c*1.8+0.5,0.0,1.0),1.0));}
+@compute @workgroup_size(8,8) fn high(@builtin(global_invocation_id) id:vec3u){var x=vec3f((vec2f(id.xy)+0.5)/vec2f(textureDimensions(o)),0.71);
+ let wx=pfbm(x,10,4,131u);let wy=pfbm(x,10,4,141u);x+=vec3f(wx,wy,0.0)*0.02;
+ let cells=worley(vec3f(x.xy,0.5/40.0),40,151u)*0.6+worley(vec3f(x.xy,0.5/90.0),90,161u)*0.4;
+ let fib=pfbm(x,24,5,171u)+0.5;let cov=pfbm(x,3,5,181u)*1.7+0.5;
+ let d=clamp((cells*0.55+fib*0.9+cov*0.95-1.12)*1.35,0.0,1.0);
+ textureStore(o,id.xy,vec4f(d,clamp(cov,0.0,1.0),0.0,1.0));}
+`;
+const MIP2=`@group(0) @binding(0) var s:texture_2d<f32>;@group(0) @binding(1) var o:texture_storage_2d<rgba8unorm,write>;
+struct R{row:vec4u};@group(0) @binding(2) var<uniform> r:R;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id0:vec3u){let id=vec2u(id0.x,id0.y+r.row.x);let p=vec2i(id)*2;
+ textureStore(o,id,(textureLoad(s,p,0)+textureLoad(s,p+vec2i(1,0),0)+textureLoad(s,p+vec2i(0,1),0)+textureLoad(s,p+vec2i(1,1),0))*0.25);}`;
+const MIP3=`@group(0) @binding(0) var s:texture_3d<f32>;@group(0) @binding(1) var o:texture_storage_3d<rgba8unorm,write>;
+@compute @workgroup_size(4,4,4) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec3i(id)*2;var a=vec4f(0);
+ for(var i=0;i<8;i++){a+=textureLoad(s,p+vec3i(i&1,(i>>1)&1,i>>2),0);}textureStore(o,id,a/8.0);}`;
+
+const COMMON = /* wgsl */`
+struct Us{right:vec4f,up:vec4f,fwd:vec4f,pright:vec4f,pup:vec4f,pfwd:vec4f,
+ res:vec4f,      // w,h,tanX,tanY
+ moon:vec4f,     // dir, time
+ wind:vec4f,     // scroll x,z (m), dt*wind x,z
+ misc:vec4f,     // frame, method, reset, camera height
+ off:vec4f,      // quarter offset x,y, high sheet scroll x,z
+ bake:vec4f};    // row start, rows, evolve metres, steps scale
+@group(0) @binding(0) var<uniform> U:Us;
+@group(0) @binding(1) var sr:sampler;
+@group(0) @binding(2) var sc:sampler;
+@group(0) @binding(3) var tBase:texture_3d<f32>;
+@group(0) @binding(4) var tDet:texture_3d<f32>;
+@group(0) @binding(5) var tWea:texture_2d<f32>;
+const PI=3.14159265;const RE=6371000.0;
+const BASE=800.0;const THICK=900.0;const TILE=36000.0;const SIGMA=0.075;
+const WDIR=vec2f(0.7071,0.7071);
+const EM=2.6;               // moonlight strength (arbitrary units)
+const AMB=vec3f(0.0030,0.0032,0.0035);
+const MOONC=vec3f(1.0,0.985,0.95);
+fn sat(x:f32)->f32{return clamp(x,0.0,1.0);}
+fn ign(p:vec2f)->f32{return fract(52.9829189*fract(dot(p,vec2f(0.06711056,0.00583715))));}
+fn hg(c:f32,g:f32)->f32{return (1.0-g*g)/(4.0*PI*pow(max(1.0+g*g-2.0*g*c,1e-5),1.5));}
+fn phase(c:f32,k:f32)->f32{return 0.05*min(hg(c,0.955*k),7.0)+0.62*hg(c,0.73*k)+0.17*hg(c,0.20*k);}
+fn hit(alt:f32,sy:f32,ch:f32)->f32{let a=ch*ch/(2.0*RE);let H=alt-U.misc.w;return 2.0*H/(sy+sqrt(max(sy*sy+4.0*a*H,0.0)));}
+fn dirOf(uv:vec2f)->vec3f{let n=vec2f(uv.x*2.0-1.0,1.0-uv.y*2.0);return normalize(U.fwd.xyz+U.right.xyz*n.x*U.res.z+U.up.xyz*n.y*U.res.w);}
+// The one cloud field. Everything (sky, shadow, reflection, flat sheets) reads this.
+fn density(xz:vec2f,alt:f32,lod:f32,full:bool)->f32{
+ let h=(alt-BASE)/THICK;if(h<=0.0||h>=1.0){return 0.0;}
+ let q=xz-U.wind.xy-WDIR*h*420.0;
+ let w=textureSampleLevel(tWea,sr,q/TILE,0.0);
+ let cov=sat(0.415+(w.r-0.5)*1.5);
+ let top=mix(0.38,1.0,sat(w.g*1.25-0.1));
+ let g=smoothstep(0.0,0.16,h)*(1.0-smoothstep(top*0.45,top,h));
+ let ev=U.bake.z;
+ // stretched a little along the wind, so shapes look torn
+ let s=textureSampleLevel(tBase,sr,vec3f(q.x+ev*0.5,alt*1.25-ev,q.y-ev*0.35)/3600.0,lod);
+ let w0=max(cov,0.30);var d=sat((s.r*g-(1.0-cov))/w0);
+ if(d<=0.0||!full){return d*(0.55+0.45*h);}
+ let c=(s.gb-0.5)*620.0*(1.0-h*0.4);
+ let det=textureSampleLevel(tDet,sr,vec3f(q.x+c.x,alt-ev*1.7,q.y+c.y)/1125.0,lod);
+ let n=sat((det.r*0.5+det.g*0.5-0.27)*2.3);
+ var e=mix(n,1.0-n,sat(h*3.5));
+ if(d<0.45&&lod<1.5){let f=textureSampleLevel(tDet,sr,vec3f(q.x+c.y,alt-ev*2.5,q.y+c.x)/240.0,lod);e=sat(e+(f.r-0.48)*0.9);} // fine torn edges, only near the edge
+ d=sat((s.r*g-(1.0-cov)-e*0.44)/w0*1.9);
+ return d*(0.55+0.45*h);}
+fn haze(s:f32)->f32{return exp(-s/30000.0);}
+fn skyBg(d:vec3f)->vec3f{let y=max(d.y,0.0);let c=dot(d,U.moon.xyz);
+ return vec3f(0.0026,0.0031,0.0040)+vec3f(0.011,0.0115,0.012)*exp(-y*11.0)+MOONC*EM*(0.0011*min(hg(c,0.93),20.0)+0.006*hg(c,0.72));}
+fn light(tau:f32,c:f32)->f32{var L=0.0;var a=1.0;var b=1.0;var k=1.0;for(var i=0;i<3;i++){L+=a*exp(-tau*b)*phase(c,k);a*=0.28;b*=0.26;k*=0.6;}return L;}
+struct M{c:vec3f,T:f32,s:f32};
+fn march(d:vec3f,jit:f32,N0:f32,pix:f32)->M{
+ var m:M;m.c=vec3f(0);m.T=1.0;let ch=length(d.xz);let y=max(d.y,0.0);
+ let s0=hit(BASE,y,ch);var s1=min(hit(BASE+THICK,y,ch),s0+15000.0);m.s=(s0+s1)*0.5;
+ if(d.y<-0.004||s0>60000.0){return m;}
+ let N=ceil(mix(N0*1.35,N0,sat(y*4.0)));let dt=(s1-s0)/N;let cm=dot(d,U.moon.xyz);
+ let lod=clamp(log2(max(s0*pix,dt*0.15)/28.0),0.0,3.0);
+ var ws=0.0;var wt=0.0;
+ for(var i=0.0;i<N;i+=1.0){let s=s0+(i+jit)*dt;let alt=U.misc.w+y*s+s*s*ch*ch/(2.0*RE);let p=d.xz*s;
+  if(density(p,alt,lod,false)<=0.0){continue;}
+  let dn=density(p,alt,lod,true);if(dn<=0.0){continue;}
+  var tau=0.0;var l=0.0;var ds=45.0;
+  for(var j=0;j<6;j++){let ll=l+ds*0.5;tau+=density(p+U.moon.xz*ll,alt+U.moon.y*ll,lod+f32(j)*0.4,j<3)*select(0.7,1.0,j<3)*ds;l+=ds;ds*=1.75;}
+  tau*=SIGMA;let h=(alt-BASE)/THICK;let ex=dn*SIGMA;
+  let hz=haze(s);
+  let Lm=MOONC*EM*light(tau,cm)+AMB*(0.25+0.75*h);
+  let Ls=Lm*hz+skyBg(d)*(1.0-hz);
+  let a=exp(-ex*dt);m.c+=m.T*Ls*(1.0-a);let w=m.T*(1.0-a);ws+=w*s;wt+=w;m.T*=a;
+  if(m.T<0.01){m.T=0.0;break;}}
+ if(wt>0.01){m.s=ws/wt;}
+ return m;}
+fn panoUV(d:vec3f)->vec2f{return vec2f(atan2(d.x,d.z)/(2.0*PI)+0.5,sqrt(sat(asin(clamp(d.y,0.0,1.0))/(PI*0.25))));}
+fn panoDir(uv:vec2f)->vec3f{let a=(uv.x-0.5)*2.0*PI;let e=uv.y*uv.y*PI*0.25;return vec3f(sin(a)*cos(e),sin(e),cos(a)*cos(e));}
+fn maskD(d:vec3f)->f32{let a=acos(clamp(dot(d,U.moon.xyz),-1.0,1.0));return max(1.0-smoothstep(0.24,0.36,a),1.0-smoothstep(0.10,0.15,d.y));}
+`;
+const SHEETS = /* wgsl */`
+@group(2) @binding(0) var tSheet:texture_2d<f32>;
+@group(2) @binding(1) var tHigh:texture_2d<f32>;
+@group(2) @binding(2) var sa:sampler;
+fn grads(d:vec3f,s:f32,pix:f32,tile:f32)->mat2x2f{let ch=max(length(d.xz),1e-3);let f=d.xz/ch;let y=max(d.y,0.012);
+ return mat2x2f(vec2f(f.y,-f.x)*s*pix/tile,f*min(s*pix/y,4000.0)/tile);}
+fn sheetAt(q:vec2f,k:i32,g:mat2x2f)->f32{let v=textureSampleGrad(tSheet,sa,q/TILE,g[0],g[1]);return v[k]*v[k];}
+fn highSheet(d:vec3f,pix:f32)->vec4f{ // thin high cloud behind the storm cloud, rgb + see-through
+ if(d.y<0.0){return vec4f(0,0,0,1);}
+ let ch=length(d.xz);let s=hit(4200.0,d.y,ch);let g=grads(d,s,pix,18000.0);let q=(d.xz*s-U.off.zw)/18000.0;
+ let a=textureSampleGrad(tHigh,sa,q,g[0],g[1]).r;let mo=normalize(U.moon.xz);
+ let b=textureSampleGrad(tHigh,sa,q+mo*0.0045,g[0],g[1]).r+textureSampleGrad(tHigh,sa,q+mo*0.012,g[0],g[1]).r;
+ let od=a*a*1.5*min(1.0/max(d.y,0.10),4.0)*0.42;let T=exp(-od);let hz=exp(-s/45000.0);
+ let L=MOONC*EM*0.62*light(a*0.7+b*1.1,dot(d,U.moon.xyz))+AMB*0.6;
+ return vec4f((L*hz+skyBg(d)*(1.0-hz))*(1.0-T),T);}
+fn sheets(d:vec3f,pix:f32)->vec4f{
+ var c=vec3f(0);var T=1.0;if(d.y<-0.004){return vec4f(0,0,0,1);}
+ let ch=length(d.xz);let y=max(d.y,0.0);let cm=dot(d,U.moon.xyz);let sl=THICK/3.0;
+ for(var k=0;k<3;k++){let H=BASE+(f32(k)+0.5)*sl;let s=hit(H,y,ch);let g=grads(d,s,pix,TILE);let p=d.xz*s-U.wind.xy;
+  let dn=sheetAt(p,k,g);if(dn<0.00005){continue;}
+  var tau=0.0;var l=0.0;var ds=70.0;
+  for(var j=0;j<5;j++){let ll=l+ds*0.5;let kk=i32(floor((H+U.moon.y*ll-BASE)/sl));if(kk<3){tau+=sheetAt(p+U.moon.xz*ll,kk,g)*ds;}l+=ds;ds*=1.8;}
+  tau*=SIGMA*1.45;let od=dn*SIGMA*sl/max(sqrt(y*y+2.0*H/RE),0.16);let a=exp(-od);let hz=haze(s);
+  let Ls=(MOONC*EM*light(tau,cm)+AMB*(0.25+0.25*f32(k)))*hz+skyBg(d)*(1.0-hz);
+  c+=T*Ls*(1.0-a);T*=a;}
+ return vec4f(c,T);}
+`;
+const BAKE = COMMON + /* wgsl */`
+@group(1) @binding(0) var o:texture_storage_2d<rgba8unorm,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id0:vec3u){let id=vec2u(id0.x,id0.y+u32(U.bake.x));
+ let xz=(vec2f(id)+0.5)/vec2f(textureDimensions(o))*TILE+U.wind.xy;var r=vec3f(0);
+ for(var k=0;k<3;k++){for(var i=0;i<4;i++){r[k]+=density(xz,BASE+THICK*(f32(k)+(f32(i)+0.5)/4.0)/3.0,0.0,true)*0.25;}}
+ textureStore(o,id,vec4f(sqrt(r),1.0));}`;
+const SHADOW = COMMON + SHEETS + /* wgsl */`
+@group(1) @binding(0) var o:texture_storage_2d<rgba16float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id0:vec3u){let n=vec2f(textureDimensions(o));let fr=u32(U.misc.x);
+ let id=vec2u(id0.x,id0.y*8u+fr%8u);let xz=((vec2f(id)+0.5)/n-0.5)*24000.0;let m=U.moon.xyz;var od=0.0;
+ if(U.misc.y==1.0||U.misc.y==3.0){let g=mat2x2f(vec2f(47.0/TILE,0.0),vec2f(0.0,47.0/TILE));
+  for(var k=0;k<3;k++){let l=(BASE+(f32(k)+0.5)*THICK/3.0)/m.y;od+=sheetAt(xz+m.xz*l-U.wind.xy,k,g)*THICK/3.0/m.y;}}
+ else{for(var i=0;i<12;i++){let a=BASE+THICK*(f32(i)+0.5)/12.0;od+=density(xz+m.xz*a/m.y,a,0.5,true)*THICK/12.0/m.y;}}
+ let l=4200.0/m.y;let hh=textureSampleLevel(tHigh,sa,(xz+m.xz*l-U.off.zw)/18000.0,1.0).r;
+ let t=od*SIGMA; // light that still gets through a thick cloud is spread out
+ textureStore(o,id,vec4f((0.9*exp(-t)+0.1*exp(-t*0.12))*exp(-hh*hh*1.6),0,0,1));}`;
+const PANO = COMMON + SHEETS + /* wgsl */`
+@group(1) @binding(0) var o:texture_storage_2d<rgba16float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id0:vec3u){let n=vec2f(textureDimensions(o));let fr=u32(U.misc.x);
+ let k=(fr*5u)%16u;let id=id0.xy*4u+vec2u(k%4u,k/4u);let d=panoDir((vec2f(id)+0.5)/n);let pix=2.0*PI/n.x;
+ var c:vec4f;if(U.misc.y==1.0||U.misc.y==3.0){c=sheets(d,pix);}else{let m=march(d,0.5,20.0,pix);c=vec4f(m.c,m.T);}
+ let hs=highSheet(d,pix);textureStore(o,id,vec4f(c.rgb+c.a*(hs.rgb+hs.a*skyBg(d)),c.a*hs.a));}
+// stand-in "photo": the volume method at many steps, drawn once and frozen
+@compute @workgroup_size(8,8) fn photo(@builtin(global_invocation_id) id0:vec3u){let n=vec2f(textureDimensions(o));let id=id0.xy+vec2u(U.bake.xy);
+ let pix=2.0*PI/n.x;var a=vec4f(0);
+ for(var i=0;i<4;i++){let d=panoDir((vec2f(id)+0.5)/n);let m=march(d,(f32(i)+ign(vec2f(id)))/4.0,72.0,pix);a+=vec4f(m.c,m.T)*0.25;}
+ let d=panoDir((vec2f(id)+0.5)/n);let hs=highSheet(d,pix);
+ textureStore(o,id,vec4f(a.rgb+a.a*(hs.rgb+hs.a*skyBg(d)),a.a*hs.a));}`;
+const TRACE = COMMON + /* wgsl */`
+@group(1) @binding(0) var o:texture_storage_2d<rgba16float,write>;
+@group(1) @binding(1) var oz:texture_storage_2d<r32float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let hr=ceil(U.res.xy*0.5);
+ let px=vec2f(id.xy)*2.0+U.off.xy+0.5;let d=dirOf(px/hr);let j=fract(ign(vec2f(id.xy))+floor(U.misc.x/4.0)*0.61803399+U.off.x*0.25+U.off.y*0.5);
+ var m:M;m.T=1.0;m.s=3000.0;
+ if(U.misc.y!=3.0||maskD(d)>0.0){m=march(d,j,40.0,2.0*U.res.z/hr.x);}
+ textureStore(o,id.xy,vec4f(m.c,m.T));textureStore(oz,id.xy,vec4f(m.s,0,0,0));}`;
+const RESOLVE = COMMON + /* wgsl */`
+@group(1) @binding(0) var tT:texture_2d<f32>;
+@group(1) @binding(1) var tZ:texture_2d<f32>;
+@group(1) @binding(2) var tH:texture_2d<f32>;
+@group(1) @binding(3) var o:texture_storage_2d<rgba16float,write>;
+fn hist(uv:vec2f,n:vec2f)->vec4f{let p=uv*n;let c=floor(p-0.5)+0.5;let f=p-c;let w0=f*(-0.5+f*(1.0-0.5*f));let w1=1.0+f*f*(-2.5+1.5*f);let w2=f*(0.5+f*(2.0-1.5*f));let w3=f*f*(-0.5+0.5*f);
+ let w=w1+w2;let t=(c+w2/w)/n;let a=(c-1.0)/n;let b=(c+2.0)/n;
+ let r=textureSampleLevel(tH,sc,vec2f(t.x,a.y),0.0)*w.x*w0.y+textureSampleLevel(tH,sc,vec2f(a.x,t.y),0.0)*w0.x*w.y+textureSampleLevel(tH,sc,t,0.0)*w.x*w.y+textureSampleLevel(tH,sc,vec2f(b.x,t.y),0.0)*w3.x*w.y+textureSampleLevel(tH,sc,vec2f(t.x,b.y),0.0)*w.x*w3.y;
+ let ww=w.x*w0.y+w0.x*w.y+w.x*w.y+w3.x*w.y+w.x*w3.y;return max(r/ww,vec4f(0));}
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let n=vec2f(textureDimensions(o));let tn=vec2i(textureDimensions(tT));
+ let uv=(vec2f(id.xy)+0.5)/n;let q=vec2i(id.xy/2u);let cur=textureLoad(tT,q,0);let s=textureLoad(tZ,q,0).r;
+ var lo=vec4f(1e9);var hi=vec4f(0);for(var a=-1;a<2;a++){for(var b=-1;b<2;b++){let v=textureLoad(tT,clamp(q+vec2i(a,b),vec2i(0),tn-1),0);lo=min(lo,v);hi=max(hi,v);}}
+ let d=dirOf(uv);let P=d*s-vec3f(U.wind.z,0.0,U.wind.w);let z=dot(P,U.pfwd.xyz);
+ let pn=vec2f(dot(P,U.pright.xyz)/U.res.z,dot(P,U.pup.xyz)/U.res.w)/z;let pu=vec2f(pn.x*0.5+0.5,0.5-pn.y*0.5);
+ let bil=textureSampleLevel(tT,sc,uv+(0.5-U.off.xy)/n,0.0);
+ var r=bil;if(U.misc.z==0.0&&all(pu>vec2f(0))&&all(pu<vec2f(1))){let e=(hi-lo)*0.15;var h=clamp(hist(pu,n),max(lo-e,vec4f(0)),hi+e);
+  let mine=all(vec2f(id.xy%2u)==U.off.xy);r=select(mix(h,bil,0.02),mix(h,cur,0.10),mine);}
+ textureStore(o,id.xy,r);}`;
+const SHEETPASS = COMMON + SHEETS + /* wgsl */`
+@group(1) @binding(0) var o:texture_storage_2d<rgba16float,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let d=dirOf((vec2f(id.xy)+0.5)/U.res.xy);var c=vec4f(0,0,0,1);
+ if(U.misc.y!=3.0||maskD(d)<1.0){c=sheets(d,2.0*U.res.z/U.res.x);}textureStore(o,id.xy,c);}`;
+const VIEW = COMMON + SHEETS + /* wgsl */`
+@group(1) @binding(0) var tVol:texture_2d<f32>;
+@group(1) @binding(1) var tShe:texture_2d<f32>;
+@group(1) @binding(2) var tPano:texture_2d<f32>;
+@group(1) @binding(3) var tPhoto:texture_2d<f32>;
+@group(1) @binding(4) var tShad:texture_2d<f32>;
+@group(1) @binding(5) var sp:sampler;
+@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.0-1.0,f32(i>>1u)*4.0-1.0,0.0,1.0);}
+fn tone(c0:vec3f,p:vec2f)->vec4f{let c=c0*1.75;let l=dot(c,vec3f(0.3,0.6,0.1));let k=(l*(1.0+l/14.0))/(1.0+l)*mix(0.62,1.0,smoothstep(0.0,0.35,l));var r=c*(k/max(l,1e-5));
+ r=mix(r,vec3f(k),smoothstep(0.6,1.0,k));let s=pow(clamp(r,vec3f(0),vec3f(1)),vec3f(1.0/2.2));return vec4f(s+(ign(p)-0.5)/255.0,1.0);}
+@fragment fn sky(@builtin(position) fp:vec4f)->@location(0) vec4f{let uv=fp.xy/U.res.xy;let d=dirOf(uv);if(d.y<0.0){discard;}
+ let pix=2.0*U.res.z/U.res.x;let cm=dot(d,U.moon.xyz);var c:vec3f;var T:f32;
+ if(U.misc.y==0.0){let v=textureSampleLevel(tPhoto,sp,panoUV(d),0.0);c=v.rgb;T=v.a;}
+ else{var v:vec4f;
+  if(U.misc.y==1.0){v=textureLoad(tShe,vec2i(fp.xy),0);}else{v=textureSampleLevel(tVol,sc,uv,0.0);
+   if(U.misc.y==3.0){v=mix(textureLoad(tShe,vec2i(fp.xy),0),v,maskD(d));}}
+  let hs=highSheet(d,pix);c=v.rgb+v.a*(hs.rgb+hs.a*skyBg(d));T=v.a*hs.a;}
+ // stars, only in clear gaps
+ let g=d*260.0;let cell=floor(g);let r=fract(sin(dot(cell,vec3f(12.99,78.23,37.72)))*43758.5);
+ if(r>0.9975){let l=length(g-cell-0.5);c+=T*T*vec3f(0.10)*exp(-l*l*60.0)*(r-0.9975)*400.0*sat(d.y*4.0);}
+ // moon: half a degree wide
+ let a=acos(clamp(cm,-1.0,1.0));let e=pix*0.7;c+=MOONC*30.0*T*(1.0-smoothstep(0.004538-e,0.004538+e,a));
+ return tone(c,fp.xy);}
+@fragment fn sea(@builtin(position) fp:vec4f)->@location(0) vec4f{let uv=fp.xy/U.res.xy;let d=dirOf(uv);if(d.y>=0.0){discard;}
+ let pix=2.0*U.res.z/U.res.x;let y=max(-d.y,0.0006);let s=U.misc.w/y;let p=d.xz*s;let fl=s*pix;let ff=fl/max(y,0.01);
+ var sl=vec2f(0);var v=0.018;let f=normalize(d.xz);var L=95.0;var an=0.3;let wp=0.0;
+ for(var i=0;i<14;i++){let k=2.0*PI/L;let ds=vec2f(sin(an),cos(an));let foot=mix(fl,ff,abs(dot(ds,f)));let w=1.0/(1.0+pow(foot*2.2/L,4.0));
+  let am=0.105;let ph=dot(p,ds)*k+(textureSampleLevel(tDet,sr,vec3f(p.x/(L*9.0),f32(i)*0.137+U.moon.w*0.004,p.y/(L*9.0)),0.0).b-0.5)*34.0-sqrt(9.81*k)*U.moon.w+f32(i)*2.4;sl+=ds*cos(ph+0.6*sin(ph*0.37+f32(i)))*am*w;v+=am*am*0.5*(1.0-w*w)*0.5;L*=0.71;an+=select(-1.1,1.7,i%2==0)*0.55;}
+ let n=normalize(vec3f(-sl.x,1.0,-sl.y));let cv=max(-dot(n,d),0.06);
+ // the same cloud picture, mirrored; long waves tilt the mirror upwards
+ var R=vec3f(0);let rf=reflect(d,n);
+ for(var i=0;i<4;i++){var r=rf;r.y=abs(r.y)+sqrt(v)*(0.12+0.42*f32(i));R+=textureSampleLevel(tPano,sp,panoUV(normalize(r)),0.0).rgb*0.25;}
+ let F=0.02+0.98*pow(1.0-cv,5.0)/(1.0+9.0*sqrt(v));
+ let suv=p/24000.0+0.5;let ed=smoothstep(0.5,0.42,max(abs(suv.x-0.5),abs(suv.y-0.5)));let sh=mix(0.12,textureSampleLevel(tShad,sc,suv,0.0).r,ed);
+ let h=normalize(U.moon.xyz-d);let hs=-h.xz/h.y-sl;let P=exp(-dot(hs,hs)/(2.0*v))/(2.0*PI*v);
+ let Fh=0.02+0.98*pow(1.0-max(dot(h,-d),0.0),5.0);
+ let gl=MOONC*EM*0.30*sh*Fh*P/(4.0*max(cv,0.16)*pow(h.y,4.0));
+ let body=vec3f(0.0010,0.0014,0.0016)+vec3f(0.004,0.0047,0.005)*sh*max(dot(n,U.moon.xyz),0.0);
+ let hz=exp(-s/9000.0);let hc=textureSampleLevel(tPano,sp,panoUV(normalize(vec3f(d.x,0.02,d.z))),0.0).rgb;
+ return tone(mix(hc,R*F+gl+body,hz),fp.xy);}`;
+
+const log=(...a)=>{console.log(...a);};
+const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});
+const dev=await adapter.requestDevice({requiredFeatures:['timestamp-query']});
+const errors=[];dev.addEventListener('uncapturederror',e=>{errors.push(e.error.message);console.error(e.error.message);});
+const inf=adapter.info;const info={vendor:inf.vendor,architecture:inf.architecture,device:inf.device,description:inf.description,driver:inf.driver||'',backend:inf.backend||'',userAgent:navigator.userAgent};log('adapter',JSON.stringify(info));
+const B=GPUBufferUsage,X=GPUTextureUsage,CF=GPUShaderStage.COMPUTE|GPUShaderStage.FRAGMENT;
+let mem={};
+const BPP={rgba8unorm:4,rgba16float:8,r32float:4,bgra8unorm:4};
+function tex(name,size,format,usage,o={}){const t=dev.createTexture({label:name,size,format,usage,...o});let b=0;for(let m=0;m<(o.mipLevelCount||1);m++){b+=Math.max(1,size[0]>>m)*Math.max(1,size[1]>>m)*(o.dimension==='3d'?Math.max(1,(size[2]||1)>>m):1)*BPP[format];}mem[name]=b/1048576;return t;}
+const mod=(c,l)=>dev.createShaderModule({code:c,label:l});
+const cpipe=(m,entryPoint,layout='auto')=>dev.createComputePipeline({layout,compute:{module:m,entryPoint}});
+// ---- fixed noise
+const SU=X.STORAGE_BINDING|X.TEXTURE_BINDING;
+const NB=5,ND=4,HM=7,SM=6,SN=2048;
+const tBase=tex('noise3D',[128,128,128],'rgba8unorm',SU,{dimension:'3d',mipLevelCount:NB});
+const tDet=tex('detail3D',[64,64,64],'rgba8unorm',SU,{dimension:'3d',mipLevelCount:ND});
+const tWea=tex('weather',[512,512],'rgba8unorm',SU);
+const tHigh=tex('highSheet',[1024,1024],'rgba8unorm',SU,{mipLevelCount:HM});
+const tSheet=tex('sheetMap',[SN,SN],'rgba8unorm',SU,{mipLevelCount:SM});
+const lv=(t,m,dimension)=>t.createView({baseMipLevel:m,mipLevelCount:1,...(dimension?{dimension}:{})});
+const mm2=cpipe(mod(MIP2),'main'),mm3=cpipe(mod(MIP3),'main');
+const zero=dev.createBuffer({size:16,usage:B.UNIFORM|B.COPY_DST});
+{const e=dev.createCommandEncoder();const p=e.beginComputePass();
+ const g3=mod(GEN3),g2=mod(GEN2);
+ const go=(pl,view,n)=>{p.setPipeline(pl);p.setBindGroup(0,dev.createBindGroup({layout:pl.getBindGroupLayout(0),entries:[{binding:0,resource:view}]}));p.dispatchWorkgroups(...n);};
+ go(cpipe(g3,'base'),lv(tBase,0),[32,32,32]);go(cpipe(g3,'detail'),lv(tDet,0),[16,16,16]);go(cpipe(g2,'weather'),lv(tWea,0),[64,64]);go(cpipe(g2,'high'),lv(tHigh,0),[128,128]);
+ for(const [t,n,s] of [[tBase,NB,128],[tDet,ND,64]])for(let m=1;m<n;m++){p.setPipeline(mm3);p.setBindGroup(0,dev.createBindGroup({layout:mm3.getBindGroupLayout(0),entries:[{binding:0,resource:lv(t,m-1)},{binding:1,resource:lv(t,m)}]}));const w=Math.ceil((s>>m)/4);p.dispatchWorkgroups(w,w,w);}
+ for(let m=1;m<HM;m++){p.setPipeline(mm2);p.setBindGroup(0,dev.createBindGroup({layout:mm2.getBindGroupLayout(0),entries:[{binding:0,resource:lv(tHigh,m-1)},{binding:1,resource:lv(tHigh,m)},{binding:2,resource:{buffer:zero}}]}));const w=Math.ceil((1024>>m)/8);p.dispatchWorkgroups(w,w);}
+ p.end();dev.queue.submit([e.finish()]);}
+// ---- layouts
+const T2={sampleType:'float'},T2U={sampleType:'unfilterable-float'},T3={sampleType:'float',viewDimension:'3d'};
+const st=(format,b)=>({binding:b,visibility:GPUShaderStage.COMPUTE,storageTexture:{format,access:'write-only'}});
+const tx=(b,texture=T2)=>({binding:b,visibility:CF,texture});const sm=b=>({binding:b,visibility:CF,sampler:{}});
+const mkL=e=>dev.createBindGroupLayout({entries:e});
+const L0=mkL([{binding:0,visibility:CF,buffer:{}},sm(1),sm(2),tx(3,T3),tx(4,T3),tx(5)]);
+const L2=mkL([tx(0),tx(1),sm(2)]);
+const Lo8=mkL([st('rgba8unorm',0)]),Lo16=mkL([st('rgba16float',0)]),Ltr=mkL([st('rgba16float',0),st('r32float',1)]),Lre=mkL([tx(0),tx(1,T2U),tx(2),st('rgba16float',3)]),Lvi=mkL([tx(0),tx(1),tx(2),tx(3),tx(4),sm(5)]);
+const PL=(...l)=>dev.createPipelineLayout({bindGroupLayouts:l});
+const panoM=mod(PANO,'pano'),viewM=mod(VIEW,'view');
+const P={bake:cpipe(mod(BAKE,'bake'),'main',PL(L0,Lo8)),shadow:cpipe(mod(SHADOW,'shadow'),'main',PL(L0,Lo16,L2)),pano:cpipe(panoM,'main',PL(L0,Lo16,L2)),photo:cpipe(panoM,'photo',PL(L0,Lo16,L2)),
+ trace:cpipe(mod(TRACE,'trace'),'main',PL(L0,Ltr)),resolve:cpipe(mod(RESOLVE,'resolve'),'main',PL(L0,Lre)),sheets:cpipe(mod(SHEETPASS,'sheets'),'main',PL(L0,Lo16,L2))};
+const FMT='rgba8unorm';
+const rp=entryPoint=>dev.createRenderPipeline({layout:PL(L0,Lvi,L2),vertex:{module:viewM,entryPoint:'vs'},fragment:{module:viewM,entryPoint,targets:[{format:FMT}]},primitive:{topology:'triangle-list'}});
+P.sky=rp('sky');P.sea=rp('sea');
+// ---- shared resources
+const ub=dev.createBuffer({size:192,usage:B.UNIFORM|B.COPY_DST});const ud=new Float32Array(48);
+const S=(a,o={})=>dev.createSampler({magFilter:'linear',minFilter:'linear',mipmapFilter:'linear',addressModeU:a,addressModeV:a,addressModeW:a,...o});
+const sr=S('repeat'),sc=S('clamp-to-edge'),sa=S('repeat',{maxAnisotropy:8}),spn=S('repeat',{addressModeV:'clamp-to-edge'});
+const bg=(layout,...r)=>dev.createBindGroup({layout,entries:r.map((resource,binding)=>({binding,resource}))});
+const G0=bg(L0,{buffer:ub},sr,sc,tBase.createView(),tDet.createView(),tWea.createView());
+const G2=bg(L2,tSheet.createView(),tHigh.createView(),sa);
+const tShad=tex('shadowMap',[512,512],'rgba16float',SU),tPano=tex('reflectionSky',[512,128],'rgba16float',SU);
+const tShadF=tex('frozenShadow',[512,512],'rgba16float',SU|X.COPY_DST);
+const PW=8192,PH=1536;let tPhoto=dev.createTexture({size:[1,1],format:'rgba16float',usage:SU}),photoT=null;
+const gBake=bg(Lo8,lv(tSheet,0)),gShad=bg(Lo16,tShad.createView()),gPano=bg(Lo16,tPano.createView());
+const ROWS=64;const mipB=[];for(let m=1;m<SM;m++){const b=dev.createBuffer({size:16,usage:B.UNIFORM|B.COPY_DST});mipB.push({b,m,g:dev.createBindGroup({layout:mm2.getBindGroupLayout(0),entries:[{binding:0,resource:lv(tSheet,m-1)},{binding:1,resource:lv(tSheet,m)},{binding:2,resource:{buffer:b}}]})});}
+let R=null;
+function size(w,h){if(R&&R.w===w&&R.h===h)return;if(R)R.all.forEach(t=>t.destroy());const hw=Math.ceil(w/2),hh=Math.ceil(h/2),qw=Math.ceil(hw/2),qh=Math.ceil(hh/2);
+ const tr=tex('trace',[qw,qh],'rgba16float',SU),tz=tex('traceDist',[qw,qh],'r32float',SU),h0=tex('history0',[hw,hh],'rgba16float',SU),h1=tex('history1',[hw,hh],'rgba16float',SU),sh=tex('sheetPicture',[w,h],'rgba16float',SU),out=tex('output',[w,h],FMT,X.RENDER_ATTACHMENT|X.COPY_SRC|X.TEXTURE_BINDING);
+ R={w,h,hw,hh,qw,qh,all:[tr,tz,h0,h1,sh,out],h:h,H:[h0,h1],sh,out,gTr:bg(Ltr,tr.createView(),tz.createView()),gRe:[0,1].map(i=>bg(Lre,tr.createView(),tz.createView(),[h1,h0][i].createView(),[h0,h1][i].createView())),gSh:bg(Lo16,sh.createView())};views();}
+function views(){if(!R)return;const f=[tPano,tPhoto][0];R.gVi=[0,1].map(i=>bg(Lvi,R.H[i].createView(),R.sh.createView(),tPano.createView(),tPhoto.createView(),tShad.createView(),spn));
+ R.gViA=bg(Lvi,R.H[0].createView(),R.sh.createView(),tPhoto.createView(),tPhoto.createView(),tShadF.createView(),spn);}
+// ---- frame
+const rad=Math.PI/180,MI={A:0,B:1,C:2,D:3};const WIND=[19,19];let frame=0,prev=null,reset=1;
+let sway=0;
+function uniforms(m,t,dt,extra={}){const b=290*rad,pt=(7+sway*4*Math.sin(t*0.9))*rad,yw=sway*3*Math.sin(t*0.6)*rad,s=Math.sin,c=Math.cos;const f=[s(b+yw),0,c(b+yw)],r=[c(b+yw),0,-s(b+yw)];
+ const fw=[f[0]*c(pt),s(pt),f[2]*c(pt)],up=[-f[0]*s(pt),c(pt),-f[2]*s(pt)];const cur=[...r,0,...up,0,...fw,0];const pv=prev||cur;prev=cur;
+ const ma=20*rad,mb=280*rad;ud.set(cur,0);ud.set(pv,12);ud.set([R.w,R.h,0.75,0.75*R.h/R.w],24);ud.set([s(mb)*c(ma),s(ma),c(mb)*c(ma),t],28);
+ ud.set([(WIND[0]*t)%36000,(WIND[1]*t)%36000,WIND[0]*dt,WIND[1]*dt],32);const o=[[0,0],[1,1],[1,0],[0,1]][frame%4];
+ ud.set([frame,MI[m],reset,12],36);ud.set([o[0],o[1],(30*t)%18000,(16*t)%18000],40);ud.set([(frame%(SN/ROWS))*ROWS,ROWS,t*3.2,0],44);if(extra.bake)ud.set(extra.bake,44);dev.queue.writeBuffer(ub,0,ud);}
+const PASSES={A:['sky','sea'],B:['bake','shadow','pano','sheets','sky','sea'],C:['shadow','pano','trace','resolve','sky','sea'],D:['bake','shadow','pano','trace','resolve','sheets','sky','sea']};
+function encode(e,m,ts){let k=0;const hi=frame%2;
+ for(const n of PASSES[m]){const tw=ts?{timestampWrites:{querySet:ts,beginningOfPassWriteIndex:k*2,endOfPassWriteIndex:k*2+1}}:{};k++;
+  if(n==='sky'||n==='sea'){const p=e.beginRenderPass({colorAttachments:[{view:R.out.createView(),loadOp:n==='sky'?'clear':'load',storeOp:'store'}],...tw});p.setPipeline(P[n]);p.setBindGroup(0,G0);p.setBindGroup(1,m==='A'?R.gViA:R.gVi[hi]);p.setBindGroup(2,G2);p.draw(3);p.end();continue;}
+  const p=e.beginComputePass(tw);p.setPipeline(P[n]);p.setBindGroup(0,G0);const d=(w,h)=>p.dispatchWorkgroups(Math.ceil(w/8),Math.ceil(h/8));
+  if(n==='bake'){p.setBindGroup(1,gBake);d(SN,ROWS);const r=(frame%(SN/ROWS))*ROWS;p.setPipeline(mm2);for(const q of mipB){dev.queue.writeBuffer(q.b,0,new Uint32Array([r>>q.m,0,0,0]));p.setBindGroup(0,q.g);d(SN>>q.m,ROWS>>q.m);}}
+  else if(n==='shadow'){p.setBindGroup(1,gShad);p.setBindGroup(2,G2);d(512,64);}
+  else if(n==='pano'){p.setBindGroup(1,gPano);p.setBindGroup(2,G2);d(128,32);}
+  else if(n==='trace'){p.setBindGroup(1,R.gTr);d(R.qw,R.qh);}
+  else if(n==='resolve'){p.setBindGroup(1,R.gRe[hi]);d(R.hw,R.hh);}
+  else if(n==='sheets'){p.setBindGroup(1,R.gSh);p.setBindGroup(2,G2);d(R.w,R.h);}
+  p.end();}}
+function step(m,t,dt,ts,after){uniforms(m,t,dt);const e=dev.createCommandEncoder();encode(e,m,ts);after&&after(e);dev.queue.submit([e.finish()]);frame++;reset=0;}
+// draw the stand-in photo once
+async function photo(t){if(photoT===t)return;tPhoto.destroy();tPhoto=tex('skyPhoto',[PW,PH],'rgba16float',SU);photoT=t;const g=bg(Lo16,tPhoto.createView());
+ if(!R)size(1290,540);const keep=frame;
+ for(let y=0;y<PH;y+=128){for(let x=0;x<PW;x+=512){uniforms('C',t,0,{bake:[x,y,t*3.2,0]});const e=dev.createCommandEncoder();const p=e.beginComputePass();p.setPipeline(P.photo);p.setBindGroup(0,G0);p.setBindGroup(1,g);p.setBindGroup(2,G2);p.dispatchWorkgroups(64,16);p.end();dev.queue.submit([e.finish()]);}await dev.queue.onSubmittedWorkDone();}
+ for(let i=0;i<8;i++){frame=i;uniforms('C',t,0);const e=dev.createCommandEncoder();const p=e.beginComputePass();p.setPipeline(P.shadow);p.setBindGroup(0,G0);p.setBindGroup(1,bg(Lo16,tShadF.createView()));p.setBindGroup(2,G2);p.dispatchWorkgroups(64,8);p.end();dev.queue.submit([e.finish()]);}
+ frame=keep;views();await dev.queue.onSubmittedWorkDone();}
+async function settle(m,t,n=64){reset=1;prev=null;for(let i=0;i<n;i++){step(m,t-(n-1-i)/60,1/60);if(i%8===7)await dev.queue.onSubmittedWorkDone();}}
+const cv=document.getElementById('c');let cx=null,blit=null;
+function present(e){if(!cx){cx=cv.getContext('webgpu');cx.configure({device:dev,format:FMT,usage:X.COPY_DST|X.RENDER_ATTACHMENT,alphaMode:'opaque'});}e.copyTextureToTexture({texture:R.out},{texture:cx.getCurrentTexture()},[R.w,R.h]);}
+async function readback(){const bpr=Math.ceil(R.w*4/256)*256;const b=dev.createBuffer({size:bpr*R.h,usage:B.COPY_DST|B.MAP_READ});const e=dev.createCommandEncoder();e.copyTextureToBuffer({texture:R.out},{buffer:b,bytesPerRow:bpr},[R.w,R.h]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const s=new Uint8Array(b.getMappedRange());const im=new ImageData(R.w,R.h);for(let y=0;y<R.h;y++)im.data.set(s.subarray(y*bpr,y*bpr+R.w*4),y*R.w*4);b.destroy();return im;}
+const post=(name,blob)=>fetch('/save?name='+name,{method:'POST',body:blob});
+window.T0=560;
+window.shoot=async(m,t,name,w=2228,h=932,sw=0)=>{size(w,h);sway=sw;if(m==='A')await photo(window.T0);await settle(m,t);const im=await readback();sway=0;const o=new OffscreenCanvas(w,h);o.getContext('2d').putImageData(im,0,0);let k=o;if(w===2228){k=new OffscreenCanvas(1290,540);const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(o,0,0,1290,540);}(window.shots??=[]).push(k);await post(name,await k.convertToBlob({type:'image/jpeg',quality:0.92}));return {errors:errors.slice(0,3)};};
+window.contact=async name=>{const l=window.shots,w=Math.max(...l.map(o=>o.width));const o=new OffscreenCanvas(w,l.reduce((a,b)=>a+b.height,0));const x=o.getContext('2d');let y=0;for(const i of l){x.drawImage(i,0,y);y+=i.height;}window.shots=[];await post(name,await o.convertToBlob({type:'image/jpeg',quality:0.9}));};
+window.video=async(m,t,name,sec=6,sw=0)=>{size(1290,540);cv.width=1290;cv.height=540;if(m==='A')await photo(window.T0);sway=sw;await settle(m,t);
+ const mt=['video/mp4;codecs=avc1.640028','video/webm;codecs=vp9'].find(x=>MediaRecorder.isTypeSupported(x));const str=cv.captureStream(30);const rec=new MediaRecorder(str,{mimeType:mt,videoBitsPerSecond:3.2e6});const ch=[];rec.ondataavailable=e=>ch.push(e.data);
+ const n0=performance.now();let last=n0,n=0;rec.start();await new Promise(ok=>{const f=now=>{const dt=Math.max(0,(now-last)/1000);last=now;step(m,t+(now-n0)/1000,dt,null,present);n++;(now-n0)/1000<sec?requestAnimationFrame(f):ok();};requestAnimationFrame(f);});
+ await new Promise(ok=>{rec.onstop=ok;rec.stop();});sway=0;const b=new Blob(ch,{type:mt});const fn=name+(mt.includes('mp4')?'.mp4':'.webm');await post(fn,b);return {fn,bytes:b.size,frames:n,errors:errors.slice(0,3)};};
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1];},pc=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(s.length*p))];};
+// back to back frames, so the card stays at full speed
+window.measure=async(m,w,h,N=400,warm=200)=>{size(w,h);if(m==='A')await photo(window.T0);const np=PASSES[m].length;const qs=dev.createQuerySet({type:'timestamp',count:np*2});
+ const ring=[0,1,2].map(()=>({q:dev.createBuffer({size:np*16,usage:B.QUERY_RESOLVE|B.COPY_SRC}),r:dev.createBuffer({size:np*16,usage:B.COPY_DST|B.MAP_READ}),p:null}));
+ const per=PASSES[m].map(()=>[]),tot=[],cld=[];let bad=0;reset=1;prev=null;let t=window.T0,w0=0;
+ const take=async s=>{const i=s.i;await s.p;const a=new BigUint64Array(s.r.getMappedRange());if(i>=warm){let sum=0,c=0;let ok=true;const ds=[];for(let k=0;k<np;k++){const d=Number(a[k*2+1]-a[k*2])/1e6;if(!(d>=0&&d<200))ok=false;ds.push(d);sum+=d;if(PASSES[m][k]!=='sea')c+=d;}if(ok){ds.forEach((d,k)=>per[k].push(d));tot.push(Number(a[np*2-1]-a[0])/1e6);cld.push(c);}else bad++;}s.r.unmap();s.p=null;};
+ for(let i=0;i<N+warm;i++){const s=ring[i%3];if(s.p)await take(s);if(i===warm)w0=performance.now();t+=1/60;step(m,t,1/60,qs,e=>{e.resolveQuerySet(qs,0,np*2,s.q,0);e.copyBufferToBuffer(s.q,0,s.r,0,np*16);});s.i=i;s.p=s.r.mapAsync(1);}
+ for(let i=0;i<3;i++){const s=ring[(N+warm+i)%3];if(s.p)await take(s);}
+ const wall=(performance.now()-w0)/N;const r=x=>+x.toFixed(3);
+ return {method:m,size:w+'x'+h,frames:tot.length,bad,passMs:Object.fromEntries(PASSES[m].map((n,k)=>[n,r(med(per[k]))])),cloudMs:r(med(cld)),cloudP95:r(pc(cld,.95)),totalMs:r(med(tot)),p95:r(pc(tot,.95)),wallMsPerFrame:r(wall),errors:errors.slice(0,3)};};
+window.setSway=v=>{sway=v;};
+window.memory=(m,w,h)=>{size(w,h);const use={A:['skyPhoto','frozenShadow'],B:['noise3D','detail3D','weather','highSheet','sheetMap','shadowMap','reflectionSky','sheetPicture'],C:['noise3D','detail3D','weather','highSheet','shadowMap','reflectionSky','trace','traceDist','history0','history1'],D:['noise3D','detail3D','weather','highSheet','sheetMap','shadowMap','reflectionSky','sheetPicture','trace','traceDist','history0','history1']}[m];return +use.reduce((a,k)=>a+(mem[k]||0),0).toFixed(1);};
+window.info=info;window.ready=true;
+let live=0;document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const m=b.dataset.m,id=++live;size(1290,540);if(m==='A')await photo(window.T0);reset=1;prev=null;const n0=performance.now();let l=n0;const f=n=>{if(id!==live)return;step(m,window.T0+(n-n0)/1000,Math.max(0,(n-l)/1000),null,present);l=n;requestAnimationFrame(f);};requestAnimationFrame(f);document.getElementById('t').textContent='Method '+m+' on '+(info.description||info.vendor);});
+</script></html>

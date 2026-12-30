@@ -1,0 +1,29 @@
+{
+  "name": "storm-ocean",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "finished": "npm run build && vite preview --port 5179 --strictPort --open",
+    "check": "tsc --noEmit",
+    "test": "node tools/check.mjs",
+    "test:passes": "node tools/passes.mjs",
+    "test:boat": "node tools/boat-test.mjs",
+    "models": "node tools/grey-models.mjs",
+    "boat": "node tools/boat-model.mjs",
+    "hull": "node tools/boat-hull.mjs",
+    "sounds": "node tools/sounds.mjs",
+    "test:sound": "node tools/sound-test.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

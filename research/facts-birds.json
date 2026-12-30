@@ -1,0 +1,170 @@
+[
+ {
+  "question": "a. Fulmar: wingspan, length, weight?",
+  "answer": "Wingspan 102 to 112 cm. Length about 46 cm (RSPB: 45 to 50 cm). Average adult weight 772 g, range 595 to 970 g. Our model: 107 cm and 47 cm.",
+  "source_title": "BTO BirdFacts: Fulmar (weight); Wikipedia: Northern fulmar (span, length); RSPB: Fulmar (length)",
+  "source_url": "https://bto.org/learn/about-birds/birdfacts/fulmar",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "a2. Fulmar span source",
+  "answer": "102 to 112 cm, from Maynard 2003 as cited by Wikipedia. The original was not opened.",
+  "source_title": "Wikipedia: Northern fulmar",
+  "source_url": "https://en.wikipedia.org/wiki/Northern_fulmar",
+  "confidence": "likely"
+ },
+ {
+  "question": "b. Herring gull: wingspan, length, weight?",
+  "answer": "Wingspan 125 to 155 cm; one flight study used 1.35 m. Length 55 to 67 cm (RSPB: 54 to 60 cm). Average adult weight 971 g in Britain, range 757 to 1264 g. Our model: 140 cm and 60 cm.",
+  "source_title": "Wikipedia: European herring gull; BTO BirdFacts: Herring Gull (weight)",
+  "source_url": "https://en.wikipedia.org/wiki/European_herring_gull",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "c. Wing shape?",
+  "answer": "Fulmar: straight, narrow, stiff, little bend at the wrist. Gull: broader, clear bend at the wrist, hand swept back. Gull wing area about 0.200 square metres. No sourced fulmar wing area was found; the model has about 0.12, measured from our own shape.",
+  "source_title": "Pennycuick, Akesson, Hedenstrom 2013, Table 1 (gull); BirdWatch Ireland: Fulmar",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3730693/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "d. Flap rate?",
+  "answer": "No measured number was found that we could open. Pennycuick's 1990 and 1996 papers have tables but their pages refused us. Worked out from his published formula with our sizes: fulmar about 4.9 beats a second, gull about 3.6. Radar studies put gulls and terns together at 3 to 5. We use 4.6 and 3.2, slightly slower for gliding birds. This is our estimate.",
+  "source_title": "Our sum, with the formula from Pennycuick 1996, which we know from memory and could not open to check",
+  "source_url": "https://research-information.bris.ac.uk/en/publications/wingbeat-frequency-of-birds-in-steady-cruising-flight-new-data-an/",
+  "confidence": "estimate"
+ },
+ {
+  "question": "e. How much do they glide?",
+  "answer": "Fulmar: long glides between short runs of shallow stiff beats. In calm air a fulmar may flap up to about half of its time at sea; with enough wind, only a trivial share. No percentage for 25 to 35 m/s was found. We use about 85 to 90 percent gliding in the storm for both birds. The share is our guess.",
+  "source_title": "Furness and Bryant 1996, Ecology 77 (read from search summaries only; the page refused the fetch)",
+  "source_url": "https://www.thefreelibrary.com/Effect+of+wind+on+field+metabolic+rates+of+breeding+Northern+Fulmars-a018475480",
+  "confidence": "likely"
+ },
+ {
+  "question": "f. Fulmar airspeed?",
+  "answer": "Gliding at a cliff: average 40 feet a second (12 m/s); 96 percent of measurements between 22 and 65 feet a second (7 to 20 m/s). Wings are pulled in as speed goes up, and the feet work as air brakes.",
+  "source_title": "Pennycuick 1960, Gliding Flight of the Fulmar Petrel (abstract)",
+  "source_url": "https://journals.biologists.com/jeb/article/37/2/330/13417/Gliding-Flight-of-the-Fulmar-Petrel",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f2. Herring gull airspeed?",
+  "answer": "13.4 m/s on average (spread 1.4, 47 runs), migrating birds in Sweden.",
+  "source_title": "Pennycuick, Akesson, Hedenstrom 2013, Table 1",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3730693/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g. What do they do in 25 to 35 m/s wind?",
+  "answer": "No study of these two birds at that wind was found. By simple sums: the wind is 5 to 20 m/s faster than their normal airspeed, so a bird facing it in the open is blown backwards. It must fly fast with wings pulled in, drop into the slower air close to the water or behind a wave, or use the slower air behind the boat or cliff. So gulls should hang in the shelter behind the wheelhouse, slide sideways in gusts, and drift back when a gust wins. Fulmars should stay low along wave faces and rise only for a moment.",
+  "source_title": "Our reasoning from the airspeeds above",
+  "source_url": "",
+  "confidence": "estimate"
+ },
+ {
+  "question": "g2. Do they glide more when it blows harder?",
+  "answer": "Yes for flap-gliding seabirds, fulmars among them: gliding goes up with wind speed.",
+  "source_title": "Ainley et al. 2015, Marine Ornithology (search summary only; the page refused the fetch)",
+  "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1875&context=marine_ornithology",
+  "confidence": "likely"
+ },
+ {
+  "question": "h. Winter look of the herring gull?",
+  "answer": "Adult: head streaked brown grey, back pale grey, black wing tips with white spots, pink legs, bill duller. First winter: mottled brown, dark bill and eye.",
+  "source_title": "BirdWatch Ireland: Herring Gull; photos in refs-e.json",
+  "source_url": "https://birdwatchireland.ie/birds/herring-gull/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "h2. Winter look of the fulmar?",
+  "answer": "Same as summer: white head and belly, grey back and wings, pale patch on the hand, no black tips, thick neck, tube on the bill. The dark \"blue\" kind is not typical in Ireland.",
+  "source_title": "BirdWatch Ireland: Fulmar",
+  "source_url": "https://birdwatchireland.ie/birds/fulmar/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "i. Are fulmars on West Cork cliffs in late December?",
+  "answer": "Likely, on and off. In Ireland they visit cliffs from mid-winter, empty one week and full the next. At Gower in south Wales they usually return in December. Cape Clear in West Cork has many pairs (382 counted in 2016). No dated December count from West Cork was found.",
+  "source_title": "BirdWatch Ireland: Fulmar; Gower Ornithological Society; Cape Clear Bird Observatory report 2016",
+  "source_url": "https://goweros.blogspot.com/2014/03/",
+  "confidence": "likely"
+ },
+ {
+  "question": "i2. Would they be on the ledges in this storm, at 6 am in the dark?",
+  "answer": "Fewer than usual. Numbers at colonies fall in strong wind, and are generally lowest overnight and highest at midday. One paper cites winter visits as mostly a calm weather habit. So show a few birds, not a full colony, in sheltered corners. Sitting tight through a gale is our choice, not a sourced fact.",
+  "source_title": "Mallory et al. 2009, Arctic 62(2): 151 to 158, and studies it cites",
+  "source_url": "https://pubs.aina.ucalgary.ca/arctic/Arctic62-2-151.pdf",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "j. Are herring gulls at fishing boats at night?",
+  "answer": "Yes, now sourced. A Scottish Government report says herring gulls \"regularly fly behind fishing vessels at night\", from Garthe and Huppop 1996 and 2004, southern North Sea. This replaces \"no source found\" in facts-b.json, d4. It is not from south-west Ireland, and not in a storm.",
+  "source_title": "Scottish Government: Vulnerability of Scottish seabirds to offshore wind, section 3.4",
+  "source_url": "https://www.gov.scot/publications/vulnerability-scottish-seabirds-offshore-wind/pages/11/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "j2. Do the lamps themselves draw herring gulls?",
+  "answer": "No source for herring gulls. A 2026 paper reports it for two other gull species, and gulls feed under lit piers in Argentina. For our bird the pull is mainly food from the boat.",
+  "source_title": "Marine Biodiversity 2026, night-light niche of fishing vessels (summary only)",
+  "source_url": "https://link.springer.com/article/10.1007/s12526-026-01626-4",
+  "confidence": "likely"
+ },
+ {
+  "question": "j3. Are fulmars active at night?",
+  "answer": "Yes, more than gulls: scored 4 of 5 for flying at night, herring gull 3 of 5.",
+  "source_title": "Scottish Government, section 3.4 (scores from Garthe and Huppop 2004)",
+  "source_url": "https://www.gov.scot/publications/vulnerability-scottish-seabirds-offshore-wind/pages/11/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "k. How do fulmars sit?",
+  "answer": "They cannot stand upright. They sit on the belly and shins and shuffle, and drop off a ledge to fly. They can hang in the updraught at a cliff, even backwards.",
+  "source_title": "BirdWatch Ireland: Fulmar",
+  "source_url": "https://birdwatchireland.ie/birds/fulmar/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "v. Video, link only: Fulmars Flying in Force 8 Storm",
+  "answer": "66 s, filmed from RRS James Clark Ross in the Iceland Basin. Fulmars very low, in and out of the wave troughs, tiny against the sea. Best match. Two still frames checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=F4csuUR4DLU",
+  "confidence": "link only"
+ },
+ {
+  "question": "v. Video, link only: Northern Fulmar LOOP Snaefellsnes",
+  "answer": "93 s, Iceland. Fulmars along a rock cliff in strong wind, by its own description. One frame checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=tL62C6pT1ww",
+  "confidence": "link only"
+ },
+ {
+  "question": "v. Video, link only: The return of the Fulmar",
+  "answer": "220 s, Sussex cliffs. Stiff-winged glides at a cliff, close. Wind strength not stated. One frame checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=0qcymHhYQ8c",
+  "confidence": "link only"
+ },
+ {
+  "question": "v. Video, link only: Herring Gull Flying in the Wind",
+  "answer": "48 s, Britain. One herring gull hanging and sliding in wind under grey cloud. One frame checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=G4aoSV-LSfc",
+  "confidence": "link only"
+ },
+ {
+  "question": "v. Video, link only: Experienced seagull flies in a strong wind, slow motion",
+  "answer": "57 s, Rewal, Poland. A gull almost still in the air without flapping. Species not named. One frame checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=HWny_3Y-vHw",
+  "confidence": "link only"
+ },
+ {
+  "question": "v. Video, link only: Hundreds of Common Gulls Flying Against Strong Wind/Squall",
+  "answer": "312 s. Gulls working into a squall forecast at 100 km/h. Common gulls by its title, not herring gulls. One frame checked.",
+  "source_title": "YouTube",
+  "source_url": "https://www.youtube.com/watch?v=ayVS58syp50",
+  "confidence": "link only"
+ }
+]

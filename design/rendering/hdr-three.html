@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>HDR output through three.js r188 (throwaway)</title><body style="background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.webgpu.js","three/webgpu":"/node_modules/three/build/three.webgpu.js","three/tsl":"/node_modules/three/build/three.tsl.js"}}</script>
+<script type="module">
+import * as THREE from 'three/webgpu';import {vec3} from 'three/tsl';
+// what does three.js really send to the screen for a lamp of brightness 8?
+window.check=async()=>{const out={};for(const [name,half] of [['normal',false],['hdr',true]])for(const [tn,tm] of [['none',THREE.NoToneMapping],['AgX',THREE.AgXToneMapping],['ACES',THREE.ACESFilmicToneMapping],['Neutral',THREE.NeutralToneMapping]]){const cv=document.createElement('canvas');document.body.append(cv);const R=new THREE.WebGPURenderer({canvas:cv,antialias:false,powerPreference:'high-performance',...(half?{outputType:THREE.HalfFloatType}:{})});await R.init();R.setPixelRatio(1);R.setSize(16,16);R.toneMapping=tm;
+ const m=new THREE.MeshBasicNodeMaterial();m.colorNode=vec3(8,8,8);const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));const c=new THREE.OrthographicCamera(-1,1,1,-1,0,2);c.position.z=1;const dev=R.backend.device;R.render(s,c);
+ const cx=cv.getContext('webgpu'),g=cx.getConfiguration(),t=cx.getCurrentTexture(),b=dev.createBuffer({size:256,usage:9}),e=dev.createCommandEncoder();e.copyTextureToBuffer({texture:t,origin:[8,8]},{buffer:b,bytesPerRow:256},[1,1]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const v=g.format==='rgba16float'?new Float16Array(b.getMappedRange())[0]:new Uint8Array(b.getMappedRange())[0]/255;out[name+' '+tn]={format:g.format,mode:g.toneMapping?.mode,lampOf8ArrivesAs:+v.toFixed(3)};R.dispose();cv.remove();}return out;};
+window.info={description:'three r'+THREE.REVISION};window.ready=true;
+</script></html>

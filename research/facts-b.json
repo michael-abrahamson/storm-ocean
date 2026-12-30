@@ -1,0 +1,121 @@
+[
+ {
+  "question": "a. When are kittiwakes at south-west Irish cliff colonies?",
+  "answer": "In summer only. They are summer visitors to cliffs on all Irish coasts and spend winter at sea. The page gives no arrival or leaving months.",
+  "source_title": "BirdWatch Ireland: Kittiwake",
+  "source_url": "https://birdwatchireland.ie/birds/black-legged-kittiwake/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "a2. Are kittiwakes on the cliffs in December and January?",
+  "answer": "No colony on the ledges should be expected. Some birds are still around at sea off the south-west. This is our reading of 'winters at sea'.",
+  "source_title": "BirdWatch Ireland: Kittiwake",
+  "source_url": "https://birdwatchireland.ie/birds/black-legged-kittiwake/",
+  "confidence": "likely"
+ },
+ {
+  "question": "b. When are European storm petrels there?",
+  "answer": "April to August. They winter in the South Atlantic, so they should not be in a December or January scene.",
+  "source_title": "BirdWatch Ireland: Storm Petrel",
+  "source_url": "https://birdwatchireland.ie/birds/storm-petrel/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b2. When are Leach's petrels there?",
+  "answer": "April to August on the north-west coast, passing by in September and October gales. They winter in the South Atlantic.",
+  "source_title": "BirdWatch Ireland: Leach's Petrel",
+  "source_url": "https://birdwatchireland.ie/birds/leachs-petrel/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "b3. Can a storm-blown Leach's petrel turn up in early winter?",
+  "answer": "Sometimes, in autumn and early winter gales. It is unusual.",
+  "source_title": "BTO BirdFacts: Leach's Petrel",
+  "source_url": "https://bto.org/understanding-birds/birdfacts/leachs-petrel",
+  "confidence": "likely"
+ },
+ {
+  "question": "c. Are fulmars on the cliffs in winter, and from which month?",
+  "answer": "Yes, on and off. They visit sea cliffs from mid-winter to late summer; a cliff can be empty one week and full the next. No exact month is given.",
+  "source_title": "BirdWatch Ireland: Fulmar",
+  "source_url": "https://birdwatchireland.ie/birds/fulmar/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "d. Which gulls follow fishing boats there in winter?",
+  "answer": "Herring gulls: resident, more of them in winter, and they follow fishing boats.",
+  "source_title": "BirdWatch Ireland: Herring Gull",
+  "source_url": "https://birdwatchireland.ie/birds/herring-gull/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "d2. Great black-backed gulls?",
+  "answer": "Resident all year, more in winter, and they eat commercial fishing waste.",
+  "source_title": "BirdWatch Ireland: Great Black-backed Gull",
+  "source_url": "https://birdwatchireland.ie/birds/great-black-backed-gull/",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "d3. Which seabirds are at fishing boats at night?",
+  "answer": "Fulmars do visit fishing vessels at night, all year (16 years of light loggers, North Atlantic). Read from search summaries only; the page itself refused the fetch.",
+  "source_title": "Darby et al. 2023, Current Biology (UCC record)",
+  "source_url": "https://cora.ucc.ie/items/2ff18b69-eceb-47ea-8317-bafb1b430581",
+  "confidence": "likely"
+ },
+ {
+  "question": "d4. Do gulls follow trawlers at night off south-west Ireland?",
+  "answer": "No source found for this.",
+  "source_title": "none",
+  "source_url": "",
+  "confidence": "not found"
+ },
+ {
+  "question": "e. Are storm petrels and shearwaters drawn to lighthouses at night?",
+  "answer": "Sometimes. Manx shearwaters hit Bardsey lighthouse until it changed to a red flashing light. The risk is highest on dark nights with no moon, and in fog or drizzle. Under a full moon it is less likely.",
+  "source_title": "Scottish Government review: petrels, shearwaters and offshore wind",
+  "source_url": "https://gov.scot/publications/review-inform-assessment-risk-collision-displacement-petrels-shearwaters-offshore-wind-developments-scotland/pages/5",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f. Fastnet: tower height, light height, light character?",
+  "answer": "One white flash every 5 seconds. Tower 54 m; light 54 m above high water (Irish Lights). Wikipedia gives the light as 48-49 m, so the light height is uncertain.",
+  "source_title": "Irish Lights: Fastnet",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/fastnet.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "f2. Old Head of Kinsale: tower height, light height, light character?",
+  "answer": "Two white flashes every 10 seconds. Tower 30 m; light 72 m above high water.",
+  "source_title": "Irish Lights: Old Head of Kinsale",
+  "source_url": "https://irishlights.ie/tourism/our-lighthouses/old-head-of-kinsale.aspx",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g. Highest single wave measured off Ireland (west and south-west buoys)?",
+  "answer": "32.3 m at the M6 buoy on 28 October 2020 (significant height 13.34 m then). M6 is far out to the west.",
+  "source_title": "Irish wave buoy study, J. Mar. Sci. Eng. 10:1073 (2022)",
+  "source_url": "https://www.mdpi.com/2077-1312/10/8/1073",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g2. Highest significant wave height?",
+  "answer": "The same study gives spectral significant heights up to 15.1-15.7 m at M6. A Marine Institute leaflet seen only in a search summary says 17.2 m.",
+  "source_title": "Irish wave buoy study, J. Mar. Sci. Eng. 10:1073 (2022)",
+  "source_url": "https://www.mdpi.com/2077-1312/10/8/1073",
+  "confidence": "likely"
+ },
+ {
+  "question": "g3. Biggest waves close to the south-west and south coast?",
+  "answer": "26.1 m at the Kinsale gas platform in Storm Ophelia, October 2017.",
+  "source_title": "Irish Times: record 26m wave at Kinsale gas platform",
+  "source_url": "https://www.irishtimes.com/news/ireland/irish-news/storm-ophelia-record-26m-wave-at-kinsale-gas-platform-off-south-coast-1.3262198",
+  "confidence": "confirmed"
+ },
+ {
+  "question": "g4. Off Mizen Head / Fastnet?",
+  "answer": "20.15 m at the M3 buoy in Storm Eowyn, January 2025. The article does not say if it is a single or significant height; it is probably a single wave.",
+  "source_title": "Southern Star: wave reaching 20m off Mizen Head",
+  "source_url": "https://www.southernstar.ie/news/wave-reaching-20m-recorded-off-mizen-head-during-storm-eowyn-4320549",
+  "confidence": "likely"
+ }
+]

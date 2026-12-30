@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Storm in HDR</title>
+<style>body{margin:0;background:#000;color:#bbb;font:17px/1.4 system-ui,sans-serif}canvas{display:block;width:100vw;max-height:calc(100vh - 74px);object-fit:contain}
+#bar{display:flex;gap:10px;align-items:center;padding:14px 18px;height:46px;box-sizing:content-box}button{font:inherit;color:#ddd;background:#1b1b1b;border:1px solid #555;border-radius:6px;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{background:#c9c9c9;color:#000}#s{margin-left:auto;color:#8a8a8a}</style>
+<canvas id="c" width="1290" height="540"></canvas>
+<div id="bar"><button data-m="0">Normal</button><button data-m="1">HDR</button><button data-m="2">Half and half</button><span>Space bar switches normal and HDR.</span><button id="p">Other picture</button><span id="s"></span></div>
+<script>
+// Our approved pictures. HDR only adds light above white, where the true light values were cut off. The rest is the same.
+const code=`struct U{mode:f32,peak:f32,knee:f32,pad:f32};@group(0) @binding(0) var base:texture_2d<f32>;@group(0) @binding(1) var light:texture_2d<f32>;@group(0) @binding(2) var<uniform> u:U;
+@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.0-1.0,f32(i>>1u)*4.0-1.0,0.0,1.0);}
+fn lin(c:vec3f)->vec3f{return select(pow((c+.055)/1.055,vec3f(2.4)),c/12.92,c<=vec3f(.04045));}
+fn srgb(c:vec3f)->vec3f{return select(1.055*pow(max(c,vec3f(1e-6)),vec3f(1.0/2.4))-.055,c*12.92,c<=vec3f(.0031308));}
+@fragment fn fs(@builtin(position) q:vec4f)->@location(0) vec4f{let p=vec2i(q.xy);var c=lin(textureLoad(base,p,0).rgb);let L=textureLoad(light,p,0).r;
+ let on=u.mode==1.0||(u.mode==2.0&&q.x>645.0);if(on){c*=clamp(pow(L/u.knee,.6),1.0,u.peak);}
+ if(u.mode==2.0&&abs(q.x-645.0)<1.0){c=vec3f(.15);}return vec4f(srgb(c),1.0);}`;
+let mode=1,pic=1,draw=()=>{};const hdr=matchMedia('(dynamic-range: high)');
+const set=m=>{mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));draw();};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{b.blur();set(+b.dataset.m)});addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();set(mode===1?0:1);}});
+const say=()=>s.textContent=hdr.matches?'This screen: HDR is on':'This screen: HDR is OFF';hdr.onchange=say;say();
+(async()=>{try{const dev=await(await navigator.gpu.requestAdapter()).requestDevice();window.errs=[];dev.onuncapturederror=e=>errs.push(e.error.message);
+ const cx=c.getContext('webgpu');cx.configure({device:dev,format:'rgba16float',alphaMode:'opaque',toneMapping:{mode:'extended'},usage:17});const m=dev.createShaderModule({code}),pipe=dev.createRenderPipeline({layout:'auto',vertex:{module:m},fragment:{module:m,targets:[{format:'rgba16float'}]}}),ub=dev.createBuffer({size:16,usage:72});
+ let bg;const load=async()=>{const im=await createImageBitmap(await(await fetch(`tone-agx-look1-${pic}.jpg`)).blob()),f=new Uint8Array(await(await fetch(`hdr-light-${pic}.bin`)).arrayBuffer());const a=dev.createTexture({size:[1290,540],format:'rgba8unorm',usage:22}),b=dev.createTexture({size:[1290,540],format:'r16float',usage:6});dev.queue.copyExternalImageToTexture({source:im},{texture:a},[1290,540]);dev.queue.writeTexture({texture:b},f,{bytesPerRow:2580},[1290,540]);bg=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:a.createView()},{binding:1,resource:b.createView()},{binding:2,resource:{buffer:ub}}]});draw();};
+ draw=()=>{dev.queue.writeBuffer(ub,0,new Float32Array([mode,8,.4,0]));const e=dev.createCommandEncoder(),r=e.beginRenderPass({colorAttachments:[{view:cx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store'}]});r.setPipeline(pipe);r.setBindGroup(0,bg);r.draw(3);r.end();dev.queue.submit([e.finish()]);};
+ p.onclick=async()=>{p.blur();pic=pic===1?6:1;await load();};
+ // for checking: the brightest value sent to the screen and how much of the picture is above white
+ window.probe=async()=>{draw();const t=cx.getCurrentTexture(),b=dev.createBuffer({size:10496*540,usage:9}),e=dev.createCommandEncoder();e.copyTextureToBuffer({texture:t},{buffer:b,bytesPerRow:10496},[1290,540]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const f=new Float16Array(b.getMappedRange());let top=0,n=0,sx=0,sy=0;for(let y=0;y<540;y++)for(let x=0;x<1290;x++){const i=y*5248+x*4,v=Math.max(f[i],f[i+1],f[i+2]);top=Math.max(top,v);if(v>1.02){n++;sx+=x;sy+=y;}}return{mode,pic,top:+top.toFixed(2),abovePercent:+(n/6966).toFixed(2),at:n?[sx/n|0,sy/n|0]:0,errs};};
+ await load();set(1);window.ready=true;}catch(e){s.textContent=e.message;}})();
+</script></html>

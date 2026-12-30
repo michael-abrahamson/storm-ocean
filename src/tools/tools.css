@@ -1,0 +1,41 @@
+.so-box, .so-opener { position: fixed; z-index: 40; top: 12px; background: #0d1112eb; color: #e9edeb; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color-scheme: dark; border: 1px solid #323b3d; border-radius: 4px; }
+.so-box *, .so-opener { box-sizing: border-box; margin: 0; }
+.so-box { box-sizing: border-box; }
+.so-box[hidden], .so-opener[hidden], .so-box [hidden] { display: none; }
+.so-box h2 { margin-right: auto; font-size: 15px; font-weight: 600; }
+.so-box h3 { font-size: 13px; font-weight: 600; }
+.so-head { display: flex; align-items: center; gap: 6px; }
+
+.so-button, .so-text, .so-number { min-height: 28px; border: 1px solid #56625f; border-radius: 3px; background: #171d1f; color: inherit; font: inherit; }
+.so-button { padding: 0 9px; cursor: pointer; white-space: nowrap; }
+.so-button:hover { border-color: #a9b3b0; }
+.so-button:disabled { opacity: .45; cursor: default; }
+.so-box :focus-visible, .so-opener:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+
+/* When a view is hidden its button fades away too. It returns under the mouse or with the Tab key. */
+.so-opener { min-height: 30px; padding: 0 10px; cursor: pointer; animation: so-leave .6s 3s forwards; }
+.so-opener:hover, .so-opener:focus-visible { animation: none; }
+.so-opener-left { left: 12px; }
+.so-opener-right { right: 12px; }
+@keyframes so-leave { to { opacity: 0; } }
+
+/* Performance view */
+.so-perf { left: 12px; width: 310px; max-height: calc(100vh - 24px); padding: 8px 12px 10px; overflow-y: auto; scrollbar-width: thin; contain: layout paint style; }
+.so-perf h3 { margin-top: 7px; padding-top: 5px; border-top: 1px solid #2b3335; }
+.so-perf dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.so-perf dt { color: #b4bebb; }
+.so-perf dd { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.so-top { margin-top: 4px; }
+.so-top > div:first-child dd { font-size: 17px; font-weight: 600; }
+.so-mark { margin-right: 8px; font-size: 13px; font-weight: 400; }
+.so-mark span { display: none; }
+.so-mark[data-level=good] .so-good, .so-mark[data-level=slow] .so-slow, .so-mark[data-level=bad] .so-bad { display: inline; }
+.so-good { color: #6fd39b; }
+.so-slow { color: #f0b429; }
+.so-bad { color: #ff8f75; }
+.so-graph-box { position: relative; margin-top: 5px; border-bottom: 1px solid #56625f; }
+/* The page pins its own canvas to the window, so this one says where it belongs. */
+.so-graph { position: static; display: block; width: 284px; height: 40px; }
+.so-graph-line { position: absolute; left: 0; right: 0; bottom: 41.5%; border-top: 1px dashed #6e7a77; }
+.so-graph-label { position: absolute; right: 0; bottom: calc(41.5% + 1px); padding: 0 3px; background: #0d1112; color: #b4bebb; font-size: 11px; }
+.so-card { margin-top: 7px; padding-top: 5px; border-top: 1px solid #2b3335; color: #b4bebb; }

@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Risk test a: ocean alone (throwaway)</title><body style="background:#000">
+<script type="module">
+import {dev,errors,B,X,SU,RT,tex,buf,mod,comp,bind,sampler,lv,v3,mul,view,persp,bearing,rad,NOISE,TONE,FULL,pipe,tonePass,readTex,saveCanvas,shoot,done} from './lib.js';
+const N=256,G=9.81,LP=[1000,230,53,11],CUT=[0,2*Math.PI*6/230,2*Math.PI*6/53,2*Math.PI*6/11,Math.PI*N/11],NM=8;
+const TARGET=12;                       // wind sea and swell together
+let LAM=[0.8,0.8,0.8,0.8];             // sideways movement for each layer, set after the fold test
+const q=new URLSearchParams(location.search);if(q.get('lam'))LAM=q.get('lam').split(',').map(Number);else LAM=[.8,.8,.8,.8];
+// ---------- wave recipe (JONSWAP), each layer has its own band
+let sd=20261229;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const gauss=()=>{const u=Math.max(rnd(),1e-12),v=rnd(),r=Math.sqrt(-2*Math.log(u));return[r*Math.cos(2*Math.PI*v),r*Math.sin(2*Math.PI*v)];};
+function jonswap(Hs,Tp,g){const wp=2*Math.PI/Tp;const s=w=>Math.pow(w,-5)*Math.exp(-1.25*Math.pow(wp/w,4))*Math.pow(g,Math.exp(-((w-wp)**2)/(2*(w<wp?.07:.09)**2*wp*wp)));let m=0;for(let w=.15;w<30;w+=.001)m+=s(w)*.001;const a=Hs*Hs/16/m;return {wp,S:w=>w<.12?0:a*s(w)};}
+const sNorm=new Map();function spread(sp){const k=Math.round(sp*50);if(!sNorm.has(k)){let m=0;for(let i=0;i<720;i++)m+=Math.pow(Math.abs(Math.cos((i/720*2*Math.PI-Math.PI)/2)),2*k/50)*2*Math.PI/720;sNorm.set(k,1/m);}return sNorm.get(k);}
+const sea=jonswap(Math.sqrt(TARGET**2-4**2),13,4),swell=jonswap(4,10,6);
+const D1=bearing(60),D2=bearing(10);const a1=Math.atan2(D1[2],D1[0]),a2=Math.atan2(D2[2],D2[0]);
+const dirS=(w,wp)=>Math.max(.6,w<wp?6.97*Math.pow(w/wp,4.06):9.77*Math.pow(w/wp,-2.33));
+function spec2D(kx,kz){const k=Math.hypot(kx,kz),w=Math.sqrt(G*k),th=Math.atan2(kz,kx);let E=0;for(const [j,a,mult] of [[sea,a1,1],[swell,a2,4]]){const s=Math.min(75,dirS(w,j.wp)*mult);E+=j.S(w)*spread(s)*Math.pow(Math.abs(Math.cos((th-a)/2)),2*s);}return E*G/(2*w)/k;}
+const h0=new Float32Array(4*N*N*4),bandVar=[0,0,0,0];
+for(let c=0;c<4;c++){const dk=2*Math.PI/LP[c],o=c*N*N*4;const t=new Float32Array(N*N*2);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const kx=(x<N/2?x:x-N)*dk,kz=(y<N/2?y:y-N)*dk,k=Math.hypot(kx,kz);const [a,b]=gauss();if(k<=CUT[c]||k>=CUT[c+1]||k===0||x===N/2||y===N/2)continue;const E=spec2D(kx,kz);bandVar[c]+=E*dk*dk;const f=.5*Math.sqrt(E)*dk;t[(y*N+x)*2]=a*f;t[(y*N+x)*2+1]=b*f;}
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=((N-y)%N)*N+(N-x)%N;h0.set([t[i*2],t[i*2+1],t[j*2],-t[j*2+1]],o+i*4);}}
+let rawVar=0;for(let i=0;i<h0.length;i+=4)rawVar+=2*(h0[i]**2+h0[i+1]**2);const rawHs=4*Math.sqrt(rawVar),fix=TARGET/rawHs;
+for(let i=0;i<h0.length;i++)h0[i]*=fix;    // the long waves are few, so one random draw is a little high or low; scale it once
+window.recipe={target:TARGET,theoryHsInBands:4*Math.sqrt(bandVar.reduce((a,b)=>a+b)),hsPerLayer:bandVar.map(v=>+(4*Math.sqrt(v)).toFixed(3)),randomDrawHsBeforeScaling:+rawHs.toFixed(2),cutWavelengths:CUT.slice(1).map(k=>+(2*Math.PI/k).toFixed(2)),lam:LAM};
+// ---------- shaders
+const UNI=/* wgsl */`
+struct Us{vp:mat4x4f,right:vec4f,up:vec4f,fwd:vec4f,cam:vec4f,res:vec4f,moon:vec4f,lam:vec4f,L:vec4f,cen:vec4f,pcen:vec4f,misc:vec4f,wind:vec4f};
+const PI=3.14159265;`;
+const SPEC=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var<storage,read> h0:array<vec4f>;@group(0) @binding(2) var<storage,read_write> A:array<vec4f>;@group(0) @binding(3) var<storage,read_write> C:array<vec4f>;
+fn cm(a:vec2f,b:vec2f)->vec2f{return vec2f(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}
+@compute @workgroup_size(8,8,1) fn main(@builtin(global_invocation_id) id:vec3u){let i=id.z*65536u+id.y*256u+id.x;let n=vec2f(select(vec2i(id.xy),vec2i(id.xy)-256,id.xy>=vec2u(128)));let kv=n*2.0*PI/U.L[id.z];let k=max(length(kv),1e-6);let ph=sqrt(9.81*k)*U.cam.w;
+ let e=vec2f(cos(ph),-sin(ph));let h=cm(h0[i].xy,e)+cm(h0[i].zw,vec2f(e.x,-e.y));let ih=vec2f(-h.y,h.x);let u=kv/k;
+ let Dx=ih*u.x;let Dz=ih*u.y;let hx=ih*kv.x;let hz=ih*kv.y;let xx=-h*kv.x*u.x;let zz=-h*kv.y*u.y;let xz=-h*kv.x*u.y;
+ A[i]=vec4f(h+vec2f(-Dx.y,Dx.x),Dz+vec2f(-hx.y,hx.x));C[i]=vec4f(hz+vec2f(-xx.y,xx.x),zz+vec2f(-xz.y,xz.x));}`;
+const FFT=/* wgsl */`
+override COL:bool=false;
+@group(0) @binding(0) var<storage,read_write> A:array<vec4f>;@group(0) @binding(1) var<storage,read_write> C:array<vec4f>;
+var<workgroup> a:array<vec4f,256>;var<workgroup> b:array<vec4f,256>;
+fn cm(v:vec4f,w:vec2f)->vec4f{return vec4f(v.x*w.x-v.y*w.y,v.x*w.y+v.y*w.x,v.z*w.x-v.w*w.y,v.z*w.y+v.w*w.x);}
+fn im(v:vec4f)->vec4f{return vec4f(-v.y,v.x,-v.w,v.z);}
+struct Q{a:vec4f,b:vec4f,c:vec4f,d:vec4f};
+fn r4(v0:vec4f,v1:vec4f,v2:vec4f,v3:vec4f)->Q{let p=v0+v2;let q=v0-v2;let r=v1+v3;let s=im(v1-v3);return Q(p+r,q+s,p-r,q-s);}
+@compute @workgroup_size(64) fn main(@builtin(workgroup_id) w:vec3u,@builtin(local_invocation_index) j:u32){
+ let base=w.y*65536u+select(w.x*256u,w.x,COL);let st=select(1u,256u,COL);var x:array<vec4f,4>;var y:array<vec4f,4>;
+ for(var r=0u;r<4u;r++){let i=base+(j+r*64u)*st;x[r]=A[i];y[r]=C[i];}
+ var Ns=1u;for(var s=0u;s<4u;s++){
+  if(s>0u){for(var r=0u;r<4u;r++){x[r]=a[j+r*64u];y[r]=b[j+r*64u];}
+   let an=2.0*3.14159265*f32(j%Ns)/f32(Ns*4u);for(var r=1u;r<4u;r++){let t=vec2f(cos(an*f32(r)),sin(an*f32(r)));x[r]=cm(x[r],t);y[r]=cm(y[r],t);}}
+  let p=r4(x[0],x[1],x[2],x[3]);let q=r4(y[0],y[1],y[2],y[3]);let o=(j/Ns)*Ns*4u+j%Ns;workgroupBarrier();
+  a[o]=p.a;a[o+Ns]=p.b;a[o+2u*Ns]=p.c;a[o+3u*Ns]=p.d;b[o]=q.a;b[o+Ns]=q.b;b[o+2u*Ns]=q.c;b[o+3u*Ns]=q.d;workgroupBarrier();Ns*=4u;}
+ for(var r=0u;r<4u;r++){let n=j+r*64u;A[base+n*st]=a[n];C[base+n*st]=b[n];}}`;
+const WRITE=/* wgsl */`
+@group(0) @binding(0) var<storage,read> A:array<vec4f>;@group(0) @binding(1) var<storage,read> C:array<vec4f>;
+@group(0) @binding(2) var t0:texture_storage_2d_array<rgba16float,write>;@group(0) @binding(3) var t1:texture_storage_2d_array<rgba16float,write>;@group(0) @binding(4) var t2:texture_storage_2d_array<rgba16float,write>;
+@compute @workgroup_size(8,8,1) fn main(@builtin(global_invocation_id) id:vec3u){let i=id.z*65536u+id.y*256u+id.x;let a=A[i];let c=C[i];
+ // a = height, Dx, Dz, slope x   c = slope z, Dxx, Dzz, Dxz
+ textureStore(t0,id.xy,id.z,vec4f(a.y,a.x,a.z,0.0));textureStore(t1,id.xy,id.z,vec4f(a.w,c.x,a.w*a.w+c.x*c.x,0.0));textureStore(t2,id.xy,id.z,vec4f(c.y,c.z,c.w,0.0));}`;
+const MIP=/* wgsl */`
+@group(0) @binding(0) var s0:texture_2d_array<f32>;@group(0) @binding(1) var s1:texture_2d_array<f32>;@group(0) @binding(2) var s2:texture_2d_array<f32>;
+@group(0) @binding(3) var t0:texture_storage_2d_array<rgba16float,write>;@group(0) @binding(4) var t1:texture_storage_2d_array<rgba16float,write>;@group(0) @binding(5) var t2:texture_storage_2d_array<rgba16float,write>;
+@compute @workgroup_size(4,4,1) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy)*2;var a=vec4f(0);var b=a;var c=a;let z=i32(id.z);
+ for(var i=0;i<4;i++){let q=p+vec2i(i&1,i>>1);a+=textureLoad(s0,q,z,0);b+=textureLoad(s1,q,z,0);c+=textureLoad(s2,q,z,0);}
+ textureStore(t0,id.xy,id.z,a*.25);textureStore(t1,id.xy,id.z,b*.25);textureStore(t2,id.xy,id.z,c*.25);}`;
+// foam memory: two square maps fixed to the water, 512 m and 2048 m wide, wrapped round as the camera moves
+const FOAM=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tC:texture_2d_array<f32>;@group(0) @binding(3) var prev:texture_2d_array<f32>;@group(0) @binding(4) var o:texture_storage_2d_array<rgba16float,write>;
+@compute @workgroup_size(8,8,1) fn main(@builtin(global_invocation_id) id:vec3u){let size=select(512.0,2048.0,id.z==1u);let tx=size/1024.0;let p=(vec2f(id.xy)+0.5)*tx;
+ let w=round((U.cen.xy-p)/size)*size+p;let wp=round((U.pcen.xy-p)/size)*size+p;var d=vec3f(0);
+ for(var c=0;c<4;c++){d+=textureSampleLevel(tC,s,w/U.L[c],c,max(0.0,log2(tx*256.0/U.L[c]))).xyz*U.lam[c];}
+ let J=(1.0+d.x)*(1.0+d.y)-d.z*d.z;var f=textureLoad(prev,id.xy,id.z,0).xy;if(any(w!=wp)||U.misc.x==0.0){f=vec2f(0);}
+ let inj=clamp((U.misc.z+select(0.0,0.07,id.z==1u)-J)*2.6,0.0,1.0);let dt=U.misc.y;
+ f.x=max(f.x*exp(-dt/2.6),inj);f.y=min(1.0,max(f.y*exp(-dt/11.0),f.x*0.8)+f.x*dt*0.15);
+ textureStore(o,id.xy,id.z,vec4f(f,J,1.0));}`;
+const LACE=NOISE+/* wgsl */`
+@group(0) @binding(0) var o:texture_storage_2d<rgba8unorm,write>;
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let x=vec3f((vec2f(id.xy)+.5)/512.0,.37);let w=vec3f(pfbm(x,6,4,5u),pfbm(x,6,4,9u),0.0)*.05;
+ let a=worley2(vec3f((x+w).xy,.5/9.0),9,1u);let b=worley2(vec3f((x+w*.6).xy,.5/23.0),23,2u);let c=worley2(vec3f((x+w*.3).xy,.5/60.0),60,3u);
+ let l=1.0-smoothstep(0.0,.38,a.y-a.x);let m=1.0-smoothstep(0.0,.42,b.y-b.x);let n=1.0-smoothstep(0.0,.5,c.y-c.x);
+ let f=clamp(pfbm(x,5,6,40u)*.9+.5,0.0,1.0);textureStore(o,id.xy,vec4f(clamp(l*.45+m*.35+n*.3,0.0,1.0),f,clamp(m*.5+n*.6,0.0,1.0),1.0));}`;
+const DRAW=UNI+TONE+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tD:texture_2d_array<f32>;@group(0) @binding(3) var tS:texture_2d_array<f32>;@group(0) @binding(4) var tC:texture_2d_array<f32>;@group(0) @binding(5) var tF:texture_2d_array<f32>;@group(0) @binding(6) var tL:texture_2d<f32>;@group(0) @binding(7) var sa:sampler;@group(0) @binding(8) var<uniform> lev:array<vec4f,12>;
+fn sky(d:vec3f)->vec3f{let y=max(d.y,0.0);let c=dot(d,U.moon.xyz);return vec3f(.0060,.0066,.0072)+vec3f(.018,.0187,.0193)*exp(-y*6.0)+vec3f(1.0,.985,.95)*(.010*hg(c,.78)+.0020*min(hg(c,.95),30.0));}
+struct V{@builtin(position) p:vec4f,@location(0) q:vec2f,@location(1) w:vec3f};
+@vertex fn vs(@location(0) g:vec2f,@builtin(instance_index) li:u32)->V{let L=lev[li];let cs=L.z;var xz=L.xy+g*cs;
+ // each level melts into the next one before its edge, so there are no steps and no cracks
+ let r=max(abs(xz.x-U.cam.x),abs(xz.y-U.cam.z))/(cs*f32(${N/2}));let m=clamp((r-.70)/.22,0.0,1.0)*select(1.0,0.0,L.w>0.5);let od=fract(g*.5)*2.0;xz-=od*cs*m*select(vec2f(-1),vec2f(1),(floor(g*.5)*2.0-g)<vec2f(0));
+ var d=vec3f(0);let lc=log2(cs)+m;for(var c=0;c<4;c++){let l=lc+log2(256.0/U.L[c]);if(l<7.0){d+=textureSampleLevel(tD,s,xz/U.L[c],c,max(l,0.0)).xyz*vec3f(U.lam[c],1.0,U.lam[c]);}}
+ let far=length(xz-U.cam.xz);var o:V;let P=vec3f(xz.x,0,xz.y)+d-vec3f(0,far*far/(2.0*6371000.0),0);o.w=P;o.q=xz;o.p=U.vp*vec4f(P,1);return o;}
+@fragment fn fs(v:V)->@location(0) vec4f{let dv=v.w-U.cam.xyz;let dist=length(dv);let V=-dv/dist;var sl=vec3f(0);var j=vec3f(0);
+ for(var c=0;c<4;c++){let uv=v.q/U.L[c];sl+=textureSample(tS,sa,uv,c).xyz*vec3f(1);let e=textureSample(tC,sa,uv,c).xyz*U.lam[c];j+=e;let m=textureSample(tS,sa,uv,c).xy;sl.z-=dot(m,m);}
+ let n=normalize(cross(vec3f(j.z,sl.y,1.0+j.y),vec3f(1.0+j.x,sl.x,j.z)));var N=n;if(N.y<0.0){N=-N;}
+ let vv=dot(N,V);if(vv<.02){N=normalize(N+V*(.02-vv));}let nv=max(dot(N,V),.02);
+ let a2=clamp(2.0*max(sl.z,0.0)*.5+.0009,.0009,.35); // ripples too small to see widen the shine
+ let F=.02+.98*pow(1.0-nv,5.0)/(1.0+5.0*sqrt(a2));
+ var R=reflect(-V,N);R.y=abs(R.y)+sqrt(a2)*.35;let refl=sky(normalize(R));
+ let Lm=U.moon.xyz;let nl=max(dot(N,Lm),0.0);let H=normalize(Lm+V);let nh=max(dot(N,H),1e-3);let t2=(1.0/(nh*nh)-1.0)/a2;let D=exp(-t2)/(PI*a2*nh*nh*nh*nh);
+ let g=1.0/(4.0*max(nv,.08)*max(nl,.08));let E=.20;let spec=vec3f(1,.985,.95)*E*nl*D*g*(.02+.98*pow(1.0-max(dot(H,V),0.0),5.0));
+ // deep black-green body, a little light through thin crests
+ let th=clamp(v.w.y*.05+.15,0.0,1.0)*pow(max(dot(-V,normalize(Lm+N*.4))*.5+.5,0.0),3.0);
+ let body=vec3f(.0006,.0012,.0010)+vec3f(.0010,.0042,.0033)*E*(.35*nl+1.3*th*(1.0-nv));
+ // foam: fresh is thick and white, old is thin lace drawn out along the wind
+ let f1=textureSample(tF,s,v.q/512.0,0).xy;let f2=textureSample(tF,s,v.q/2048.0,1).xy;let e=max(abs(v.q.x-U.cen.x),abs(v.q.y-U.cen.y));let k1=smoothstep(200.0,250.0,e);var f=mix(f1,f2,k1);f*=1.0-smoothstep(820.0,1010.0,e);
+ f=max(f,vec2f(0,.10)*smoothstep(820.0,1010.0,e)*smoothstep(-1.0,7.0,v.w.y));
+ let wd=U.wind.xy;let wq=vec2f(dot(v.q,wd)*.42,dot(v.q,vec2f(-wd.y,wd.x)));
+ let l1=textureSample(tL,sa,wq/9.0);let l2=textureSample(tL,sa,wq/31.0);let l3=textureSample(tL,sa,v.q/2.3);let far=clamp(dist/260.0,0.0,1.0);
+ let pat=mix(l1.x*.55+l2.x*.25+l3.z*.2,.42,far);let fresh=smoothstep(.30,.75,f.x+(l1.y-.5)*.7+(l3.y-.5)*.35);
+ let lace=smoothstep(1.0-f.y*.95,1.32-f.y*.75,pat+(l2.y-.5)*.55+.25)*min(f.y*1.6,.75);let foam=clamp(max(fresh,lace),0.0,1.0);
+ let bump=(l3.y-.5)*.9*fresh;let nf=max(dot(normalize(N+vec3f(bump,0,bump*.7)),Lm),0.0);
+ let foamc=vec3f(.72,.74,.73)*(E*(nf*.8+.12)/PI*1.5+.055*(.6+.4*N.y));
+ var col=mix(refl*F+spec+body,foamc,foam*.92);
+ let air=1.0-exp(-dist*3.912/U.misc.w);let hz=sky(normalize(vec3f(dv.x,dist*.02,dv.z)));col=mix(col,hz*.85,air);return vec4f(col,1);}
+struct S{@builtin(position) p:vec4f};
+@fragment fn skyfs(@builtin(position) p:vec4f)->@location(0) vec4f{let n=vec2f(p.x/U.res.x*2.0-1.0,1.0-p.y/U.res.y*2.0);let d=normalize(U.fwd.xyz+U.right.xyz*n.x*U.res.z+U.up.xyz*n.y*U.res.w);
+ let a=acos(clamp(dot(d,U.moon.xyz),-1.0,1.0));let c=sky(d)+vec3f(12)*(1.0-smoothstep(.0043,.0049,a));let hz=sky(normalize(vec3f(d.x,.02,d.z)))*.85;return vec4f(mix(hz,c,smoothstep(-.01,.06,d.y)),1);}`;
+// ---------- resources
+const ub=buf(400,B.UNIFORM),lb=buf(192,B.UNIFORM),hb=buf(h0.byteLength,B.STORAGE,h0),A=buf(4*N*N*16,B.STORAGE),C=buf(4*N*N*16,B.STORAGE);
+const o3={mipLevelCount:NM},tD=tex('move',[N,N,4],'rgba16float',SU,o3),tS=tex('slope',[N,N,4],'rgba16float',SU,o3),tC=tex('fold',[N,N,4],'rgba16float',SU,o3);
+const tF=[0,1].map(i=>tex('foam'+i,[1024,1024,2],'rgba16float',SU)),tL=tex('lace',[512,512],'rgba8unorm',SU|X.RENDER_ATTACHMENT,{mipLevelCount:8});
+const sr=sampler('repeat'),sa=sampler('repeat',{maxAnisotropy:8});
+const pS=comp(SPEC),fm=mod(FFT),pR=comp(fm,'main',{COL:0}),pC=comp(fm,'main',{COL:1}),pW=comp(WRITE),pM=comp(MIP),pF=comp(FOAM),pL=comp(LACE);
+const arr=(t,m)=>t.createView({dimension:'2d-array',baseMipLevel:m,mipLevelCount:1});
+const gS=bind(pS,0,{0:ub,1:hb,2:A,3:C}),gR=bind(pR,0,{0:A,1:C}),gC=bind(pC,0,{0:A,1:C}),gW=bind(pW,0,{0:A,1:C,2:arr(tD,0),3:arr(tS,0),4:arr(tC,0)});
+const gM=[];for(let m=1;m<NM;m++)gM.push(bind(pM,0,{0:arr(tD,m-1),1:arr(tS,m-1),2:arr(tC,m-1),3:arr(tD,m),4:arr(tS,m),5:arr(tC,m)}));
+const gF=[0,1].map(i=>bind(pF,0,{0:ub,1:sr,2:tC,3:tF[1-i],4:tF[i]}));
+{const e=dev.createCommandEncoder(),p=e.beginComputePass();p.setPipeline(pL);p.setBindGroup(0,bind(pL,0,{0:lv(tL,0)}));p.dispatchWorkgroups(64,64);p.end();
+ const mp=pipe(FULL+'@group(0) @binding(0) var t:texture_2d<f32>;@fragment fn fs(@builtin(position) p:vec4f)->@location(0) vec4f{let q=vec2i(p.xy)*2;return (textureLoad(t,q,0)+textureLoad(t,q+vec2i(1,0),0)+textureLoad(t,q+vec2i(0,1),0)+textureLoad(t,q+vec2i(1,1),0))*.25;}','fs',['rgba8unorm']);
+ for(let m=1;m<8;m++){const r=e.beginRenderPass({colorAttachments:[{view:lv(tL,m),loadOp:'clear',storeOp:'store'}]});r.setPipeline(mp);r.setBindGroup(0,bind(mp,0,{0:lv(tL,m-1)}));r.draw(3);r.end();}dev.queue.submit([e.finish()]);}
+// nested square grids: full middle, then rings twice as coarse each time. Four hole positions keep the joins exact.
+const LV=11,S0=.25,GN=N;const vb=(()=>{const a=new Float32Array((GN+1)**2*2);let k=0;for(let y=0;y<=GN;y++)for(let x=0;x<=GN;x++){a[k++]=x-GN/2;a[k++]=y-GN/2;}return buf(a.byteLength,B.VERTEX,a);})();
+function idx(hx,hy){const a=[];const h=GN/4;for(let by=0;by<GN;by+=16)for(let bx=0;bx<GN;bx+=16)for(let y=by;y<by+16;y++)for(let x=bx;x<bx+16;x++){if(hx!==null){const X=x-GN/2-hx,Y=y-GN/2-hy;if(X>=-h&&X<h&&Y>=-h&&Y<h)continue;}const i=y*(GN+1)+x,j=i+GN+1;if((x+y)&1)a.push(i,j,i+1,i+1,j,j+1);else a.push(i,j,j+1,i,j+1,i+1);}const u=new Uint32Array(a);return {b:buf(u.byteLength,B.INDEX,u),n:u.length};}
+const IB=[idx(null),...[[0,0],[1,0],[0,1],[1,1]].map(h=>idx(...h))];
+const dm=mod(DRAW+FULL.replace('fn vs(','fn vfull(').replace(',1.0,1.0)',',0.0,1.0)'),'draw'),depth={format:'depth32float',depthWriteEnabled:true,depthCompare:'greater'};
+const pD=pipe(dm,'fs',['rgba16float'],{buffers:[{arrayStride:8,attributes:[{format:'float32x2',offset:0,shaderLocation:0}]}],depth}),pK=pipe(dm,'skyfs',['rgba16float'],{vs:'vfull',depth:{format:'depth32float',depthWriteEnabled:false,depthCompare:'equal'}});
+const FULL0=1;const T={};let R=null,fr=0,pc=[0,0],cur=[0,0],tri=0;
+const views={wide:{h:16,look:285,down:-3,fov:50,vis:1500},low:{h:0,look:300,down:1,fov:50,vis:1500},high:{h:200,look:285,down:-22,fov:50,vis:9000},boat:{h:12,look:240,down:-6,fov:50,vis:1500}};
+let choice='wide';const gD=[0,1].map(i=>()=>bind(pD,0,{0:ub,1:sr,2:tD,3:tS,4:tC,5:tF[i],6:tL,7:sa,8:lb}));let gDb=null,gKb=null;
+T.passes=()=>['spectrum','fft','maps','foam','draw','tone'];
+T.setup=(w,h,v)=>{choice=v||'wide';fr=0;if(!R||R.w!==w||R.h!==h){R?.all.forEach(t=>t.destroy());const c=tex('hdr',[w,h],'rgba16float',RT),z=tex('depth',[w,h],'depth32float',RT),o=tex('out',[w,h],'rgba8unorm',RT);R={w,h,c,z,all:[c,z,o]};T.out=o;}gDb??=gD.map(f=>f());gKb??=bind(pK,0,{0:ub});};
+let T0=100,speed=7,freezeT=null;
+function uniforms(t,dt){const V=views[choice],w=R.w,h=R.h;const x=speed*(t-100)*Math.sin(280*rad),z=-speed*(t-100)*Math.cos(280*rad);const eye=[x,V.h,z];
+ const ty=Math.tan(V.fov/2*rad),tx=ty*w/h;const d=bearing(V.look),p=V.down*rad;const at=[eye[0]+d[0]*Math.cos(p),eye[1]+Math.sin(p),eye[2]+d[2]*Math.cos(p)];const vw=view(eye,at);const vp=mul(persp(tx,ty,.3),vw.m);
+ const m=bearing(280),mo=[m[0]*Math.cos(20*rad),Math.sin(20*rad),m[2]*Math.cos(20*rad)];cur=[x,z];const u=new Float32Array(100);u.set(vp,0);u.set(vw.r,16);u.set(vw.u,20);u.set(vw.f,24);u.set([...eye,t],28);u.set([w,h,tx,ty],32);u.set([...mo,0],36);u.set(LAM,40);u.set(LP,44);u.set([...cur,0,0],48);u.set([...pc,0,0],52);u.set([fr,dt,T.foamAt,V.vis],56);u.set([D1[0],D1[2],0,0],60);dev.queue.writeBuffer(ub,0,u);pc=cur;
+ const l=new Float32Array(48);const L=[];for(let i=0;i<LV;i++){const s=S0*2**i,c=[x,z].map(v=>Math.floor(v/(2*s))*2*s);l.set([c[0],c[1],s,i===LV-1?1:0],i*4);L.push({s,c});}dev.queue.writeBuffer(lb,0,l);
+ T.levels=L.map((a,i)=>{if(!i)return 0;const b=L[i-1];const hx=Math.round((b.c[0]-a.c[0])/a.s),hy=Math.round((b.c[1]-a.c[1])/a.s);return hx===0&&hy===0?1:hx===1&&hy===0?2:hx===0&&hy===1?3:hx===1&&hy===1?4:hx===-1||hy===-1?-1:-2;});}
+T.foamAt=.80;
+function sim(e,tw=()=>({})){let p=e.beginComputePass(tw(0));p.setPipeline(pS);p.setBindGroup(0,gS);p.dispatchWorkgroups(32,32,4);p.end();
+ p=e.beginComputePass(tw(1));p.setPipeline(pR);p.setBindGroup(0,gR);p.dispatchWorkgroups(256,4);p.setPipeline(pC);p.setBindGroup(0,gC);p.dispatchWorkgroups(256,4);p.end();
+ p=e.beginComputePass(tw(2));p.setPipeline(pW);p.setBindGroup(0,gW);p.dispatchWorkgroups(32,32,4);p.setPipeline(pM);gM.forEach((g,i)=>{p.setBindGroup(0,g);const n=Math.ceil((N>>(i+1))/4);p.dispatchWorkgroups(n,n,4);});p.end();
+ p=e.beginComputePass(tw(3));p.setPipeline(pF);p.setBindGroup(0,gF[fr%2]);p.dispatchWorkgroups(128,128,2);p.end();}
+T.frame=(e,tw,i)=>{const t=T0+i/60;uniforms(freezeT??t,1/60);sim(e,tw);
+ const p=e.beginRenderPass({colorAttachments:[{view:R.c.createView(),loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:R.z.createView(),depthLoadOp:'clear',depthStoreOp:'store',depthClearValue:0},...tw(4)});
+ p.setPipeline(pD);p.setBindGroup(0,gDb[fr%2]);p.setVertexBuffer(0,vb);tri=0;T.levels.forEach((k,l)=>{const I=IB[k];p.setIndexBuffer(I.b,'uint32');p.drawIndexed(I.n,1,0,0,l);tri+=I.n/3;});
+ p.setPipeline(pK);p.setBindGroup(0,gKb);p.draw(3);p.end();tonePass(e,R.c,T.out,tw(5));fr++;};
+window.setT=(t0,f)=>{T0=t0;freezeT=f??null;};window.tris=()=>tri;
+// ---------- number checks
+const f16=u8=>new Float16Array(u8.buffer);
+window.heights=async()=>{T.setup(320,180,'wide');const v=[],per=[0,0,0,0];let mx=-99,mn=99;for(let k=0;k<20;k++){fr=0;uniforms(100+k*13.7,1/60);const e=dev.createCommandEncoder();sim(e);dev.queue.submit([e.finish()]);const d=f16(await readTex(tD,N,N,8,{layers:4}));let s=0;for(let c=0;c<4;c++){let q=0;for(let i=0;i<N*N;i++){const h=d[(c*N*N+i)*4+1];q+=h*h;}per[c]+=q/N/N/20;s+=q/N/N;}for(let i=0;i<N*N;i++){const h=d[i*4+1];mx=Math.max(mx,h);mn=Math.min(mn,h);}v.push(4*Math.sqrt(s));}
+ return {hsMean:v.reduce((a,b)=>a+b)/v.length,hsMin:Math.min(...v),hsMax:Math.max(...v),hsPerLayer:per.map(x=>+(4*Math.sqrt(x)).toFixed(3)),longLayerCrest:mx,longLayerTrough:mn};};
+const PRB=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tD:texture_2d_array<f32>;@group(0) @binding(3) var<storage,read_write> o:array<f32>;struct St{n:vec4u};@group(0) @binding(4) var<uniform> S:St;
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3u){let w=vec2f(f32(id.x%32u),f32(id.x/32u))*31.25+vec2f(5.0,9.0);var q=w;var d=vec3f(0);
+ for(var i=0;i<6;i++){d=vec3f(0);for(var c=0;c<4;c++){d+=textureSampleLevel(tD,s,q/U.L[c],c,0.0).xyz*vec3f(U.lam[c],1.0,U.lam[c]);}q=w-d.xz;}o[S.n.x*1024u+id.x]=d.y;}`;
+window.series=async(sec=240,hz=4)=>{T.setup(320,180,'wide');const n=sec*hz,ob=buf(n*1024*4,B.STORAGE|B.COPY_SRC),sb=buf(16,B.UNIFORM),pp=comp(PRB),g=bind(pp,0,{0:ub,1:sr,2:tD,3:ob,4:sb});
+ for(let i=0;i<n;i++){uniforms(100+i/hz,1/hz);dev.queue.writeBuffer(sb,0,new Uint32Array([i,0,0,0]));const e=dev.createCommandEncoder();sim(e);const p=e.beginComputePass();p.setPipeline(pp);p.setBindGroup(0,g);p.dispatchWorkgroups(16);p.end();dev.queue.submit([e.finish()]);if(i%60===59)await dev.queue.onSubmittedWorkDone();}
+ const rb=dev.createBuffer({size:n*4096,usage:B.COPY_DST|B.MAP_READ});const e=dev.createCommandEncoder();e.copyBufferToBuffer(ob,0,rb,0,n*4096);dev.queue.submit([e.finish()]);await rb.mapAsync(1);const a=new Float32Array(rb.getMappedRange());
+ let vs=0,mean=0;for(const x of a){vs+=x*x;mean+=x;}mean/=a.length;const H=[],per=[],big=[];let mx=0;for(let p=0;p<1024;p++){const h0n=H.length;let c=-99,t=99,up=null,prev=a[p];for(let i=1;i<n;i++){const h=a[i*1024+p];if(prev<mean&&h>=mean){if(up!==null){H.push(c-t);per.push((i-up)/hz);}up=i;c=-99;t=99;}c=Math.max(c,h);t=Math.min(t,h);prev=h;}big.push(Math.max(0,...H.slice(h0n)));}
+ const s=[...H].sort((x,y)=>y-x);mx=s[0];const third=s.slice(0,s.length/3|0);return {seconds:sec,places:1024,waves:H.length,hsFromSpread:4*Math.sqrt(vs/a.length-mean*mean),hsTopThird:third.reduce((x,y)=>x+y,0)/third.length,biggestCrestToTrough:mx,share20mOrMore:H.filter(h=>h>=20).length/H.length,medianBiggestAtOnePlace:big.sort((x,y)=>x-y)[big.length>>1],meanPeriod:per.reduce((x,y)=>x+y,0)/per.length};};
+const JAC=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tC:texture_2d_array<f32>;@group(0) @binding(3) var<storage,read_write> o:array<atomic<u32>,8>;
+@compute @workgroup_size(16,16) fn main(@builtin(global_invocation_id) id:vec3u){let w=vec2f(id.xy)*.21;var d=vec3f(0);var l=vec3f(0);for(var c=0;c<4;c++){let e=textureSampleLevel(tC,s,w/U.L[c],c,0.0).xyz*U.lam[c];d+=e;if(c<2){l+=e;}}
+ let J=(1.0+d.x)*(1.0+d.y)-d.z*d.z;let K=(1.0+l.x)*(1.0+l.y)-l.z*l.z;atomicMin(&o[0],u32(clamp(J+10.0,0.0,20.0)*1e5));atomicMin(&o[1],u32(clamp(K+10.0,0.0,20.0)*1e5));if(J<0.0){atomicAdd(&o[2],1u);}if(K<0.0){atomicAdd(&o[3],1u);}if(J<.42){atomicAdd(&o[4],1u);}atomicAdd(&o[5],1u);}`;
+window.folds=async lam=>{const keep=LAM;LAM=lam;T.setup(320,180,'wide');const pp=comp(JAC),ob=buf(32,B.STORAGE|B.COPY_SRC,new Uint32Array([4e9,4e9,0,0,0,0,0,0])),g=bind(pp,0,{0:ub,1:sr,2:tC,3:ob});for(let i=0;i<24;i++){uniforms(100+i*9.1,1/60);const e=dev.createCommandEncoder();sim(e);const p=e.beginComputePass();p.setPipeline(pp);p.setBindGroup(0,g);p.dispatchWorkgroups(300,300);p.end();dev.queue.submit([e.finish()]);}
+ const rb=dev.createBuffer({size:32,usage:B.COPY_DST|B.MAP_READ});const e=dev.createCommandEncoder();e.copyBufferToBuffer(ob,0,rb,0,32);dev.queue.submit([e.finish()]);await rb.mapAsync(1);const a=new Uint32Array(rb.getMappedRange());LAM=keep;return {lam,minAll:a[0]/1e5-10,minLong:a[1]/1e5-10,foldedPercent:+(a[2]/a[5]*100).toFixed(4),longFoldedPercent:+(a[3]/a[5]*100).toFixed(4),foamPercent:+(a[4]/a[5]*100).toFixed(2)};};
+
+// ---------- one frozen moment of this sea for the reflection comparison
+const SCN=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tD:texture_2d_array<f32>;@group(0) @binding(3) var<storage,read_write> o:array<f32>;struct St{n:vec4f};@group(0) @binding(4) var<uniform> S:St;
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3u){let w=vec2f(f32(id.x%32u),f32(id.x/32u))*S.n.w+S.n.yz;var q=w;var d=vec3f(0);
+ for(var i=0;i<6;i++){d=vec3f(0);for(var c=0;c<3;c++){d+=textureSampleLevel(tD,s,q/U.L[c],c,0.0).xyz*vec3f(U.lam[c],1.0,U.lam[c]);}q=w-d.xz;}o[u32(S.n.x)*1024u+id.x]=d.y;}`;
+window.scan=async(x0,z0,step,t0,n,dt)=>{T.setup(320,180,'wide');const ob=buf(n*4096,B.STORAGE|B.COPY_SRC),sb=buf(16,B.UNIFORM),pp=comp(SCN),g=bind(pp,0,{0:ub,1:sr,2:tD,3:ob,4:sb});for(let i=0;i<n;i++){uniforms(t0+i*dt,dt);dev.queue.writeBuffer(sb,0,new Float32Array([i,x0,z0,step]));const e=dev.createCommandEncoder();sim(e);const p=e.beginComputePass();p.setPipeline(pp);p.setBindGroup(0,g);p.dispatchWorkgroups(16);p.end();dev.queue.submit([e.finish()]);if(i%60===59)await dev.queue.onSubmittedWorkDone();}
+ const rb=dev.createBuffer({size:n*4096,usage:9});const e=dev.createCommandEncoder();e.copyBufferToBuffer(ob,0,rb,0,n*4096);dev.queue.submit([e.finish()]);await rb.mapAsync(1);return new Float32Array(rb.getMappedRange().slice(0));};
+// boat at (bx,bz), camera at (ex,ez): find a moment when the water between them is low
+window.findMoment=async(bx,bz,ex,ez)=>{const st=2,x0=Math.min(bx,ex)-31,z0=Math.min(bz,ez)-13,n=1600;const a=await scan(x0,z0,st,100,n,.5);const at=(i,x,z)=>{const u=(x-x0)/st,v=(z-z0)/st;return a[i*1024+Math.round(v)*32+Math.round(u)];};const c=[];
+ for(let i=0;i<n;i++){const hb=at(i,bx,bz),he=at(i,ex,ez);let mx=-99,clear=99;for(let k=1;k<9;k++){const f=k/10;const h=at(i,ex+(bx-ex)*f,ez+(bz-ez)*f);const line=(he+5)*(1-f)+(hb+.2)*f;clear=Math.min(clear,line-h);mx=Math.max(mx,h);}const fl=Math.abs(at(i,bx-11,bz)-at(i,bx+11,bz));c.push({t:100+i*.5,hb,he,clear,fl,score:clear-Math.abs(hb-he)*.25-fl*.3});}c.sort((p,q)=>q.score-p.score);return c.slice(0,6);};
+const DMP=UNI+/* wgsl */`
+@group(0) @binding(0) var<uniform> U:Us;@group(0) @binding(1) var s:sampler;@group(0) @binding(2) var tD:texture_2d_array<f32>;@group(0) @binding(3) var tS:texture_2d_array<f32>;@group(0) @binding(4) var tC:texture_2d_array<f32>;@group(0) @binding(5) var tF:texture_2d_array<f32>;struct St{e:vec4f,n:vec4f};@group(0) @binding(6) var<uniform> S:St;@group(0) @binding(7) var<storage,read_write> o:array<vec4f>;
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3u){let na=u32(S.n.x);let nr=u32(S.n.y);let i=id.x+id.y*65535u*64u;if(i>=na*nr){return;}let ia=f32(i%na)/f32(na-1u);let ir=f32(i/na)/f32(nr-1u);let a=S.e.z+(ia*2.0-1.0)*S.e.w;let r=1.2*pow(S.n.z/1.2,ir);let q=S.e.xy+vec2f(sin(a),-cos(a))*r;let cell=r*max(S.e.w*2.0/f32(na),log(S.n.z/1.2)/f32(nr));
+ var d=vec3f(0);var sl=vec2f(0);var j=vec3f(0);for(var c=0;c<4;c++){let l=max(0.0,log2(cell*256.0/U.L[c]));if(l>7.0){continue;}let uv=q/U.L[c];d+=textureSampleLevel(tD,s,uv,c,l).xyz*vec3f(U.lam[c],1.0,U.lam[c]);sl+=textureSampleLevel(tS,s,uv,c,l).xy;j+=textureSampleLevel(tC,s,uv,c,l).xyz*U.lam[c];}
+ let n=normalize(cross(vec3f(j.z,sl.y,1.0+j.y),vec3f(1.0+j.x,sl.x,j.z)));let f=textureSampleLevel(tF,s,q/512.0,0,0.0).xy;o[i*2u]=vec4f(q.x+d.x,d.y,q.y+d.z,f.x);o[i*2u+1u]=vec4f(n,f.y);}`;
+window.dumpWater=async(t,ex,ez,ang,half,na,nr,far,name)=>{T.setup(320,180,'wide');speed=0;const keepX=T0;for(let i=0;i<900;i++){fr=i;uniforms(t-(899-i)/60,1/60);dev.queue.writeBuffer(ub,48*4,new Float32Array([ex,ez,0,0,ex,ez,0,0]));const e=dev.createCommandEncoder();sim(e);dev.queue.submit([e.finish()]);if(i%60===59)await dev.queue.onSubmittedWorkDone();}
+ const ob=buf(na*nr*32,B.STORAGE|B.COPY_SRC),sb=buf(32,B.UNIFORM,new Float32Array([ex,ez,ang,half,na,nr,far,0])),pp=comp(DMP);const e=dev.createCommandEncoder(),p=e.beginComputePass();p.setPipeline(pp);p.setBindGroup(0,bind(pp,0,{0:ub,1:sr,2:tD,3:tS,4:tC,5:tF[899%2],6:sb,7:ob}));p.dispatchWorkgroups(Math.min(65535,Math.ceil(na*nr/64)));p.end();const rb=dev.createBuffer({size:na*nr*32,usage:9});e.copyBufferToBuffer(ob,0,rb,0,na*nr*32);dev.queue.submit([e.finish()]);await rb.mapAsync(1);const b=rb.getMappedRange().slice(0);await fetch('/save?name='+name,{method:'POST',body:b});const f=new Float32Array(b);let lo=99,hi=-99;for(let i=1;i<f.length;i+=8){lo=Math.min(lo,f[i]);hi=Math.max(hi,f[i]);}return {bytes:b.byteLength,lo,hi,errors:errors.slice(0,2)};};
+window.setLam=l=>{LAM=l;};window.setFoam=f=>{T.foamAt=f;};
+done(T);
+</script></html>

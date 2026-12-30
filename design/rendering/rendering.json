@@ -1,0 +1,205 @@
+[
+ {
+  "group": "tone",
+  "groupName": "How bright light fits on the screen",
+  "letter": "A",
+  "name": "AgX",
+  "picture": "rendering/tone-agx-look1-1.jpg",
+  "pictures": [
+   "rendering/tone-agx-look1-1.jpg",
+   "rendering/tone-agx-look1-6.jpg"
+  ],
+  "seen": "The softest picture. Shadows stay open and lamps fade gently to pale.",
+  "good": "You see the most in the dark water and rain. Closest of the three to the picture you approved.",
+  "bad": "Amber looks a little grey and the night is less black. We may need to add some contrast.",
+  "cost": "Under 0.1 ms. The three curves cost the same, too little to tell apart.",
+  "recommended": true,
+  "reason": "A dark scene needs its shadows. The measured difference from your approved picture is 6 of 255, against 11 for ACES and 13 for Neutral."
+ },
+ {
+  "group": "tone",
+  "groupName": "How bright light fits on the screen",
+  "letter": "B",
+  "name": "ACES",
+  "picture": "rendering/tone-aces-look1-1.jpg",
+  "pictures": [
+   "rendering/tone-aces-look1-1.jpg",
+   "rendering/tone-aces-look1-6.jpg"
+  ],
+  "seen": "Deep blacks, strong contrast and warm lamps, like a cinema film.",
+  "good": "The most dramatic. Amber stays rich.",
+  "bad": "More of the sea and hull goes fully black: 9 percent of the picture, against 4 for AgX.",
+  "cost": "Under 0.1 ms. The three curves cost the same, too little to tell apart.",
+  "recommended": false,
+  "reason": "A good second choice if A feels too soft to you."
+ },
+ {
+  "group": "tone",
+  "groupName": "How bright light fits on the screen",
+  "letter": "C",
+  "name": "Neutral",
+  "picture": "rendering/tone-neutral-look1-1.jpg",
+  "pictures": [
+   "rendering/tone-neutral-look1-1.jpg",
+   "rendering/tone-neutral-look1-6.jpg"
+  ],
+  "seen": "The strongest orange, with a brown tint in the sky.",
+  "good": "Paint and lamp colours stay strongest.",
+  "bad": "The lighthouse beam comes closest to burning out, and the brown sky looks less like night.",
+  "cost": "Under 0.1 ms. The three curves cost the same, too little to tell apart.",
+  "recommended": false,
+  "reason": "Made for showing products in even light, not for a storm at night."
+ },
+ {
+  "group": "hdr",
+  "groupName": "HDR screen",
+  "letter": "A",
+  "name": "Normal picture only",
+  "picture": "rendering/tone-agx-look1-1.jpg",
+  "pictures": [
+   "rendering/tone-agx-look1-1.jpg"
+  ],
+  "seen": "The same picture on every screen. Lamps stop at the white of the page.",
+  "good": "Works everywhere and needs no extra checks.",
+  "bad": "Lamps, moon and glints can never look brighter than white paper.",
+  "cost": "No extra cost.",
+  "recommended": true,
+  "reason": "Build this first and keep it correct. Your HDR is off today, so an HDR version could not be judged."
+ },
+ {
+  "group": "hdr",
+  "groupName": "HDR screen",
+  "letter": "B",
+  "name": "Normal, plus an HDR version later",
+  "picture": "rendering/hdr-parts.jpg",
+  "pictures": [
+   "rendering/hdr-parts.jpg"
+  ],
+  "seen": "The picture marks where HDR would add light: orange is above white, pink is over four times white. It is a map, not a view of HDR.",
+  "good": "Tested: Chrome 158 accepts HDR mode, and three.js r188 passes a lamp value of 2.45 where white is 1. Only 0.4 percent of the picture would change, so the rest stays the same.",
+  "bad": "AgX, ACES and Neutral all cut light back to white (0.97 to 1.00), so HDR needs its own curve. Not checked: how it looks, because HDR is off on both screens.",
+  "cost": "Guess: 0.1 ms, plus extra work to tune a second curve.",
+  "recommended": false,
+  "reason": "Turn on HDR in Windows, open rendering/hdr-check.html in Chrome and compare the two sides. If the right side is clearly brighter, we can add B later."
+ },
+ {
+  "group": "reflect",
+  "groupName": "Reflections in the water",
+  "letter": "A",
+  "name": "None, sky only",
+  "picture": "rendering/reflect-sky.jpg",
+  "pictures": [
+   "rendering/reflect-sky.jpg",
+   "rendering/reflect-sky-close.jpg",
+   "rendering/reflect-down-sky.jpg"
+  ],
+  "seen": "The water mirrors only the sky. It looks grey even under the black cliff. Lamp glints are still there.",
+  "good": "The cheapest, and never flickers.",
+  "bad": "Boat and cliff do not touch the water. Water is about 34 percent too bright against the target picture.",
+  "cost": "No extra cost.",
+  "recommended": false,
+  "reason": "Wrong beside a tall dark cliff, which is where the boat sails."
+ },
+ {
+  "group": "reflect",
+  "groupName": "Reflections in the water",
+  "letter": "B",
+  "name": "Screen-space",
+  "picture": "rendering/reflect-screen.jpg",
+  "pictures": [
+   "rendering/reflect-screen.jpg",
+   "rendering/reflect-screen-close.jpg",
+   "rendering/reflect-down-screen.jpg"
+  ],
+  "seen": "The water mirrors what is already in the picture. Looking down, the cliff leaves the picture and the water turns grey again.",
+  "good": "Cheap. Good when boat and cliff are both in view.",
+  "bad": "Water changes brightness as the camera tips. Grey patches and small dots show close up.",
+  "cost": "0.4 ms at 1920 x 1080, 1.2 ms at 3440 x 1440. Measured at half size.",
+  "recommended": false,
+  "reason": "Keep it as the setting for slower computers."
+ },
+ {
+  "group": "reflect",
+  "groupName": "Reflections in the water",
+  "letter": "C",
+  "name": "Software ray tracing",
+  "picture": "rendering/reflect-traced.jpg",
+  "pictures": [
+   "rendering/reflect-traced.jpg",
+   "rendering/reflect-traced-close.jpg",
+   "rendering/reflect-down-traced.jpg",
+   "rendering/reflect-traced-full-close.jpg"
+  ],
+  "seen": "Each piece of water looks for the real boat and cliff, even outside the picture. The dark cliff stays in the water when you look down.",
+  "good": "The closest live version to the target: 0.18 stops off on average, against 0.25 for B and 0.45 for A.",
+  "bad": "Small dots show close up and need smoothing, not built yet. Waves and spray are not mirrored. Moving the boat is not tested.",
+  "cost": "1.0 to 1.5 ms at 1920 x 1080, 2.0 to 2.9 ms at 3440 x 1440. Measured at half size. Full size costs up to 4.9 ms and is too dear.",
+  "recommended": true,
+  "reason": "We first planned screen-space. The test changed our mind: this is about 1 ms dearer, but it does not break when the camera moves."
+ },
+ {
+  "group": "reflect",
+  "groupName": "Reflections in the water",
+  "letter": "D",
+  "name": "Path-traced target",
+  "picture": "rendering/reflect-target.jpg",
+  "pictures": [
+   "rendering/reflect-target.jpg",
+   "rendering/reflect-target-close.jpg"
+  ],
+  "seen": "A still picture from Blender with every reflection worked out. Same frozen sea, boat and lamps.",
+  "good": "The most real. It shows what the live versions should look like.",
+  "bad": "Cannot run live. The picture is cleaned by software, so the finest sparkle is smoothed.",
+  "cost": "15 seconds for one picture.",
+  "recommended": false,
+  "reason": "Use it only to judge the live versions."
+ },
+ {
+  "group": "baked",
+  "groupName": "Lamp light inside the wheelhouse",
+  "letter": "A",
+  "name": "No bounced light",
+  "picture": "rendering/baked-wheelhouse-none.jpg",
+  "pictures": [
+   "rendering/baked-wheelhouse-none.jpg"
+  ],
+  "seen": "Lamp light stops at the first thing it hits. Shadows by the desk and door are black.",
+  "good": "The simplest.",
+  "bad": "Black corners look false in a small lit room.",
+  "cost": "No extra cost.",
+  "recommended": false,
+  "reason": "The room looks unfinished."
+ },
+ {
+  "group": "baked",
+  "groupName": "Lamp light inside the wheelhouse",
+  "letter": "B",
+  "name": "One even fill light",
+  "picture": "rendering/baked-wheelhouse-fill.jpg",
+  "pictures": [
+   "rendering/baked-wheelhouse-fill.jpg"
+  ],
+  "seen": "The same, plus a little warm light everywhere. Nearly the same as C.",
+  "good": "Almost free, and lamps can switch on and off.",
+  "bad": "Needs tuning by hand. Here we set it from the answer in C, so this is its best case.",
+  "cost": "Guess: under 0.05 ms. No extra memory.",
+  "recommended": true,
+  "reason": "The gain from C is very small in this room. Our first plan was C, but the pictures do not support the extra work."
+ },
+ {
+  "group": "baked",
+  "groupName": "Lamp light inside the wheelhouse",
+  "letter": "C",
+  "name": "Baked light",
+  "picture": "rendering/baked-wheelhouse-bounce.jpg",
+  "pictures": [
+   "rendering/baked-wheelhouse-bounce.jpg"
+  ],
+  "seen": "All bounces followed, as a bake would save them. Corners fade a little more naturally.",
+  "good": "The most correct, with soft changes of light near walls and floor.",
+  "bad": "Fixed light: each lamp that can switch needs its own copy. These are Blender renders, not a finished bake.",
+  "cost": "Guess: 0.05 ms. Worked out: about 5 MB of graphics memory for the wheelhouse and 11 MB for the tower and houses.",
+  "recommended": false,
+  "reason": "Worth another look for the tower. Its picture is still missing, because the lamp was hidden inside the lens in our test."
+ }
+]

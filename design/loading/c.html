@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="loading"><head><meta charset="utf-8"><title>Loading screen C, Out of the dark</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+<style>
+.frame img{opacity:0;transition:opacity .5s linear}
+.r-lamp{mask:radial-gradient(4.2% 10% at 68.9% 40.2%,#000 20%,transparent)}
+.r-boat{mask:radial-gradient(12% 40% at 69% 72%,#000 30%,transparent)}
+.r-sea{mask:radial-gradient(42% 44% at 66% 76%,#000 10%,transparent)}
+.r-wide{mask:radial-gradient(75% 66% at 60% 74%,#000 25%,transparent)}
+.rain{position:absolute;inset:0;overflow:hidden;opacity:.62;transition:opacity 1.5s;mask:radial-gradient(60% 95% at 66% 50%,#000 10%,#000a 60%,#0006)}
+.rain i{position:absolute;left:-240px;top:-900px;right:0;bottom:0;background-size:700px 900px;animation:fall 1.05s linear infinite;will-change:transform}
+.rain i+i{background-size:490px 630px;top:-630px;left:-170px;animation:fall2 1.15s linear infinite;opacity:.55}
+@keyframes fall{to{transform:translate(233px,900px)}}@keyframes fall2{to{transform:translate(163px,630px)}}
+[data-mode=open] .rain{opacity:0}
+.shade{position:absolute;inset:0;background:radial-gradient(70% 75% at 0 100%,#000d 20%,transparent);transition:opacity 2s}
+[data-mode=open] .shade{opacity:0}
+.hint{transition:opacity .6s}.heard .hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.rain{display:none}}
+</style></head><body>
+<main id="stage">
+<div class="frame">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="r-lamp">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="r-boat">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="r-sea">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="r-wide">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="r-all">
+<img src="img/first-frame.jpg" alt="" draggable="false" class="first">
+</div>
+<div class="rain"><i></i><i></i></div>
+<div class="shade"></div>
+<div class="words">
+<div class="status"><p class="big" id="now">Downloading</p><p class="small" id="detail">Starting</p><p class="small hint" id="hint">Silent for now. Press any key to hear the rain while you wait.</p></div>
+<div class="fail" role="alert"><p class="big" id="failname"></p><p class="small" id="failfile"></p><p class="small" id="failwhy"></p>
+<div><button type="button" id="retry">Retry</button><button type="button" id="skip">Continue without it</button></div></div>
+<button type="button" class="ask" id="ask"><span class="big">Press any key</span><span class="small" id="sub">This also starts the sound</span></button>
+</div>
+<p class="say" id="say" role="status"></p>
+</main>
+<footer class="bar"><button type="button" id="again">Play again</button><button type="button" id="fail">Show a failed file</button><p>Acted-out example, <span>made-up sizes</span></p></footer>
+<script src="shared.js"></script>
+<script>
+/* The first frame comes up out of black: masthead lamp, boat, the water round it, then everything.
+   Chrome blocks sound until a press. So it loads in silence, and any early press only turns the rain on. */
+(function () {
+  var parts = { lamp: [-.02, .04, 1], boat: [.12, .5, .85], sea: [.38, .75, .7], wide: [.6, .92, .6], all: [.78, 1, .6] };
+  /* one tile of rain, drawn from fixed pretend-random numbers. It slides by exactly one tile, so there is no seam. */
+  var n = 7, svg = '', i, x, y, h; function r() { n = n * 16807 % 2147483647; return n / 2147483647; }
+  for (i = 0; i < 95; i++) { x = r() * 650; y = r() * 840; h = 12 + r() * 46; svg += "<path d='M" + x.toFixed() + " " + y.toFixed() + "l" + (h * .259).toFixed(1) + " " + h.toFixed(1) + "' stroke-opacity='" + (.08 + r() * r() * .5).toFixed(2) + "' stroke-width='" + (.7 + r() * .8).toFixed(1) + "'/>"; }
+  document.querySelectorAll('.rain i').forEach(function (el) { el.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='700' height='900' stroke='#edf0ec'>" + svg + '</svg>') + '")'; });
+  var els = {}, k;
+  for (k in parts) els[k] = document.querySelector('.r-' + k);
+  Loading.run({
+    earlySound: true,
+    reset: function () { for (k in els) { els[k].style.transition = 'none'; els[k].style.opacity = 0; els[k].offsetWidth; els[k].style.transition = ''; } },
+    progress: function (s) { for (k in parts) els[k].style.opacity = parts[k][2] * Loading.smooth(parts[k][0], parts[k][1], s.p); }
+  });
+})();
+</script>
+</body></html>

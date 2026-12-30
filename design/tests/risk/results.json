@@ -1,0 +1,718 @@
+{
+ "adapter": {
+  "vendor": "nvidia",
+  "architecture": "lovelace",
+  "device": "0x28a1",
+  "description": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "D3D12 driver version 32.0.16.2147",
+  "backend": "D3D12",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+ },
+ "adapterProof": "WebGPU names the NVIDIA GeForce RTX 4050 Laptop GPU, and nvidia-smi showed that card going from 5 percent to full load during the runs.",
+ "how": "Each run: 200 warm-up frames, then 400 measured frames sent back to back. Three runs, shuffled. Numbers are the middle of the three runs. p95 means 95 in 100 frames were faster.",
+ "cardState": {
+  "before": "P8, 210 MHz, 405 MHz, 3.22 W, 5 %, 41.82, 1233 MiB",
+  "after": "P0, 2505 MHz, 8001 MHz, 92.29 W, 1 %, 63.23, 1988 MiB",
+  "coreMHz": [
+   2490,
+   2520
+  ],
+  "memoryMHz": 8001,
+  "hottestC": 86.54,
+  "mostMemoryMiB": 2107,
+  "note": "State during the runs. Low clock readings are the moments between two tests."
+ },
+ "checks": {
+  "ocean": {
+   "targetHeightM": 12,
+   "heightFromHeightField": 12,
+   "heightAtFixedPlaces": 11.93,
+   "heightFromTopThirdOfWaves": 11.5,
+   "beforeScalingOnce": 11.48,
+   "within10Percent": true,
+   "note": "The first figure is scaled to 12 m once on purpose, so it only proves the maths on the card. The fixed-place figures come from the finished moving surface and are the real check. All were taken from the same random sea.",
+   "biggestCrestToTroughM": 24.8,
+   "biggestAtOneTypicalPlaceM": 14.7,
+   "wavesOf20mOrMorePercent": 0.25,
+   "watched": "240 s at 1024 places, 24266 waves",
+   "choppiness": 0.8,
+   "foldThrough": "none in 550 million checked points; smallest value 0.11 (below 0 means folded)",
+   "limit": "At choppiness 1.0 the first tiny folds appear (smallest value -0.03). 0.9 is still safe (0.04).",
+   "meshTriangles": 1114112,
+   "wavelengthsPerLayerM": "over 38, 38 to 8.8, 8.8 to 1.8, 1.8 to 0.09"
+  },
+  "clouds": {
+   "turn90": {
+    "wholeSkyDifference": 3.9,
+    "stillCameraDifference": 3.1,
+    "meaning": "Average difference in steps out of 255 between a frame in the middle of the turn and the same view after it settles. A still camera already gives 3.1."
+   },
+   "turn180": {
+    "wholeSkyDifference": 3.6,
+    "stillCameraDifference": 2.5
+   }
+  }
+ },
+ "tests": {
+  "ocean": {
+   "wide": {
+    "1920x1080": {
+     "medianMs": 1.444,
+     "p95Ms": 1.506,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.444,
+       "p95": 1.506,
+       "wallMsPerFrame": 1.653
+      },
+      {
+       "run": 2,
+       "totalMs": 1.405,
+       "p95": 1.469,
+       "wallMsPerFrame": 1.6
+      },
+      {
+       "run": 3,
+       "totalMs": 1.457,
+       "p95": 1.522,
+       "wallMsPerFrame": 1.661
+      }
+     ],
+     "passMs": {
+      "spectrum": 0.032,
+      "fft": 0.124,
+      "maps": 0.045,
+      "foam": 0.193,
+      "draw": 1.004,
+      "tone": 0.043
+     }
+    },
+    "3440x1440": {
+     "medianMs": 2.354,
+     "p95Ms": 2.451,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 2.354,
+       "p95": 2.451,
+       "wallMsPerFrame": 2.534
+      },
+      {
+       "run": 2,
+       "totalMs": 2.319,
+       "p95": 2.404,
+       "wallMsPerFrame": 2.495
+      },
+      {
+       "run": 3,
+       "totalMs": 2.475,
+       "p95": 2.562,
+       "wallMsPerFrame": 2.661
+      }
+     ],
+     "passMs": {
+      "spectrum": 0.04,
+      "fft": 0.124,
+      "maps": 0.045,
+      "foam": 0.193,
+      "draw": 1.827,
+      "tone": 0.117
+     }
+    }
+   },
+   "high": {
+    "3440x1440": {
+     "medianMs": 3.313,
+     "p95Ms": 3.379,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 3.29,
+       "p95": 3.347,
+       "wallMsPerFrame": 3.483
+      },
+      {
+       "run": 2,
+       "totalMs": 3.313,
+       "p95": 3.379,
+       "wallMsPerFrame": 3.508
+      },
+      {
+       "run": 3,
+       "totalMs": 3.387,
+       "p95": 3.462,
+       "wallMsPerFrame": 3.581
+      }
+     ],
+     "passMs": {
+      "spectrum": 0.042,
+      "fft": 0.124,
+      "maps": 0.045,
+      "foam": 0.193,
+      "draw": 2.781,
+      "tone": 0.118
+     }
+    },
+    "1920x1080": {
+     "medianMs": 1.766,
+     "p95Ms": 1.833,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.766,
+       "p95": 1.833,
+       "wallMsPerFrame": 1.883
+      },
+      {
+       "run": 2,
+       "totalMs": 1.725,
+       "p95": 1.793,
+       "wallMsPerFrame": 1.846
+      },
+      {
+       "run": 3,
+       "totalMs": 1.774,
+       "p95": 1.847,
+       "wallMsPerFrame": 1.932
+      }
+     ],
+     "passMs": {
+      "spectrum": 0.031,
+      "fft": 0.124,
+      "maps": 0.045,
+      "foam": 0.194,
+      "draw": 1.322,
+      "tone": 0.047
+     }
+    }
+   }
+  },
+  "spray": {
+   "wheelhouse": {
+    "3440x1440": {
+     "medianMs": 0.779,
+     "p95Ms": 1.508,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.783,
+       "p95": 1.507,
+       "wallMsPerFrame": 1.33
+      },
+      {
+       "run": 2,
+       "totalMs": 0.767,
+       "p95": 1.508,
+       "wallMsPerFrame": 1.303
+      },
+      {
+       "run": 3,
+       "totalMs": 0.779,
+       "p95": 1.51,
+       "wallMsPerFrame": 1.422
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.131,
+      "move drops": 0.008,
+      "draw drops": 0.538,
+      "tone": 0.103
+     }
+    },
+    "1920x1080": {
+     "medianMs": 0.384,
+     "p95Ms": 0.677,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.382,
+       "p95": 0.674,
+       "wallMsPerFrame": 1.045
+      },
+      {
+       "run": 2,
+       "totalMs": 0.385,
+       "p95": 0.677,
+       "wallMsPerFrame": 1.038
+      },
+      {
+       "run": 3,
+       "totalMs": 0.384,
+       "p95": 0.677,
+       "wallMsPerFrame": 0.961
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.057,
+      "move drops": 0.004,
+      "draw drops": 0.288,
+      "tone": 0.035
+     }
+    }
+   },
+   "chase": {
+    "1920x1080": {
+     "medianMs": 0.26,
+     "p95Ms": 0.672,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.259,
+       "p95": 0.672,
+       "wallMsPerFrame": 0.674
+      },
+      {
+       "run": 2,
+       "totalMs": 0.26,
+       "p95": 0.673,
+       "wallMsPerFrame": 0.712
+      },
+      {
+       "run": 3,
+       "totalMs": 0.26,
+       "p95": 0.671,
+       "wallMsPerFrame": 0.733
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.052,
+      "move drops": 0.004,
+      "draw drops": 0.169,
+      "tone": 0.035
+     }
+    },
+    "3440x1440": {
+     "medianMs": 0.518,
+     "p95Ms": 1.313,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.524,
+       "p95": 1.307,
+       "wallMsPerFrame": 1.212
+      },
+      {
+       "run": 2,
+       "totalMs": 0.518,
+       "p95": 1.313,
+       "wallMsPerFrame": 1.196
+      },
+      {
+       "run": 3,
+       "totalMs": 0.516,
+       "p95": 1.322,
+       "wallMsPerFrame": 1.166
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.124,
+      "move drops": 0.009,
+      "draw drops": 0.288,
+      "tone": 0.096
+     }
+    }
+   },
+   "inside": {
+    "3440x1440": {
+     "medianMs": 0.688,
+     "p95Ms": 1.814,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.698,
+       "p95": 1.806,
+       "wallMsPerFrame": 1.371
+      },
+      {
+       "run": 2,
+       "totalMs": 0.688,
+       "p95": 1.847,
+       "wallMsPerFrame": 1.268
+      },
+      {
+       "run": 3,
+       "totalMs": 0.687,
+       "p95": 1.814,
+       "wallMsPerFrame": 1.352
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.125,
+      "move drops": 0.009,
+      "draw drops": 0.454,
+      "tone": 0.097
+     }
+    },
+    "1920x1080": {
+     "medianMs": 0.306,
+     "p95Ms": 0.756,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.31,
+       "p95": 0.758,
+       "wallMsPerFrame": 0.783
+      },
+      {
+       "run": 2,
+       "totalMs": 0.304,
+       "p95": 0.755,
+       "wallMsPerFrame": 0.804
+      },
+      {
+       "run": 3,
+       "totalMs": 0.306,
+       "p95": 0.756,
+       "wallMsPerFrame": 0.915
+      }
+     ],
+     "passMs": {
+      "plain scene": 0.053,
+      "move drops": 0.004,
+      "draw drops": 0.213,
+      "tone": 0.035
+     }
+    }
+   }
+  },
+  "beam": {
+   "along": {
+    "3440x1440": {
+     "medianMs": 1.351,
+     "p95Ms": 1.521,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.351,
+       "p95": 1.521,
+       "wallMsPerFrame": 1.571
+      },
+      {
+       "run": 2,
+       "totalMs": 1.349,
+       "p95": 1.516,
+       "wallMsPerFrame": 1.584
+      },
+      {
+       "run": 3,
+       "totalMs": 1.351,
+       "p95": 1.525,
+       "wallMsPerFrame": 1.613
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.025,
+      "plain scene": 0.21,
+      "small depth": 0.037,
+      "beam march": 0.474,
+      "upscale": 0.505,
+      "tone": 0.095
+     }
+    },
+    "1920x1080": {
+     "medianMs": 0.594,
+     "p95Ms": 0.671,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.593,
+       "p95": 0.67,
+       "wallMsPerFrame": 1.111
+      },
+      {
+       "run": 2,
+       "totalMs": 0.594,
+       "p95": 0.671,
+       "wallMsPerFrame": 1.337
+      },
+      {
+       "run": 3,
+       "totalMs": 0.594,
+       "p95": 0.672,
+       "wallMsPerFrame": 1.235
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.024,
+      "plain scene": 0.097,
+      "small depth": 0.018,
+      "beam march": 0.222,
+      "upscale": 0.197,
+      "tone": 0.035
+     }
+    }
+   },
+   "side": {
+    "3440x1440": {
+     "medianMs": 1.289,
+     "p95Ms": 1.575,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.287,
+       "p95": 1.582,
+       "wallMsPerFrame": 1.549
+      },
+      {
+       "run": 2,
+       "totalMs": 1.289,
+       "p95": 1.575,
+       "wallMsPerFrame": 1.571
+      },
+      {
+       "run": 3,
+       "totalMs": 1.289,
+       "p95": 1.573,
+       "wallMsPerFrame": 1.522
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.025,
+      "plain scene": 0.167,
+      "small depth": 0.037,
+      "beam march": 0.456,
+      "upscale": 0.503,
+      "tone": 0.094
+     }
+    },
+    "1920x1080": {
+     "medianMs": 0.56,
+     "p95Ms": 0.701,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.56,
+       "p95": 0.698,
+       "wallMsPerFrame": 1.149
+      },
+      {
+       "run": 2,
+       "totalMs": 0.561,
+       "p95": 0.701,
+       "wallMsPerFrame": 1.286
+      },
+      {
+       "run": 3,
+       "totalMs": 0.548,
+       "p95": 0.701,
+       "wallMsPerFrame": 1.193
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.024,
+      "plain scene": 0.075,
+      "small depth": 0.018,
+      "beam march": 0.213,
+      "upscale": 0.197,
+      "tone": 0.035
+     }
+    }
+   },
+   "at": {
+    "3440x1440": {
+     "medianMs": 1.248,
+     "p95Ms": 1.473,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.248,
+       "p95": 1.469,
+       "wallMsPerFrame": 1.492
+      },
+      {
+       "run": 2,
+       "totalMs": 1.251,
+       "p95": 1.475,
+       "wallMsPerFrame": 1.548
+      },
+      {
+       "run": 3,
+       "totalMs": 1.248,
+       "p95": 1.473,
+       "wallMsPerFrame": 1.564
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.025,
+      "plain scene": 0.188,
+      "small depth": 0.037,
+      "beam march": 0.395,
+      "upscale": 0.505,
+      "tone": 0.095
+     }
+    },
+    "1920x1080": {
+     "medianMs": 0.539,
+     "p95Ms": 0.659,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 0.539,
+       "p95": 0.659,
+       "wallMsPerFrame": 1.18
+      },
+      {
+       "run": 2,
+       "totalMs": 0.54,
+       "p95": 0.658,
+       "wallMsPerFrame": 1.167
+      },
+      {
+       "run": 3,
+       "totalMs": 0.539,
+       "p95": 0.659,
+       "wallMsPerFrame": 1.105
+      }
+     ],
+     "passMs": {
+      "shadow maps": 0.025,
+      "plain scene": 0.085,
+      "small depth": 0.018,
+      "beam march": 0.18,
+      "upscale": 0.197,
+      "tone": 0.035
+     }
+    }
+   }
+  },
+  "clouds": {
+   "turn": {
+    "1920x1080": {
+     "medianMs": 1.342,
+     "p95Ms": 1.396,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.332,
+       "p95": 1.382,
+       "wallMsPerFrame": 1.456
+      },
+      {
+       "run": 2,
+       "totalMs": 1.352,
+       "p95": 1.404,
+       "wallMsPerFrame": 1.476
+      },
+      {
+       "run": 3,
+       "totalMs": 1.342,
+       "p95": 1.396,
+       "wallMsPerFrame": 1.483
+      }
+     ],
+     "passMs": {
+      "shadow": 0.084,
+      "pano": 0.051,
+      "trace": 0.463,
+      "resolve": 0.047,
+      "sky": 0.303,
+      "sea": 0.315,
+      "edge": 0.068
+     }
+    },
+    "3440x1440": {
+     "medianMs": 2.868,
+     "p95Ms": 3.103,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 2.863,
+       "p95": 3.072,
+       "wallMsPerFrame": 2.934
+      },
+      {
+       "run": 2,
+       "totalMs": 2.888,
+       "p95": 3.13,
+       "wallMsPerFrame": 2.958
+      },
+      {
+       "run": 3,
+       "totalMs": 2.868,
+       "p95": 3.103,
+       "wallMsPerFrame": 2.937
+      }
+     ],
+     "passMs": {
+      "shadow": 0.085,
+      "pano": 0.055,
+      "trace": 1.019,
+      "resolve": 0.146,
+      "sky": 0.729,
+      "sea": 0.64,
+      "edge": 0.164
+     }
+    }
+   },
+   "still": {
+    "3440x1440": {
+     "medianMs": 2.899,
+     "p95Ms": 3.127,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 2.894,
+       "p95": 3.108,
+       "wallMsPerFrame": 2.968
+      },
+      {
+       "run": 2,
+       "totalMs": 2.924,
+       "p95": 3.194,
+       "wallMsPerFrame": 2.998
+      },
+      {
+       "run": 3,
+       "totalMs": 2.899,
+       "p95": 3.127,
+       "wallMsPerFrame": 2.975
+      }
+     ],
+     "passMs": {
+      "shadow": 0.084,
+      "pano": 0.055,
+      "trace": 1.038,
+      "resolve": 0.153,
+      "sky": 0.73,
+      "sea": 0.643,
+      "edge": 0.165
+     }
+    },
+    "1920x1080": {
+     "medianMs": 1.277,
+     "p95Ms": 1.321,
+     "runs": [
+      {
+       "run": 1,
+       "totalMs": 1.359,
+       "p95": 1.417,
+       "wallMsPerFrame": 1.471
+      },
+      {
+       "run": 2,
+       "totalMs": 1.277,
+       "p95": 1.321,
+       "wallMsPerFrame": 1.425
+      },
+      {
+       "run": 3,
+       "totalMs": 1.211,
+       "p95": 1.235,
+       "wallMsPerFrame": 1.485
+      }
+     ],
+     "passMs": {
+      "shadow": 0.071,
+      "pano": 0.051,
+      "trace": 0.417,
+      "resolve": 0.047,
+      "sky": 0.305,
+      "sea": 0.316,
+      "edge": 0.069
+     }
+    }
+   }
+  }
+ }
+}

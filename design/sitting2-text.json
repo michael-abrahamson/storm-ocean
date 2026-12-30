@@ -1,0 +1,369 @@
+{
+ "hero": "look1-4",
+ "intro": "One last choice for sitting 2: which complete look? All three use every choice you made. Only the lamps and the colours round them change.",
+ "meta": "Private design board for a night storm ocean scene: three complete looks to choose from, with sitting 1 and 2 choices below.",
+ "nav": [
+  [
+   "looks",
+   "The three looks"
+  ],
+  [
+   "choices2",
+   "Your choice"
+  ],
+  [
+   "sitting2",
+   "Sitting 2"
+  ],
+  [
+   "sitting1",
+   "Sitting 1"
+  ]
+ ],
+ "findings": [
+  [
+   "Real 3D clouds are cheap enough",
+   "I measured them on your RTX card: 0.87 ms of each frame at 1920 x 1080. I had guessed 2.5 ms. The full scene will be slower than this small test, but there is room."
+  ],
+  [
+   "The true moon leaves the cliff dark",
+   "At 6 am in December the moon is west. It lights about 5 percent of the cliff face. Moving it 25 degrees south lights about 25 percent."
+  ],
+  [
+   "A lower moon is a better moon",
+   "At 25 degrees or higher, the moon is above the top of our normal view. At 20 degrees or lower you see it."
+  ],
+  [
+   "Lightning can hurt the lighthouse",
+   "The lighthouse flash is the star. Lightning takes the eye away from it, so it should be rare, or not there at all."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "mood",
+   "h": "Mood",
+   "p": "How should the ten minutes feel? The storm can still change, but this is the look we come back to.",
+   "groups": [
+    {
+     "id": "mood",
+     "short": "Mood",
+     "q": "Which mood?",
+     "why": "I recommend C. The light changes by itself as clouds pass the moon, and when the moon is hidden we get a little of B for free.",
+     "kind": "look",
+     "ids": [
+      "mood-a",
+      "mood-b",
+      "mood-c",
+      "mood-d"
+     ],
+     "rec": "C"
+    },
+    {
+     "id": "real",
+     "short": "Realism",
+     "q": "How should it be filmed?",
+     "why": "I recommend C, because you control the view yourself. We can add a little of B's soft glow round the lamps.",
+     "kind": "look",
+     "ids": [
+      "real-a",
+      "real-b",
+      "real-c"
+     ],
+     "rec": "C"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "h": "Light",
+   "p": "Where the moon is, how strong it is, and how dark the picture is.",
+   "groups": [
+    {
+     "id": "moonh",
+     "short": "Moon height",
+     "q": "How high is the moon?",
+     "why": "I recommend D. It is the true height at 6 am. You can see the moon, and it still lights the water near the boat.",
+     "kind": "look",
+     "ids": [
+      "moonh-10",
+      "moonh-25",
+      "moonh-45",
+      "mist-50"
+     ],
+     "rec": "D",
+     "over": {
+      "mist-50": {
+       "name": "In between, 20 degrees",
+       "seen": "The moon is just inside the top of the picture, with a silver path to the boat. This is the picture all other groups use.",
+       "good": "True for the date. Moon and lit water in one view.",
+       "bad": "On a narrow window the moon can fall outside the picture.",
+       "cost": "low: one number"
+      }
+     }
+    },
+    {
+     "id": "moond",
+     "short": "Moon direction",
+     "q": "Where is the moon when the boat sails west?",
+     "why": "I recommend A. It gives the best glitter, and it is where the moon really is.",
+     "kind": "look",
+     "ids": [
+      "moond-front",
+      "moond-side",
+      "moond-behind"
+     ],
+     "rec": "A"
+    },
+    {
+     "id": "cliffmoon",
+     "short": "Cliff light",
+     "q": "Should the moon light the cliff?",
+     "why": "I recommend A. The lighthouse beam then shows you the rock, one flash at a time. Both pictures are honest, with no hidden lights.",
+     "kind": "look",
+     "ids": [
+      "cliffmoon-dec",
+      "cliffmoon-south"
+     ],
+     "rec": "A"
+    },
+    {
+     "id": "ratio",
+     "short": "Moon and lamps",
+     "q": "Which is stronger, the moon or the lamps?",
+     "why": "I recommend B as the normal level. It will move towards A or C as clouds pass.",
+     "kind": "look",
+     "ids": [
+      "ratio-moon",
+      "ratio-even",
+      "ratio-lamps"
+     ],
+     "rec": "B"
+    },
+    {
+     "id": "expo",
+     "short": "Brightness",
+     "q": "How dark should it be?",
+     "why": "I recommend B. Each picture has exactly twice the light of the one before it. Look at these with your room as dark as when you will use it.",
+     "kind": "look",
+     "ids": [
+      "expo-minus1",
+      "expo-normal",
+      "expo-plus1"
+     ],
+     "rec": "B"
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "c": "sea",
+   "h": "Storm",
+   "p": "One shared weather plan drives wind, rain, clouds, mist, waves and sound, so everything changes together. Big waves change slowly. Gusts, ripples and spray change at once.",
+   "groups": [
+    {
+     "id": "storm",
+     "short": "Storm type",
+     "q": "Which storm?",
+     "why": "I recommend B, the squalls. They give the ten minutes a shape: you see the danger coming, it hits, and the moon returns. Between squalls it looks like A.",
+     "kind": "look",
+     "ids": [
+      "storm-a",
+      "storm-b",
+      "storm-c"
+     ],
+     "rec": "B",
+     "storms": [
+      "Winter gale with broken cloud",
+      "Passing squalls",
+      "Deep storm front"
+     ],
+     "after": [
+      "The graphs show my plan for ten minutes of each storm. These are designed numbers, not measurements. Move over a graph to read it, or use the arrow keys. The rogue wave keeps its own time in every storm."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clouds",
+   "h": "Clouds",
+   "p": "I built four small tests and measured each one on your graphics card. A whole frame may take 16.7 ms if we want 60 pictures a second.",
+   "groups": [
+    {
+     "id": "clouds",
+     "short": "Clouds",
+     "kind": "cloud",
+     "rec": "C",
+     "q": "How should we make the clouds?",
+     "why": "I recommend C. It looks best while it moves, it has real depth, and it costs a little less than the flat sheets.",
+     "after": [
+      "In every version the same clouds make the sky, the shadows on the sea and the reflections, so silver patches move over the water with the gaps. In A the 'photo' is my own cloud drawn slowly, not a real photo. Not tested yet: fast camera turns, and the edges of the boat and cliff in front of clouds."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "h": "Rain, mist, lightning and wind",
+   "p": "These all change during the storm. Your pick is the main one, and the others can still appear for a short time.",
+   "groups": [
+    {
+     "id": "rain",
+     "short": "Rain",
+     "q": "Which rain is the main one?",
+     "why": "I recommend C. You watch the rain come over the sea, and when it reaches you it becomes B. You will see rain in the beam, under the lamps, on the deck, on the water and in drops on the lens.",
+     "kind": "look",
+     "ids": [
+      "rain-a",
+      "rain-b",
+      "rain-c"
+     ],
+     "rec": "C"
+    },
+    {
+     "id": "mist",
+     "short": "Mist",
+     "q": "How far can you see?",
+     "why": "I recommend B as the normal level. The beam looks best, and it can clear to 5 km between squalls.",
+     "kind": "look",
+     "ids": [
+      "mist-05",
+      "mist-15",
+      "mist-50"
+     ],
+     "rec": "B"
+    },
+    {
+     "id": "lightning",
+     "short": "Lightning",
+     "q": "Do you want lightning?",
+     "why": "I recommend B, two or three times in ten minutes and never at the same time as a big lighthouse moment.",
+     "kind": "look",
+     "ids": [
+      "light-a",
+      "light-b",
+      "light-c"
+     ],
+     "rec": "B"
+    },
+    {
+     "id": "gust",
+     "short": "Wind you can see",
+     "q": "How strongly should you see the wind?",
+     "why": "I recommend B in the squalls, dropping to A between them. A gust shows in this order: dark patches on the water, foam streaks, spray, the boat leaning, the rigging shaking, the birds, and the sound.",
+     "kind": "look",
+     "ids": [
+      "gust-a",
+      "gust-b"
+     ],
+     "rec": "B"
+    }
+   ]
+  },
+  {
+   "id": "loading",
+   "c": "rock",
+   "h": "Loading screen",
+   "p": "Three working designs. Press Play it to see each one move. The timing and file sizes in these examples are made up; the real one will show real progress.",
+   "groups": [
+    {
+     "id": "loading",
+     "short": "Loading screen",
+     "kind": "load",
+     "rec": "A",
+     "q": "Which loading screen?",
+     "why": "I recommend A. It ends on the first picture of your opening, so the film starts without a jump, and the lighthouse itself stays hidden.",
+     "after": [
+      "A and C only work if the stored picture matches the first live picture exactly. If that fails, B is the safe one. The sound after the key press has not been listened to yet."
+     ]
+    }
+   ]
+  }
+ ],
+ "subjects": [
+  {
+   "id": "squall-curtains",
+   "name": "Squall curtains",
+   "lead": "Rain hanging under a dark cloud, far off over the sea."
+  },
+  {
+   "id": "gust-patches",
+   "name": "Gusts on the water",
+   "lead": "Dark patches and torn spray that show where the wind is."
+  },
+  {
+   "id": "moon-halo",
+   "name": "Moon in cloud",
+   "lead": "The ring round the moon and the bright cloud edges."
+  },
+  {
+   "id": "sea-mist",
+   "name": "Mist at sea",
+   "lead": "How things fade with distance."
+  },
+  {
+   "id": "sea-lightning",
+   "name": "Lightning at sea",
+   "lead": "Light inside clouds, and strikes far away."
+  },
+  {
+   "id": "storm-front",
+   "name": "Storm front",
+   "lead": "A deep wall of cloud over the sea."
+  },
+  {
+   "id": "wet-rock",
+   "name": "Wet rock",
+   "lead": "Better photos for the cliff, to replace the weak ones from sitting 1."
+  }
+ ],
+ "sitting1": {
+  "map": "A",
+  "open": "A",
+  "ears": "A",
+  "public": "B",
+  "hdr": "A",
+  "screen": "A",
+  "beam": "B",
+  "season": "A",
+  "fail": "B",
+  "away": "A",
+  "long": "B"
+ },
+ "sitting2": {
+  "mood": "D",
+  "real": "C",
+  "moonh": "D",
+  "moond": "A",
+  "cliffmoon": "A",
+  "ratio": "C",
+  "expo": "B",
+  "storm": "B",
+  "clouds": "C",
+  "rain": "C",
+  "mist": "B",
+  "lightning": "C",
+  "gust": "B",
+  "loading": "C"
+ },
+ "sitting2names": {
+  "mood": "Working boat",
+  "real": "Natural eye",
+  "moonh": "20 degrees",
+  "moond": "In front of us",
+  "cliffmoon": "True December moon",
+  "ratio": "Lamps strong, moon weak",
+  "expo": "Normal",
+  "storm": "Passing squalls",
+  "clouds": "Volumetric clouds",
+  "rain": "Squall curtain far off",
+  "mist": "1.5 km",
+  "lightning": "Rare strike far away",
+  "gust": "Strong",
+  "loading": "Out of the dark"
+ },
+ "final": {
+  "h": "Three complete looks",
+  "p": "Each look goes from the calm start to the worst of the storm and back, then shows the boat from close by. Click a picture and use the arrow keys to compare the same moment in all three looks. I recommend A: you can always find the boat, and it fits the working boat mood best. The wave in the worst moment is drawn 24 m high, which is bigger than the 20 m rogue wave we planned.",
+  "pick": "look1"
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "common": {
+  "moon": {
+   "bearing": 280,
+   "altitude": 20,
+   "note": "Full moon setting in the west about 06:15 in late December at 51.6 N; still fully dark. Height is a sitting 2 choice."
+  },
+  "wind": {
+   "fromBearing": 240,
+   "speed": 30
+  },
+  "swell1": {
+   "fromBearing": 240,
+   "Hs": 12,
+   "period": 13
+  },
+  "swell2": {
+   "fromBearing": 190,
+   "Hs": 4,
+   "period": 10
+  },
+  "current": {
+   "towardsBearing": 75,
+   "speed": 0.7
+  },
+  "boat": {
+   "length": 24,
+   "beam": 7.5,
+   "start": [
+    0,
+    0
+   ],
+   "headingBearing": 290
+  }
+ },
+ "id": "A",
+ "name": "Open cliff",
+ "cliffs": [
+  {
+   "name": "Main cliff",
+   "height": 70,
+   "line": [
+    [
+     -1000,
+     560
+    ],
+    [
+     -820,
+     520
+    ],
+    [
+     -640,
+     470
+    ],
+    [
+     -520,
+     440
+    ],
+    [
+     -455,
+     400
+    ],
+    [
+     -440,
+     300
+    ],
+    [
+     -425,
+     215
+    ],
+    [
+     -385,
+     165
+    ],
+    [
+     -340,
+     170
+    ],
+    [
+     -318,
+     225
+    ],
+    [
+     -310,
+     300
+    ],
+    [
+     -280,
+     365
+    ],
+    [
+     -180,
+     385
+    ],
+    [
+     -60,
+     352
+    ],
+    [
+     60,
+     372
+    ],
+    [
+     170,
+     350
+    ],
+    [
+     300,
+     385
+    ],
+    [
+     430,
+     360
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     720,
+     375
+    ],
+    [
+     860,
+     420
+    ],
+    [
+     1000,
+     400
+    ]
+   ],
+   "landSide": "north"
+  }
+ ],
+ "spur": {
+  "note": "Headland steps down from 70 m to a 25 m shelf at its tip, where the tower stands",
+  "tipHeight": 25,
+  "fromY": 330,
+  "toY": 165
+ },
+ "lighthouse": {
+  "pos": [
+   -380,
+   195
+  ],
+  "groundHeight": 25,
+  "towerHeight": 25,
+  "lampHeight": 48
+ },
+ "stacks": [],
+ "reefs": [
+  {
+   "pos": [
+    -395,
+    105
+   ],
+   "r": 22,
+   "top": -1
+  }
+ ],
+ "depth": [
+  {
+   "offCliff": 0,
+   "depth": 12
+  },
+  {
+   "offCliff": 60,
+   "depth": 28
+  },
+  {
+   "offCliff": 150,
+   "depth": 42
+  },
+  {
+   "offCliff": 350,
+   "depth": 60
+  },
+  {
+   "offCliff": 900,
+   "depth": 80
+  }
+ ],
+ "cameras": [
+  {
+   "n": 1,
+   "name": "Wide shot",
+   "pos": [
+    230,
+    -170,
+    16
+   ],
+   "look": [
+    -300,
+    200,
+    25
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Boat deck",
+   "pos": [
+    -3,
+    1,
+    6
+   ],
+   "look": "boat heading"
+  },
+  {
+   "n": 3,
+   "name": "Water level",
+   "pos": [
+    45,
+    -35,
+    2
+   ],
+   "look": "boat"
+  },
+  {
+   "n": 4,
+   "name": "Cliff base",
+   "pos": [
+    -230,
+    330,
+    8
+   ],
+   "look": [
+    -60,
+    352,
+    20
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Looking up at lighthouse",
+   "pos": [
+    -335,
+    110,
+    4
+   ],
+   "look": [
+    -380,
+    195,
+    48
+   ]
+  }
+ ]
+}
