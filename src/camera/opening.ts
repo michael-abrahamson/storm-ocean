@@ -22,14 +22,19 @@ interface Shot {
 export const SHOTS: readonly Shot[] = [
   { time: 0, name: 'Black water', back: 66, left: 5, up: 1, look: { at: [0, 6] }, lens: 40, course: 268 },
   { time: 7.5, name: 'The stern', back: 38, left: 5, up: 2.6, look: { at: [0, 5.5] }, lens: 50, course: 268 },
-  { time: 12.5, name: 'She starts to climb', back: 20, left: 17, up: 2.4, look: { at: [1, 4.5] }, lens: 32, course: 272 },
-  { time: 17.5, name: 'Up the face', back: 27, left: -4, up: 1.6, look: { at: [2, 6] }, lens: 30, course: 278 },
-  { time: 22.5, name: 'Almost there', back: 30, left: -6, up: 3, look: { at: [4, 7] }, lens: 28, course: 284 },
-  { time: 27.5, name: 'The lighthouse', back: 34, left: -9, up: 6.8, look: { bearing: 291, rise: 3 }, lens: 33, course: 290 },
-  { time: 33, name: 'The reveal', back: 46, left: -13, up: 12.5, look: { bearing: 290, rise: 1.8 }, lens: 22, course: 290 },
-  { time: 40, name: 'Over the back', back: 46, left: -9, up: 9.5, look: { bearing: 294, rise: 0.5 }, lens: 30, course: 292 },
+  { time: 16, name: 'Beside her', back: 30, left: -15, up: 3.4, look: { at: [1, 5] }, lens: 40, course: 268 },
+  { time: 25, name: 'Behind her', back: 44, left: -3, up: 2.4, look: { at: [0, 6] }, lens: 46, course: 268 },
+  { time: 35, name: 'Close to the stern', back: 30, left: 9, up: 2.6, look: { at: [0, 5.5] }, lens: 42, course: 268 },
+  { time: 46.5, name: 'She starts to climb', back: 20, left: 17, up: 2.4, look: { at: [1, 4.5] }, lens: 32, course: 272 },
+  { time: 51.5, name: 'Up the face', back: 27, left: -4, up: 1.6, look: { at: [2, 6] }, lens: 30, course: 278 },
+  { time: 56.5, name: 'Almost there', back: 30, left: -6, up: 3, look: { at: [4, 7] }, lens: 28, course: 284 },
+  { time: 61.5, name: 'The lighthouse', back: 34, left: -9, up: 6.8, look: { bearing: 291, rise: 3 }, lens: 33, course: 290 },
+  { time: 67, name: 'The reveal', back: 46, left: -13, up: 12.5, look: { bearing: 290, rise: 1.8 }, lens: 22, course: 290 },
+  { time: 74, name: 'Over the back', back: 46, left: -9, up: 9.5, look: { bearing: 294, rise: 0.5 }, lens: 30, course: 292 },
 ];
-export const OPENING_SECONDS = 42;
+export const OPENING_SECONDS = 76;
+/** Where and when she starts, so that the big wave of the reveal lifts her at the right moment. `sea` is the time of the waves. */
+export const OPENING_START = { sea: 754, x: 80, z: 18 };
 /** Film height for the 21:9 picture the shots were drawn in. */
 const FILM_HEIGHT = 36 / (3440 / 1440);
 

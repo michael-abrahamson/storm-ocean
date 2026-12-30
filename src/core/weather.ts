@@ -15,24 +15,26 @@ const CALM_WIND = 19;
 /** Millimetres an hour that count as the full number of drops. */
 const HEAVIEST_RAIN = 42;
 const CALM_RAIN = 0.3;
-/** The thunderstorm of the opening: how far its rain reaches behind you at first, and where it has gone when it is over, metres. */
+/** The thunderstorm of the opening: how far its clouds reach behind you at first, and when the clearing is over, metres. */
 const STORM_BEHIND = 7000;
-const STORM_GONE = -4500;
-/** Seconds for its back edge to pass over, from a little before the sky opens. */
-const STORM_LEAVES = 15;
+const STORM_GONE = -1500;
 const STORM_WIDE = 60_000;
+/** Seconds after the clearing in which the first squall may come into sight, and seconds until the sea is at its calmest. */
+const SQUALL_SHOWS = 18;
+const SEA_SETTLES = 25;
 /**
- * Strikes of the opening: second, compass bearing, distance in metres, and the shape of the channel. The camera looks west, so two flash behind you.
- * The times leave room for the thunder: it comes three seconds later for each kilometre.
+ * Strikes of the opening: second, compass bearing, distance in metres, and the shape of the channel. The camera looks west, so three flash behind you.
+ * The times leave room for the thunder: it comes three seconds later for each kilometre. The last three come while the storm leaves, farther and farther away.
  */
-const OPENING_STRIKES = [[0.5, 75, 800, 0], [3, 257, 2400, 0], [5.6, 100, 1100, 1], [8.2, 277, 2300, 2], [10.8, 262, 4200, 3], [13.4, 279, 1900, 4], [16, 264, 2900, 1], [18.7, 258, 5200, 2]] as const;
+const OPENING_STRIKES = [[0.5, 75, 800, 0], [3, 257, 2400, 0], [5.6, 100, 1100, 1], [8.2, 277, 2300, 2], [10.8, 262, 4200, 3], [13.4, 279, 1900, 4], [16, 264, 2900, 1], [18.7, 258, 5200, 2],
+  [21.8, 271, 1500, 3], [25, 254, 3300, 4], [28.4, 280, 2100, 0], [31.6, 95, 1300, 1], [34.8, 263, 2600, 2], [38.2, 275, 1700, 4], [43, 256, 4300, 1], [50, 262, 6800, 3], [60, 246, 9500, 0]] as const;
 /** After the thunderstorm wind and waves ease this much, until the first squall. */
 const EASED_WIND = 0.35;
 const EASED_WAVES = 0.3;
 /** Light goes down to 2 percent over the distance you can see. */
 export const SIGHT = 3.912;
 /** Squalls of the approved storm: minute they arrive, strength, and length next to the slider. */
-const SQUALLS = [[2.3, 1, 1], [4.04, 1, 1.1], [6.42, 1.15, 1.8]] as const;
+const SQUALLS = [[2.6, 1, 1], [4.3, 1, 1.1], [6.42, 1.15, 1.8]] as const;
 /** A squall runs over the sea at this speed, m/s. */
 export const SQUALL_SPEED = 22;
 /** Farther away than this a squall is not drawn yet. */
@@ -66,6 +68,8 @@ export class Weather {
   clearVisibility = 0;
   /** The thunderstorm of the opening at the boat, 1 to 0. */
   thunderstorm = 0;
+  /** How thick the rain of the thunderstorm hangs in the air, next to that of a squall. */
+  private murk = 0;
   /** Where the boat is. The world fills this in, so gusts and squalls reach the boat after they cross the sea. */
   x = 0;
   z = 0;
@@ -109,19 +113,26 @@ export class Weather {
     const here = this.findSquall(auto);
     this.squallHere = here;
     const windScale = settings.num('storm.windSpeed') / PLAN_WIND;
-    const eased = auto ? smoothstep(0.5, 1.1, this.minute) * (1 - smoothstep(1.7, 2.3, this.minute)) : 0;
+    // The sea calms down last: it starts halfway through the clearing.
+    const clearing = settings.num('storm.clearingLength');
+    const open = settings.num('storm.openingLength') + clearing;
+    const eased = auto ? smoothstep(open - clearing / 2, open + SEA_SETTLES, this.minute * 60) * (1 - smoothstep(SQUALLS[0][0] - 0.6, SQUALLS[0][0], this.minute)) : 0;
     this.meanWind = auto ? CALM_WIND * (1 - EASED_WIND * eased) * windScale + settings.num('storm.squallWind') * here * this.squall.size : settings.num('storm.windSpeed');
     this.travelled += this.meanWind * settings.num('storm.gustTravel') * delta;
     this.gustRange = this.meanWind * (auto ? 0.13 + 0.2 * here : 0.25) * (settings.num('storm.gustiness') / 0.35);
     this.wind = this.windAt(this.x, this.z);
 
     const rain = settings.num('rain.amount');
-    this.rain = auto ? clamp(((CALM_RAIN + settings.num('rain.squallRate') * here * this.squall.size) / HEAVIEST_RAIN) * rain * 2, 0, 1) : clamp(rain, 0, 1);
+    const falling = (rate: number) => clamp((rate / HEAVIEST_RAIN) * rain * 2, 0, 1);
+    this.rain = auto ? falling(CALM_RAIN + settings.num('rain.squallRate') * here * this.squall.size) : clamp(rain, 0, 1);
+    // The slider can ask for more rain than there are drops. The clearing starts from what you see, so the rain gets thinner from its first second.
+    if (this.thunderstorm > 0) this.rain = mix(falling(CALM_RAIN), falling(settings.num('rain.squallRate')), this.thunderstorm);
     this.cloud = auto ? 0.38 + 0.09 * smoothNoise(21, this.minute * 1.1) : settings.num('clouds.cover');
-    this.moon = auto ? Math.min(1 - here, sample(this.minute, MOON)) : 0;
+    // In the calm after the opening the sky stays open.
+    this.moon = auto ? Math.min(1 - here, mix(sample(this.minute, MOON), 1, eased)) : 0;
     this.waveHeight = settings.num('sea.waveHeight') * (auto ? (sample(this.minute, WAVES) / PLAN_WAVES) * (1 - EASED_WAVES * eased) : 1);
     this.clearVisibility = settings.num('rain.visibility') * (auto ? 1 : mix(1.3, 0.5, this.rain));
-    this.visibility = 1 / (1 / this.clearVisibility + (here * this.squall.thick) / settings.num('rain.squallVisibility'));
+    this.visibility = 1 / (1 / this.clearVisibility + (this.murk || here) / settings.num('rain.squallVisibility'));
     this.updateLightning(auto && delta > 0 && this.minute - before < 0.05 ? before : this.minute, delta);
   }
 
@@ -146,18 +157,25 @@ export class Weather {
     squall.power = 0;
     squall.thick = 1;
     this.thunderstorm = 0;
+    this.murk = 0;
     const until = auto ? settings.num('storm.openingLength') : 0;
     const seconds = this.minute * 60;
-    if (until > 0 && seconds < until + STORM_LEAVES) {
-      // It lies all round you. Then its back edge runs over the sea, the moon and the boat, and the sky opens behind it.
-      const behind = mix(STORM_BEHIND, STORM_GONE, smoothstep(until - 6, until + STORM_LEAVES - 6, seconds));
+    const clearing = settings.num('storm.clearingLength');
+    const cleared = until + clearing;
+    if (until > 0 && seconds < cleared) {
+      // It lies all round you. Then the rain gets thinner, you see farther and farther, and the clouds break up while their back edge comes over.
+      const gone = clamp((seconds - until) / clearing, 0, 1);
       squall.size = 1;
       squall.length = STORM_WIDE;
-      squall.front = this.x * this.runX + this.z * this.runZ + STORM_WIDE - behind;
-      squall.power = 1 - smoothstep(until + 4, until + STORM_LEAVES, seconds);
+      squall.front = this.x * this.runX + this.z * this.runZ + STORM_WIDE - mix(STORM_BEHIND, STORM_GONE, smoothstep(0, 1, gone));
+      squall.power = 1 - smoothstep(0.12, 1, gone);
       squall.side = -1e6;
-      squall.thick = settings.num('rain.squallVisibility') / settings.num('rain.openingVisibility');
-      this.thunderstorm = smoothstep(-1800, 2200, behind);
+      this.thunderstorm = 1 - smoothstep(0, 0.85, gone);
+      // Equal steps in time make the sight grow by equal shares. Otherwise all of the air would seem to clear in the last seconds.
+      const clear = settings.num('rain.visibility');
+      const sight = clear * (Math.min(clear, settings.num('rain.openingVisibility')) / clear) ** (1 - smoothstep(0.05, 0.95, gone));
+      this.murk = Math.max(1e-6, (1 / sight - 1 / clear) * settings.num('rain.squallVisibility'));
+      squall.thick = this.murk / Math.max(0.001, squall.power);
       return this.thunderstorm;
     }
     for (let i = 0; i < count; i++) {
@@ -170,7 +188,7 @@ export class Weather {
       squall.size = planned[1];
       squall.length = seconds * SQUALL_SPEED;
       squall.front = this.x * this.runX + this.z * this.runZ + since * SQUALL_SPEED;
-      squall.power = smoothstep(SEEN_FROM, SEEN_FULLY, away);
+      squall.power = smoothstep(SEEN_FROM, SEEN_FULLY, away) * (until > 0 ? smoothstep(cleared, cleared + SQUALL_SHOWS, this.minute * 60) : 1);
       const over = 1 - smoothstep(seconds * 0.6, seconds * 1.25, since);
       squall.side = this.z * this.runX - this.x * this.runZ - mix(SIDE_FAR, SIDE_HERE, smoothstep(-34, 6, since) * over);
       here = smoothstep(0, settings.num('storm.squallRise'), since) * over;

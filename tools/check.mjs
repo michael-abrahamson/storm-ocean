@@ -90,8 +90,8 @@ try {
   const apart = sky.reduce((sum, [, seen, light]) => sum + Math.abs(seen - light), 0) / sky.length;
   const shown = sky.reduce((sum, [, seen]) => sum + seen, 0) / sky.length;
   check('sky and moonlight on the sea agree', apart < 0.06, `${(apart * 100).toFixed(1)}% apart over 60 moments`);
-  // The thunderstorm at the start covers the moon for half a minute.
-  check('the moon shows about as often as planned', shown > 0.45 && shown < 0.8, `${(shown * 100).toFixed(0)}% of the storm`);
+  // The thunderstorm at the start and its slow clearing cover the moon for about a minute. That is 45 seconds more than when the limit was 45%.
+  check('the moon shows about as often as planned', shown > 0.4 && shown < 0.8, `${(shown * 100).toFixed(0)}% of the storm`);
 
   // Hit the rock hard: the visit must end and the opening start again.
   const crash = await page.run(`(async () => {

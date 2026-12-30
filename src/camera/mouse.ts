@@ -21,3 +21,18 @@ export function watchMouse(canvas: HTMLCanvasElement, rig: CameraRig): void {
     rig.zoom(event.deltaY * (event.deltaMode === 1 ? 33 : 1));
   }, { passive: false });
 }
+
+const POINTER_STAYS = 1800;
+
+/** Takes the pointer away when it lies still, so nothing covers the storm. It comes back when you move it. */
+export function hideStillPointer(): void {
+  const { classList } = document.documentElement;
+  let timer = 0;
+  const wake = () => {
+    classList.remove('still');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => classList.add('still'), POINTER_STAYS);
+  };
+  addEventListener('pointermove', wake, { passive: true });
+  wake();
+}

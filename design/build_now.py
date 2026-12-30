@@ -7,7 +7,7 @@ os.makedirs(O+"/now",exist_ok=True)
 def put(f):shutil.copy(f"{R}/design/final-image/{f}",f"{O}/now/{f}");return "now/"+f
 def pic(f,alt,cap,cls=""):return f'<figure class="view"><button class="pic {cls}" type="button" data-grp="now" data-cap="{e(cap)}" aria-label="Enlarge: {e(alt)}"><img src="{put(f)}" alt="{e(alt)}" loading="lazy" decoding="async"></button><figcaption>{e(cap)}</figcaption></figure>'
 views=[("00-thunderstorm.jpg","The trawler in very heavy rain with a lightning strike behind her","The opening: a thunderstorm, very heavy rain and drops on the camera."),
-("00-sky-opens.jpg","The sky clears behind the boat and the lighthouse shows","After 20 seconds the sky opens."),
+("00-sky-opens.jpg","The sky clears behind the boat and the lighthouse shows","After 40 seconds the rain gets thinner and the clouds slowly open."),
 ("01-calm-start.jpg","Trawler, cliff and lighthouse under a full moon","The calm after it: full moon, long swell, the lighthouse on its headland."),
 ("03-chase-moon.jpg","Seen from behind the boat, moonlight on the waves","Behind the boat, with the moon on the water."),
 ("04-chase-rain.jpg","Seen from behind the boat in the rain","The same view in the squall."),

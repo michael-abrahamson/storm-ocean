@@ -8,7 +8,7 @@ A real-time night storm in the browser: a fishing trawler you steer through huge
 
 **Keys:** W and S engine, A and D rudder, 0 chase camera, 1 to 6 other cameras, C next camera, O opening again. Drag the mouse to look round.
 
-It opens in a thunderstorm. After 20 seconds the sky clears.
+It opens in a thunderstorm. After 40 seconds the rain gets thinner and the sky slowly clears.
 
 **Status:** nearly finished.
 

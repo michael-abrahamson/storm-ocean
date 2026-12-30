@@ -1,18 +1,23 @@
-import { attribute, cameraPosition, cameraWorldMatrix, cross, float, Fn, fract, hash, If, instanceIndex, int, positionGeometry, positionWorld, smoothstep, texture, uniform, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { attribute, cameraPosition, cameraWorldMatrix, cross, float, Fn, fract, hash, If, instanceIndex, int, positionGeometry, positionWorld, smoothstep, texture, uniform, uv, varying, varyingProperty, vec2, vec3, vec4 } from 'three/tsl';
 import { AdditiveBlending, DoubleSide, type Group, InstancedBufferAttribute, type InstancedBufferGeometry, Matrix4, Mesh, MeshBasicNodeMaterial, type Node, Vector3 } from 'three/webgpu';
 import { floats } from '../image/depth';
 import { isMesh } from '../core/lod';
 import { mix } from '../core/math';
 import { createRng } from '../core/rng';
-import type { Weather } from '../core/weather';
+import { SIGHT, type Weather } from '../core/weather';
 import type { SeaMaps } from '../ocean/sea-maps';
+import type { SeaSurface } from '../ocean/surface';
 import { settings } from '../settings/store';
 import { airborneLight, night } from './night';
 import { createStreak } from './spray';
 
 type Vec3 = Node<'vec3'>;
 
-const BOX = 34;
+/** Rain falls in two boxes: a dense one round the camera, and a larger one round the boat, so you also see it come down on her and on the sea beside her. */
+const NEAR_YOU = { box: 34, share: 0.55, near: 0.8, clear: 3.5 };
+const ROUND_BOAT = { box: 52, share: 0.45, near: 6, clear: 16 };
+/** The box round the boat stands this far above her waterline, metres. */
+const BOAT_BOX_UP = 12;
 /** Near the sea the wind is slower than at the mast. Drops take on this part of it. */
 const CARRIED = 0.85;
 /** The usual drop, millimetres. */
@@ -24,7 +29,7 @@ const SHEETS = 34;
 /** Solid parts that keep rain out, in the boat's own space: middle and half size of the hull and the wheelhouse. */
 const ROOFS = [[[0, 0.6, 0], [11.6, 1.5, 3]], [[-4.2, 4.6, 0], [2.85, 2.35, 2.05]]] as const;
 
-/** Rain in a box that moves with you. A drop that leaves one side comes in at the other, so the pool never grows. */
+/** Rain in a box that moves along. A drop that leaves one side comes in at the other, so the pool never grows. */
 export class Rain {
   readonly mesh: Mesh<InstancedBufferGeometry, MeshBasicNodeMaterial>;
   private readonly moved = uniform(new Vector3());
@@ -34,25 +39,30 @@ export class Rain {
   private readonly wide = uniform(0.0012);
   private readonly sheets = uniform(0);
   private readonly swept = uniform(new Vector3());
-  private readonly most = Math.round(settings.num('rain.nearCount'));
+  private readonly haze = uniform(0);
+  private readonly most: number;
 
-  constructor(maps: SeaMaps) {
+  constructor(maps: SeaMaps, private readonly where: 'you' | 'boat') {
+    const { box: BOX, share, near, clear } = where === 'you' ? NEAR_YOU : ROUND_BOAT;
+    this.most = Math.round(settings.num('rain.nearCount') * share);
+    const middle = (where === 'you' ? cameraPosition : night.boat.add(vec3(0, BOAT_BOX_UP, 0))) as unknown as Vec3;
     const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
     material.fog = false;
-    const shown = varying(float(1), 'vRainShown');
+    const shown = varyingProperty('float', 'vRainShown');
     material.positionNode = Fn(() => {
       const start = vec3(hash(instanceIndex), hash(instanceIndex.add(this.most)), hash(instanceIndex.add(this.most * 2))).mul(BOX);
-      const place = start.add(this.moved).sub(cameraPosition).mod(BOX).sub(BOX / 2).toVar();
-      const world = cameraPosition.add(place).toVar() as unknown as Vec3;
+      const place = start.add(this.moved).sub(middle).mod(BOX).sub(BOX / 2).toVar();
+      const world = middle.add(place).toVar() as unknown as Vec3;
+      const away = world.distance(cameraPosition).toVar();
       // Wind drives the rain in sheets: thick and thin waves that hurry past.
       const flat = world.xz.sub(this.swept.xz).add(vec2(world.y.mul(0.9), world.y.mul(-0.6))).toVar();
       const sheet = texture(maps.pattern, flat.div(SHEETS * 8)).depth(int(0)).level(int(3)).y.mul(0.6).add(texture(maps.pattern, flat.div(SHEETS * 2.7)).depth(int(0)).level(int(3)).y.mul(0.4));
       shown.assign(smoothstep(0.34, 0.66, sheet).mul(1.7).add(0.12).mul(this.sheets).add(this.sheets.oneMinus()).mul(dry(world, this.motion as unknown as Vec3)));
-      // A drop on the lens would be a white bar. Drops near the end of the box fade, so its walls never show.
-      shown.mulAssign(smoothstep(0.35, 1.6, place.length()).mul(smoothstep(BOX / 2, BOX / 2 - 6, place.abs().x.max(place.abs().z).max(place.abs().y))));
+      // A drop close to the lens would be a white bar. Drops near the end of the box fade, so its walls never show.
+      shown.mulAssign(smoothstep(near, clear, away).mul(away.mul(this.haze).negate().exp()).mul(smoothstep(BOX / 2, BOX / 2 - 6, place.abs().x.max(place.abs().z).max(place.abs().y))));
       const along = this.motion.mul(this.shutter);
-      const across = cross(along, place).normalize();
-      const width = this.wide.max(place.length().mul(0.00055));
+      const across = cross(along, world.sub(cameraPosition)).normalize();
+      const width = this.wide.max(away.mul(0.00055));
       return world.add(along.mul(positionGeometry.y.sub(0.5))).add(across.mul(positionGeometry.x.mul(width)));
     })();
     material.colorNode = varying(airborneLight(positionWorld as unknown as Vec3).mul(0.8));
@@ -78,13 +88,15 @@ export class Rain {
     const motion = this.motion.value.set(weather.windX * weather.wind * CARRIED, -fall, weather.windZ * weather.wind * CARRIED);
     const moved = this.moved.value.addScaledVector(motion, delta);
     // Keep the numbers small, or the rain would lose precision after a while.
-    moved.set(moved.x % BOX, moved.y % BOX, moved.z % BOX);
+    const { box } = this.where === 'you' ? NEAR_YOU : ROUND_BOAT;
+    moved.set(moved.x % box, moved.y % box, moved.z % box);
     const swept = this.swept.value;
     swept.x = (swept.x + motion.x * 0.8 * delta) % 100_000;
     swept.z = (swept.z + motion.z * 0.8 * delta) % 100_000;
     this.mesh.geometry.instanceCount = Math.max(1, Math.round(this.most * Math.min(1, weather.rain) * mix(USUAL_SHARE, 1, weather.thunderstorm)));
     this.mesh.visible = weather.rain > 0.004;
     this.strength.value = 0.2 + 0.2 * weather.rain + 0.35 * weather.thunderstorm;
+    this.haze.value = SIGHT / weather.visibility;
     this.shutter.value = settings.num('rain.streak');
     this.wide.value = 0.0007 * settings.num('rain.dropSize');
     this.sheets.value = Math.min(1, weather.meanWind / 26);
@@ -111,19 +123,46 @@ const dry = Fn(([place, motion]: [Vec3, Vec3]) => {
   return open;
 });
 
-const SPOTS = 900;
+const SPOTS = 3200;
 const BLOCKED_ABOVE = 7.4;
 const GRID = 0.12;
 const LONG = 26;
 const WIDE = 8;
 const SPLASH_SECONDS = 0.16;
-const SPLASH_REACH = 34;
+const SPLASH_REACH = 110;
+/** Crowns on the sea: how many, how far round the boat, and how long one lives. Water throws them higher than steel. */
+const SEA_SPOTS = 9000;
+const SEA_REACH = 28;
+const SEA_SPLASH_SECONDS = 0.24;
+/** A crown is never drawn smaller than this share of its distance, about two dots, or it would flicker. */
+const SMALLEST = 0.0022;
+/** Water that flies up catches light from all sides, so it shines more than the air around it. */
+const GLINT = 3;
+
+type Num = Node<'float'>;
+
+/** Droplets that jump out of a hit and fall back, as a share of full brightness. `age` runs from 0 to 1. */
+const crown = (age: Num, chance: Num): Num => {
+  const at = vec2(uv().x.sub(0.5).mul(2), uv().y).toVar();
+  const sum = float(0).toVar();
+  for (let i = 0; i < 5; i++) {
+    const luck = fract(chance.mul(17.3 + i * 31.7)).toVar();
+    const side = luck.sub(0.5).mul(1.1).add((i - 2) * 0.28);
+    const rise = fract(luck.mul(43.1)).mul(1.9).add(1.3);
+    const x = age.mul(side);
+    const y = age.mul(rise).sub(age.mul(age).mul(2.7));
+    sum.addAssign(smoothstep(0.13, 0.03, at.sub(vec2(x, y)).mul(vec2(1, 1.4)).length()).mul(luck.mul(0.7).add(0.3)));
+  }
+  const foot = smoothstep(0.75, 0.2, at.x.abs().div(age.mul(0.8).add(0.2))).mul(smoothstep(0.12, 0, at.y)).mul(0.5);
+  return sum.add(foot).min(1).mul(age.oneMinus()) as unknown as Num;
+};
 
 /** Tiny crowns of water where rain hits the boat. Each one sits on a real top surface and jumps to a new moment, never to a new object. */
 export class DeckSplashes {
   readonly mesh: Mesh<InstancedBufferGeometry, MeshBasicNodeMaterial>;
   private readonly time = uniform(0);
   private readonly amount = uniform(0);
+  private readonly haze = uniform(0);
   private readonly fromBoat = uniform(new Matrix4());
 
   constructor(boat: Group) {
@@ -137,28 +176,18 @@ export class DeckSplashes {
     // Only some places are hit at any moment. The harder it rains, the more.
     const hit = varying(hash(instanceIndex.add(turn.mod(4096).mul(977).toUint())).lessThan(this.amount).select(float(1), float(0)));
     const chance = varying(hash(instanceIndex.add(turn.mod(4096).mul(131).toUint())));
-    const size = hash(instanceIndex.add(7)).mul(0.035).add(0.035);
+    const away = varyingProperty('float', 'vDeckDropAway');
     const corner = attribute<'vec3'>('position', 'vec3');
     const right = cameraWorldMatrix.mul(vec4(1, 0, 0, 0)).xyz;
     const place = this.fromBoat.mul(vec4(attribute<'vec3'>('spot', 'vec3'), 1)).xyz.toVar();
-    material.positionNode = Fn(() => hit.greaterThan(0.5).and(place.distance(cameraPosition).lessThan(SPLASH_REACH))
-      .select(place.add(right.mul(corner.x.mul(size))).add(vec3(0, 1, 0).mul(corner.y.mul(size.mul(1.5)))), vec3(0, -10_000, 0)))();
-    material.colorNode = varying(airborneLight(place as unknown as Vec3));
-    material.opacityNode = Fn(() => {
-      const at = vec2(uv().x.sub(0.5).mul(2), uv().y).toVar();
-      const sum = float(0).toVar();
-      // Five droplets jump out of the hit and fall back.
-      for (let i = 0; i < 5; i++) {
-        const luck = fract(chance.mul(17.3 + i * 31.7)).toVar();
-        const side = luck.sub(0.5).mul(1.1).add((i - 2) * 0.28);
-        const rise = fract(luck.mul(43.1)).mul(1.9).add(1.3);
-        const x = age.mul(side);
-        const y = age.mul(rise).sub(age.mul(age).mul(2.7));
-        sum.addAssign(smoothstep(0.13, 0.03, at.sub(vec2(x, y)).mul(vec2(1, 1.4)).length()).mul(luck.mul(0.7).add(0.3)));
-      }
-      const foot = smoothstep(0.75, 0.2, at.x.abs().div(age.mul(0.8).add(0.2))).mul(smoothstep(0.12, 0, at.y)).mul(0.5);
-      return sum.add(foot).min(1).mul(age.oneMinus()).mul(0.55);
+    material.positionNode = Fn(() => {
+      away.assign(place.distance(cameraPosition));
+      const size = hash(instanceIndex.add(7)).mul(0.05).add(0.05).max(away.mul(SMALLEST));
+      return hit.greaterThan(0.5).and(away.lessThan(SPLASH_REACH))
+        .select(place.add(right.mul(corner.x.mul(size))).add(vec3(0, 1, 0).mul(corner.y.mul(size.mul(1.5)))), vec3(0, -10_000, 0));
     })();
+    material.colorNode = varying(airborneLight(place as unknown as Vec3).mul(GLINT));
+    material.opacityNode = Fn(() => crown(age, chance).mul(0.8).mul(away.mul(this.haze).negate().exp()))();
     floats(material, 0);
     this.mesh = new Mesh(geometry, material);
     this.mesh.frustumCulled = false;
@@ -168,8 +197,59 @@ export class DeckSplashes {
   update(time: number, weather: Weather, boat: Matrix4): void {
     this.time.value = time % 5000;
     this.amount.value = Math.min(1, settings.num('rain.deckSplash') * weather.rain * 0.8);
+    this.haze.value = SIGHT / weather.visibility;
     this.fromBoat.value.copy(boat);
     this.mesh.visible = this.amount.value > 0.004;
+  }
+}
+
+/** Crowns where rain hits the sea round the boat. Each one rides on the moving water and jumps to a new place when it is over. */
+export class SeaSplashes {
+  readonly mesh: Mesh<InstancedBufferGeometry, MeshBasicNodeMaterial>;
+  private readonly time = uniform(0);
+  private readonly amount = uniform(0);
+  private readonly haze = uniform(0);
+
+  constructor(sea: SeaSurface) {
+    const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending });
+    material.fog = false;
+    const beat = this.time.div(SEA_SPLASH_SECONDS).add(hash(instanceIndex).mul(31)).toVar();
+    const turn = beat.floor().mod(4096).toVar();
+    const age = varying(fract(beat));
+    const luck = (n: number) => hash(instanceIndex.add(turn.mul(n).toUint()));
+    const chance = varying(luck(131));
+    const away = varyingProperty('float', 'vSeaDropAway');
+    const light = varyingProperty('vec3', 'vSeaDropLight');
+    const corner = attribute<'vec3'>('position', 'vec3');
+    const right = cameraWorldMatrix.mul(vec4(1, 0, 0, 0)).xyz;
+    material.positionNode = Fn(() => {
+      const place = vec3(0, -10_000, 0).toVar();
+      away.assign(0);
+      light.assign(vec3(0));
+      If(luck(977).lessThan(this.amount), () => {
+        // A fixed place on the calm sea, so the crown stays behind when the boat sails on.
+        const off = vec2(luck(389), luck(613)).mul(SEA_REACH * 2).sub(night.boat.xz).mod(SEA_REACH * 2).sub(SEA_REACH).toVar();
+        const water = sea.placeAt(night.boat.xz.add(off) as unknown as Node<'vec2'>).xyz.toVar() as unknown as Vec3;
+        away.assign(water.distance(cameraPosition));
+        light.assign(airborneLight(water).mul(GLINT * 1.8).mul(smoothstep(SEA_REACH, SEA_REACH * 0.6, off.length())));
+        const size = luck(211).mul(0.09).add(0.07).max(away.mul(SMALLEST)).toVar();
+        place.assign(water.add(right.mul(corner.x.mul(size))).add(vec3(0, 1, 0).mul(corner.y.mul(size.mul(1.8)))));
+      });
+      return place;
+    })();
+    material.colorNode = light;
+    material.opacityNode = Fn(() => crown(age as unknown as Num, chance as unknown as Num).mul(0.8).mul(away.mul(this.haze).negate().exp()))();
+    floats(material, 0);
+    this.mesh = new Mesh(createStreak(SEA_SPOTS), material);
+    this.mesh.frustumCulled = false;
+    this.mesh.renderOrder = 3;
+  }
+
+  update(time: number, weather: Weather): void {
+    this.time.value = time % 5000;
+    this.haze.value = SIGHT / weather.visibility;
+    this.amount.value = Math.min(1, settings.num('rain.rings') * weather.rain * 0.8);
+    this.mesh.visible = this.amount.value > 0.02;
   }
 }
 

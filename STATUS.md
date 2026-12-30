@@ -9,7 +9,10 @@ The phases are in `BRIEF.md`. Each one ends with pictures and a short report.
 ## The thunderstorm opening and Michael's values (30 December 2026)
 
 - **Values:** 21 of Michael's slider values are built in (`design/michael-settings.json`), with the Neutral tone curve.
-- **Opening:** very heavy rain, eight strikes 1 to 5 km away (`OPENING_STRIKES` in `src/core/weather.ts`), crackling thunder that arrives by distance, drops on the camera. From 20 s the back edge passes; moon and lighthouse are clear at about 26 s, the reveal shot is at 33 s. Then a calm until the first squall at 2.3 minutes. Slider: "Thunderstorm at the start".
+- **Opening:** 40 s of very heavy rain, 17 strikes (`OPENING_STRIKES` in `src/core/weather.ts`), crackling thunder that arrives by distance, drops on the camera. Then the sky opens over 34 s: rain, then sight, then clouds, the sea last. The lighthouse shows from about 57 s, the reveal shot is at 67 s. A calm follows until the first squall at 2.6 minutes. Sliders: "Thunderstorm at the start" and "Sky opens slowly in". Start place and wave time: `OPENING_START` in `src/camera/opening.ts`; they belong to the shot times.
+- **Rain that lands:** `src/scene/rain.ts` has rain near you, rain round the boat, splashes on the deck and splashes on the sea. `src/ocean/water.ts` makes the rings and the rougher water.
+- **Loading screen:** the first picture comes up in parts (`src/loading/first-frame.jpg`). Take it again with `node tools/first-frame.mjs` when the opening or the look changes. An early key press plays rain made from noise.
+- **Mouse pointer:** a dim ring (in `index.html`) that hides when it lies still.
 - **New files:** `src/scene/lightning.ts`, `src/image/lens-drops.ts`. The near thunder is made by `tools/sounds.mjs`, so it needs no credit.
 - **Fixed:** in the wilder sea the water on deck could grow without end and push the boat under. It now stands at most 0.6 m above the rail.
 - **Slow computers:** the finished version draws fewer dots by itself when a frame takes longer than 20 ms.

@@ -1,5 +1,5 @@
 import { WebGPURenderer } from 'three/webgpu';
-import { watchMouse } from './camera/mouse';
+import { hideStillPointer, watchMouse } from './camera/mouse';
 import type { View } from './camera/rig';
 import type { Loader } from './loading/loader';
 import { PICTURE_FILES, readPictures } from './scene/boat-pictures';
@@ -51,12 +51,15 @@ async function open(loader: Loader): Promise<void> {
   settings.on('quality.renderScale', () => fit(renderer, world));
   settings.on('storm.minute', () => { world.weather.minute = settings.num('storm.minute'); });
   addEventListener('keydown', (event) => key(event, world));
+  hideStillPointer();
   watchMouse(renderer.domElement, world.rig);
   if (TOOLS || import.meta.env.MODE === 'check') Object.assign(window, { storm: { world, settings, perf, renderer, loader } });
 
   await loader.ready();
   void world.sound.start();
   world.restart();
+  // The loading screen shows this same first picture and melts away, so the scene itself must not come up from black.
+  world.darkness = 0;
   run(renderer, world, perf);
   await loader.fadeOut();
 }

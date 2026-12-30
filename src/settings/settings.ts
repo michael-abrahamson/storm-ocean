@@ -97,7 +97,8 @@ const storm: Setting[] = [
   num('storm.lightningDistance', 'Strike distance', 9, [1, 30, 0.5], 'km', 'Thunder arrives three seconds later for each kilometre. Guess.', { ...live, safe: [4, 20] }),
   num('storm.lightningPower', 'Lightning brightness', 1, [0, 4, 0.05], '×', 'Too bright makes the lighthouse look weak. Guess.', { ...live, safe: [0.2, 1.5] }),
   num('storm.seed', 'Gust pattern number', 1, [1, 9999, 1], '', 'The same number always gives the same gusts.', live),
-  num('storm.openingLength', 'Thunderstorm at the start', 20, [0, 60, 1], 's', 'The storm opens with thunder and heavy rain for this long, then the sky opens. Zero starts without it.', live),
+  num('storm.openingLength', 'Thunderstorm at the start', 40, [0, 120, 1], 's', 'The storm opens with thunder and heavy rain for this long. Zero starts without it.', live),
+  num('storm.clearingLength', 'Sky opens slowly in', 34, [2, 90, 1], 's', 'After the thunderstorm the rain gets thinner and the clouds break up over this many seconds.', live),
 ];
 
 const clouds: Setting[] = [

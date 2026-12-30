@@ -212,7 +212,14 @@
   { "pack": "hits", "from": 402.06, "seconds": 12, "hit": 0, "gain": 4.6494 },
   { "pack": "hits", "from": 414.31, "seconds": 12, "hit": 0, "gain": 3.8697 },
   { "pack": "hits", "from": 426.56, "seconds": 12, "hit": 0, "gain": 4.1585 },
-  { "pack": "hits", "from": 438.81, "seconds": 12, "hit": 0, "gain": 4.1369 }
+  { "pack": "hits", "from": 438.81, "seconds": 12, "hit": 0, "gain": 4.1369 },
+  { "pack": "hits", "from": 451.06, "seconds": 12, "hit": 0, "gain": 4.1447 },
+  { "pack": "hits", "from": 463.31, "seconds": 12, "hit": 0, "gain": 4.1145 },
+  { "pack": "hits", "from": 475.56, "seconds": 12, "hit": 0, "gain": 4.4922 },
+  { "pack": "hits", "from": 487.81, "seconds": 12, "hit": 0, "gain": 4.673 },
+  { "pack": "hits", "from": 500.06, "seconds": 12, "hit": 0, "gain": 4.281 },
+  { "pack": "hits", "from": 512.31, "seconds": 12, "hit": 0, "gain": 3.9779 },
+  { "pack": "hits", "from": 524.56, "seconds": 12, "hit": 0, "gain": 4.6824 }
  ],
  "drips": [
   { "pack": "boat", "from": 330.25, "seconds": 9, "hit": 0, "gain": 15.4355 }

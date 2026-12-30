@@ -1,4 +1,6 @@
 import './loader.css';
+import { EarlyRain } from './early-rain';
+import firstFrame from './first-frame.jpg';
 import { rainTile } from './rain';
 
 export type Needed = 'first' | 'near' | 'later';
@@ -63,15 +65,24 @@ const IGNORED_KEYS = /^(Tab|Shift|Control|Alt|AltGraph|Meta|CapsLock|F\d+)$/;
 const mb = (bytes: number): string => (bytes / 1e6).toFixed(1);
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
+/** The download fills this share of the picture. The rest comes with the preparing. */
+const DOWNLOAD_SHARE = 0.65;
+/** The first picture comes up in parts: from which share of the loading, to which, and how bright. */
+const PARTS: Record<string, readonly [number, number, number]> = { lamps: [-0.05, 0.1, 1], boat: [0.1, 0.5, 0.9], sea: [0.35, 0.75, 0.8], wide: [0.55, 0.9, 0.7], all: [0.75, 1, 0.7] };
+
+const TOUCH = matchMedia('(hover: none)').matches;
 const MARKUP = `
+<div class="load-picture" aria-hidden="true">${Object.keys(PARTS).map((name) => `<i data-part="${name}"></i>`).join('')}</div>
+<div class="load-shade" aria-hidden="true"></div>
 <div class="load-rain" aria-hidden="true"><i></i><i></i></div>
 <div class="load-words">
   <div class="load-status">
     <p class="load-big" data-now>Starting</p>
     <p class="load-small" data-detail>&nbsp;</p>
+    <p class="load-small load-hint">Silent for now. ${TOUCH ? 'Tap' : 'Press any key'} to hear the rain while you wait.</p>
     <div class="load-line" role="progressbar" aria-label="Loading" hidden><i></i></div>
   </div>
-  <button type="button" class="load-ask" hidden><span class="load-big">Press any key</span><span class="load-small">This also starts the sound</span></button>
+  <button type="button" class="load-ask" hidden><span class="load-big">${TOUCH ? 'Tap anywhere' : 'Press any key'}</span><span class="load-small" data-ask>This also starts the sound</span></button>
 </div>
 ${import.meta.env.DEV ? '' : '<a class="load-credits" href="./credits.html">Credits</a>'}
 <div class="load-fail" role="alert" hidden>
@@ -97,6 +108,13 @@ class OutOfTheDark implements Loader {
   private store: Cache | null = null;
   private startedAt = 0;
   private latest = '';
+  private shown = 0;
+  private readonly rain = new EarlyRain();
+  private readonly early = (event: Event): void => {
+    if (!isPress(event, this.root)) return;
+    this.rain.start();
+    this.root.classList.add('load-heard');
+  };
   private question: Promise<unknown> = Promise.resolve();
 
   constructor(parent: HTMLElement, options: LoaderOptions) {
@@ -105,7 +123,10 @@ class OutOfTheDark implements Loader {
     this.root.className = 'load';
     this.root.innerHTML = MARKUP;
     for (const layer of this.root.querySelectorAll<HTMLElement>('.load-rain i')) layer.style.backgroundImage = rainTile();
+    for (const part of this.root.querySelectorAll<HTMLElement>('.load-picture i')) part.style.backgroundImage = `url("${firstFrame}")`;
     parent.append(this.root);
+    window.addEventListener('keydown', this.early, true);
+    this.root.addEventListener('click', this.early);
   }
 
   add(item: LoadItem): void {
@@ -133,6 +154,7 @@ class OutOfTheDark implements Loader {
 
   stage(text: string, done: number, total: number): void {
     this.say(text, total > 0 ? `${done} of ${total}` : `${done} done. The total is not known.`, total > 0 ? done / total : null);
+    if (total > 0) this.reveal(DOWNLOAD_SHARE + (1 - DOWNLOAD_SHARE) * (done / total));
   }
 
   ready(): Promise<void> {
@@ -140,16 +162,19 @@ class OutOfTheDark implements Loader {
     const ask = this.part<HTMLButtonElement>('.load-ask');
     this.part('.load-status').hidden = true;
     ask.hidden = false;
+    this.reveal(1);
+    window.removeEventListener('keydown', this.early, true);
+    this.root.removeEventListener('click', this.early);
+    if (this.rain.playing) this.part('[data-ask]').textContent = 'The rest of the storm is waiting';
     ask.focus({ preventScroll: true });
     return new Promise((resolve) => {
-      const inFail = (e: Event): boolean => e.target instanceof Element && e.target.closest('.load-fail, .load-credits') !== null;
       const press = (e: Event): void => {
-        if (inFail(e)) return;
-        if (e instanceof KeyboardEvent && (e.repeat || e.ctrlKey || e.altKey || e.metaKey || IGNORED_KEYS.test(e.key))) return;
+        if (!isPress(e, this.root)) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         window.removeEventListener('keydown', press, true);
         this.root.removeEventListener('click', press);
+        this.rain.stop();
         resolve();
       };
       window.addEventListener('keydown', press, true);
@@ -161,10 +186,13 @@ class OutOfTheDark implements Loader {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.part('.load-words').hidden = true;
     this.part('.load-rain').hidden = true;
+    this.part('.load-shade').hidden = true;
     this.root.querySelector('.load-credits')?.remove();
-    const fade = this.root.animate({ backgroundColor: ['#000', '#0000'] }, { duration: calm ? 600 : 2600, easing: 'ease-in-out', fill: 'forwards' });
+    // The moving scene lies right behind its own first picture, so one melts into the other.
+    const fade = this.root.animate({ opacity: [1, 0] }, { duration: calm ? 600 : 2600, easing: 'ease-in-out', fill: 'forwards' });
     await fade.finished;
     // The box stays, empty and see-through, in case a quiet file fails later.
+    this.part('.load-picture').remove();
     this.root.classList.add('load-gone');
     fade.cancel();
   }
@@ -254,6 +282,16 @@ class OutOfTheDark implements Loader {
 
   // Screen
 
+  /** Brings up as much of the first picture as belongs to this share of the loading. It never goes back. */
+  private reveal(share: number): void {
+    if (share < this.shown) return;
+    this.shown = share;
+    for (const [name, [from, to, most]] of Object.entries(PARTS)) {
+      const t = Math.min(1, Math.max(0, (share - from) / (to - from)));
+      this.part(`[data-part="${name}"]`).style.opacity = String(most * t * t * (3 - 2 * t));
+    }
+  }
+
   private showDownload(): void {
     const list = [...this.progress.values()];
     if (list.every((p) => p.done)) return;
@@ -262,6 +300,7 @@ class OutOfTheDark implements Loader {
     const total = list.reduce((sum, p) => sum + (p.total ?? 0), 0);
     const files = `${list.filter((p) => p.done).length} of ${list.length} files`;
     const size = known ? `${mb(got)} of ${mb(total)} MB` : `${mb(got)} MB so far, full size not known`;
+    if (known && total > 0) this.reveal((DOWNLOAD_SHARE * got) / total);
     this.say(this.latest ? `Downloading ${this.latest}` : 'Opening stored files', `${size}. ${files}.`, known && total > 0 ? got / total : null);
   }
 
@@ -308,6 +347,13 @@ class OutOfTheDark implements Loader {
     if (!found) throw new Error(`Loading screen has no ${selector}`);
     return found;
   }
+}
+
+/** A key or click that means "go on", so not a shortcut, a link or an answer about a missing file. */
+function isPress(event: Event, root: HTMLElement): boolean {
+  if (event.target instanceof Element && event.target.closest('.load-fail, .load-credits')) return false;
+  if (event instanceof KeyboardEvent) return !(event.repeat || event.ctrlKey || event.altKey || event.metaKey || IGNORED_KEYS.test(event.key));
+  return !root.classList.contains('load-gone');
 }
 
 function newWaiting(): Waiting {

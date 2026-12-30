@@ -2,6 +2,7 @@ import { Group, GPUTimer, type Material, Mesh, type Object3D, Quaternion, Scene,
 import { BoatBody } from './boat/body';
 import { holdCourse } from './boat/autopilot';
 import { Controls } from './boat/controls';
+import { OPENING_START } from './camera/opening';
 import { CameraRig, type View } from './camera/rig';
 import { Clock } from './core/clock';
 import { EventBus, type StormEvents } from './core/events';
@@ -32,7 +33,7 @@ import { Mirror } from './scene/mirror';
 import { firstGeometry, type Models } from './scene/models';
 import { mist, useMist } from './scene/mist';
 import { night } from './scene/night';
-import { DeckSplashes, Rain } from './scene/rain';
+import { DeckSplashes, Rain, SeaSplashes } from './scene/rain';
 import { DeckWaterView } from './scene/deck-water-view';
 import { moveGusts } from './scene/gust-map';
 import { HullSpray } from './scene/hull-spray';
@@ -46,7 +47,6 @@ import { type Hearing, Sound } from './sound/sound';
 import type { PerfData } from './tools/perf-types';
 
 /** The sea clock starts here, because the biggest wave of the first minute then arrives with the reveal. */
-export const OPENING_SEA_TIME = 788;
 /** Pull of the engine in the opening, against the wind of the thunderstorm. 1 is full throttle at engine power 1. */
 const OPENING_THROTTLE = 1.65;
 const OPENING_SPEED = 4;
@@ -98,7 +98,9 @@ export class World {
   private readonly crests: CrestSpray;
   private readonly clouds: Clouds;
   private readonly rain: Rain;
+  private readonly boatRain: Rain;
   private readonly splashes: DeckSplashes;
+  private readonly seaSplashes: SeaSplashes;
   private readonly lightning = new Lightning();
   private strikes = 0;
   private readonly smoke = new Smoke();
@@ -123,7 +125,8 @@ export class World {
     this.waves = new Waves(renderer);
     this.clouds = new Clouds(renderer);
     useMist(this.waves.maps);
-    this.rain = new Rain(this.waves.maps);
+    this.rain = new Rain(this.waves.maps, 'you');
+    this.boatRain = new Rain(this.waves.maps, 'boat');
     this.sea = new SeaSurface(this.waves.maps);
     this.body = new BoatBody(this.waves, this.weather, this.events);
     this.rig = new CameraRig(this.waves, this.weather);
@@ -140,6 +143,7 @@ export class World {
     this.lighting = new Lighting(this.scene);
     dress(models.boat, { solid: boatPaint(pictures, this.lighting.sun), glass: boatGlass(), lamps: boatLights(pictures) });
     this.splashes = new DeckSplashes(models.boat[1]);
+    this.seaSplashes = new SeaSplashes(this.sea);
     const depth = boatDepth();
     for (const level of models.boat) {
       const solidPart = level.children.find((child) => child.name === 'solid');
@@ -172,7 +176,7 @@ export class World {
 
     this.air.add(createBeams(maps));
     this.scene.add(this.sea.mesh, this.land.group, this.tower.group, this.rock.group, this.foot.group, this.boat, this.birds.group, this.lighting.group);
-    this.drops.add(this.lightning.group, this.rain.mesh, this.splashes.mesh, this.spray.mesh, this.crests.mesh, this.smoke.mesh);
+    this.drops.add(this.lightning.group, this.rain.mesh, this.boatRain.mesh, this.splashes.mesh, this.seaSplashes.mesh, this.spray.mesh, this.crests.mesh, this.smoke.mesh);
     this.drops.fogNode = this.scene.fogNode;
     this.events.on('slam', (e) => this.onSlam(e));
     this.events.on('hit', (e) => this.rig.knock(clamp(e.speed / 4, 0.2, 1)));
@@ -218,9 +222,9 @@ export class World {
   /** Back to the first second of the opening. */
   restart(): void {
     this.lostFor = -1;
-    this.clock.reset(OPENING_SEA_TIME);
-    this.weather.x = map.common.boat.start[0];
-    this.weather.z = -map.common.boat.start[1];
+    this.clock.reset(OPENING_START.sea);
+    this.weather.x = OPENING_START.x;
+    this.weather.z = OPENING_START.z;
     this.weather.reset();
     this.strikes = this.weather.strikes;
     this.weather.update(this.clock.time, 0);
@@ -230,7 +234,7 @@ export class World {
     cameraCut.now = true;
     this.body.helm.throttle = openingThrottle();
     this.body.helm.rudder = 0;
-    this.body.place(map.common.boat.start[0], -map.common.boat.start[1], 268 * RAD, this.clock.time, OPENING_SPEED);
+    this.body.place(OPENING_START.x, OPENING_START.z, 268 * RAD, this.clock.time, OPENING_SPEED);
     this.controls.touched = false;
     this.smoke.clear();
     this.soaked = 0;
@@ -283,9 +287,11 @@ export class World {
     this.hullSpray.update(body, time, delta, this.spray);
     this.deckWater.update(time);
     this.rain.update(weather, delta);
+    this.boatRain.update(weather, delta);
     this.boat.updateMatrixWorld(true);
     this.lighting.update(weather, this.boat.matrixWorld, this.tower);
     this.splashes.update(time, weather, this.boat.matrixWorld);
+    this.seaSplashes.update(time, weather);
     this.lightning.update(weather);
     this.picture.wetLens(rig.view === WHEELHOUSE ? 0 : weather.thunderstorm * settings.num('camera.lensDrops'), delta);
     this.clouds.update(time, delta, weather, eye);
@@ -324,8 +330,8 @@ export class World {
     data.gpuMs = this.gpuMs < 0 ? -1 : this.gpuMs + Math.max(0, this.waves.maps.gpuMs);
     data.drawCalls = info.render.drawCalls;
     data.triangles = info.render.triangles;
-    data.particles = this.spray.live + this.rain.drops;
-    data.particlesMax = settings.num('quality.sprayMax') + this.rain.capacity;
+    data.particles = this.spray.live + this.rain.drops + this.boatRain.drops;
+    data.particlesMax = settings.num('quality.sprayMax') + this.rain.capacity + this.boatRain.capacity;
     data.pooled = this.sea.tilesUsed + this.birds.shown + this.sound.playing;
     data.pooledMax = this.sea.tilesMax + this.birds.capacity + this.sound.capacity;
     data.lodBoat = this.boatLod.level;

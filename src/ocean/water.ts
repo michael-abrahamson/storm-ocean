@@ -24,7 +24,7 @@ const SCATTER = 0.00032;
 /** Slider colour that leaves the water as it is. */
 const BODY = new Color('#071412');
 const RIPPLES_TO = 45;
-const RINGS_TO = 16;
+const RINGS_TO = 60;
 /** Glitter changes from frame to frame, so the smoothed picture may remember only a few frames of it. */
 const GLITTERS = 0.1;
 /** The sea stops this far inside the outer plates, metres, so no gap shows. */
@@ -159,10 +159,11 @@ export class Water {
         const far = from.length().max(0.001);
         const ring = far.sub(age.mul(0.3));
         const wave = sin(ring.mul(70)).mul(ring.mul(ring).mul(-900).exp()).mul(age.oneMinus());
-        slope.addAssign(from.div(far).mul(wave).mul(0.9).mul(u.rings.min(1)).mul(turn.lessThan(u.rings).select(1, 0)).mul(smoothstep(RINGS_TO, 4, away)));
+        slope.addAssign(from.div(far).mul(wave).mul(0.9).mul(u.rings.min(1)).mul(turn.lessThan(u.rings).select(1, 0)).mul(smoothstep(RINGS_TO, RINGS_TO * 0.4, away)));
       }
     });
-    return { slope: slope as unknown as Node<'vec2'>, gust: gust.mul(0.035) as unknown as Num };
+    // Heavy rain beats the water rough and dull, also where the rings are too small to see.
+    return { slope: slope as unknown as Node<'vec2'>, gust: gust.mul(0.035).add(u.rings.min(1).mul(0.012)) as unknown as Num };
   }
 
   private nightColour(place: Vec3, away: Num, toEye: Vec3, normal: Vec3, fold: Num, unseen: Num, mirrored: Node<'vec4'>): Vec3 {

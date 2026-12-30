@@ -6,6 +6,7 @@ import { CameraRig } from '/src/camera/rig.ts';
 import { EventBus } from '/src/core/events.ts';
 import { RAD } from '/src/core/math.ts';
 import { Weather } from '/src/core/weather.ts';
+import { OPENING_START } from '/src/camera/opening.ts';
 import { BoatSea } from '/src/ocean/boat-sea.ts';
 import { ShoreWaves } from '/src/ocean/shore.ts';
 import { createSpectrum } from '/src/ocean/spectrum.ts';
@@ -24,7 +25,7 @@ const num = (id) => settings.num(id);
 const files = new Map(await Promise.all(SOUND_FILES.map(async ({ id, url }) => [id, await (await fetch(url)).arrayBuffer()])));
 
 /** `view` as in the game. `views` changes it on the way: [[second, view]]. `at` puts the boat somewhere else: [x, north, bearing]. */
-async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null, values = {}, only = null, lightning = -1, sea: seaTime = 788 } = {}) {
+async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null, values = {}, only = null, lightning = -1, sea: seaTime = view === 'opening' ? OPENING_START.sea : 788 } = {}) {
   for (const [id, value] of Object.entries(values)) settings.set(id, value);
   const sea = new BoatSea();
   const shore = new ShoreWaves();
@@ -62,8 +63,8 @@ async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null
   events.on('hit', (e) => seen.push({ t: context.currentTime, what: 'hit', size: e.speed }));
 
   let time = seaTime;
-  weather.x = at ? at[0] : map.common.boat.start[0];
-  weather.z = at ? -at[1] : -map.common.boat.start[1];
+  weather.x = at ? at[0] : view === 'opening' ? OPENING_START.x : map.common.boat.start[0];
+  weather.z = at ? -at[1] : view === 'opening' ? OPENING_START.z : -map.common.boat.start[1];
   weather.minute = minute;
   settings.set('storm.minute', minute);
   weather.reset();

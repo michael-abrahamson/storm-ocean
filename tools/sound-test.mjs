@@ -10,9 +10,9 @@ const REPORT = `await bench.send(name, r); return JSON.stringify({ ...r, sides: 
 /** The approved clip was made for this sea. A wilder one is louder, as it should be. */
 const APPROVED = `{ 'sea.waveHeight': 12, 'sea.wavePeriod': 13, 'sea.swellHeight': 4, 'sea.peakFactor': 4, 'sea.waveSpeed': 1, 'sea.seed': 1, 'foam.amount': 1, 'foam.sprayAmount': 1, 'foam.sprayWind': 0.8, 'foam.bowSpray': 1, 'rain.visibility': 1500, 'storm.squallRise': 20, 'rain.amount': 0.5, 'boat.enginePower': 1, 'camera.distance': 26, 'camera.height': 9 }`;
 const PARTS = {
-  outside: `const name = 'game-outside'; const r = await bench.sail({ seconds: 120, minute: 3.4, view: 0, values: ${APPROVED} });`,
+  outside: `const name = 'game-outside'; const r = await bench.sail({ seconds: 120, minute: 3.66, view: 0, values: ${APPROVED} });`,
   places: `const name = 'game-places'; const r = await bench.sail({ seconds: 60, minute: 6.6, view: 0, views: [[20, 2], [40, 6]], lightning: 6 });`,
-  opening: `const name = 'game-opening'; const r = await bench.sail({ seconds: 40, view: 'opening' });`,
+  opening: `const name = 'game-opening'; const r = await bench.sail({ seconds: 90, view: 'opening' });`,
   crowd: `const name = 'game-crowd'; const r = await bench.sail({ seconds: 25, minute: 6.8, view: 0, values: { 'sound.voices': 10, 'storm.windSpeed': 45, 'sea.waveHeight': 18 } });`,
 };
 const lines = [];
@@ -66,14 +66,19 @@ const judge = {
   opening(r) {
     const strikes = r.seen.filter((s) => s.what === 'strike');
     const cracks = r.log.filter((l) => l.clip === 'nearThunder').toSorted((a, b) => a.when - b.when);
-    check('the opening has its strikes', strikes.length === 8 && cracks.length >= 7, `${strikes.length} strikes, ${cracks.length} crackle`);
+    check('the opening has its strikes', strikes.length === 17 && cracks.length >= 14, `${strikes.length} strikes, ${cracks.length} crackle`);
     const late = cracks.map((l) => Math.min(...strikes.map((s) => Math.abs(l.when - s.t - s.far / 340))));
     check('thunder waits for its distance', Math.max(...late) < 0.08, `at most ${(Math.max(...late) * 1000).toFixed(0)} ms off, first heard after ${cracks[0].when.toFixed(1)} s, then at ${cracks.slice(1).map((l) => l.when.toFixed(0)).join(', ')} s`);
     const part = (a, b) => power(r.windows.slice(Math.round(a * 10), Math.round(b * 10)));
     const first = part(cracks[0].when, cracks[0].when + 1.5);
     check('thunder stands out from the storm', first - part(cracks[0].when - 1.5, cracks[0].when - 0.2) > 4, `${(first - part(cracks[0].when - 1.5, cracks[0].when - 0.2)).toFixed(1)} dB over what came before`);
-    const calm = part(20, 40) - part(4, 20);
-    check('it calms down', calm < -2, `${calm.toFixed(1)} dB after 20 s`);
+    const calm = part(76, 90) - part(4, 40);
+    check('it calms down', calm < -2, `${calm.toFixed(1)} dB after the sky has opened`);
+    // The background without the thunder and the hits. It must sink bit by bit, not in one drop.
+    const under = (a, b) => r.windows.slice(a * 10, b * 10).toSorted((x, y) => x - y)[Math.floor((b - a) * 3)];
+    const steps = [[30, 40], [40, 50], [50, 60], [60, 70], [70, 80]].map(([a, b]) => under(a, b));
+    const drop = Math.max(...steps.slice(1).map((v, i) => steps[i] - v));
+    check('it calms down slowly', drop < 6, `the background goes ${steps.map((v) => v.toFixed(0)).join(', ')} dB in steps of ten seconds`);
   },
   crowd(r) {
     const most = Math.max(...r.track.map((t) => t[5]));

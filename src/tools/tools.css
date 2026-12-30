@@ -1,4 +1,4 @@
-.so-box, .so-opener { position: fixed; z-index: 40; top: 12px; background: #0d1112eb; color: #e9edeb; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color-scheme: dark; border: 1px solid #323b3d; border-radius: 4px; }
+.so-box, .so-opener { position: fixed; z-index: 40; top: 12px; background: #0d1112eb; color: #e9edeb; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color-scheme: dark; border: 1px solid #323b3d; border-radius: 4px; cursor: default; }
 .so-box *, .so-opener { box-sizing: border-box; margin: 0; }
 .so-box { box-sizing: border-box; }
 .so-box[hidden], .so-opener[hidden], .so-box [hidden] { display: none; }

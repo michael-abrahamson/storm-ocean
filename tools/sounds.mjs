@@ -272,7 +272,7 @@ function nearThunder(seed, away, top) {
   svf(wet, 24, 0.7, 'hp', wet);
   return fade(level(soften(wet, 3), -14), 0.004, 4);
 }
-for (const [seed, away, top] of [[301, 2200, 3400], [302, 2600, 2600], [303, 3000, 2200], [304, 2300, 3000], [305, 3400, 1800], [306, 1500, 4600], [307, 2500, 2800]]) put('hits', 'nearThunder', nearThunder(seed, away, top));
+for (const [seed, away, top] of [[301, 2200, 3400], [302, 2600, 2600], [303, 3000, 2200], [304, 2300, 3000], [305, 3400, 1800], [306, 1500, 4600], [307, 2500, 2800], [308, 1300, 4800], [309, 3200, 2000], [310, 2100, 3200], [311, 1700, 4200], [312, 2800, 2400], [313, 1900, 3600], [314, 3600, 1700]]) put('hits', 'nearThunder', nearThunder(seed, away, top));
 {
   // Drips that fall off the rigging after a big wave.
   const r = rng(105);

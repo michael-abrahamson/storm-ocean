@@ -159,7 +159,7 @@ Target: 60 pictures a second at about 1920 x 1080 drawn dots, so 16.6 ms on the 
 
 ## Values you can tune
 
-The panel holds 234 values in 15 groups. Each has a name, a plain explanation, a range and a start value. The list is `src/settings/settings.ts`. Many start values are guesses and say so.
+The panel holds 235 values in 15 groups. Each has a name, a plain explanation, a range and a start value. The list is `src/settings/settings.ts`. Many start values are guesses and say so.
 
 ## Techniques
 
@@ -326,3 +326,7 @@ The panel holds 234 values in 15 groups. Each has a name, a plain explanation, a
 - **30 December 2026, lightning you can see.** The storm of the opening has eight strikes, 1 to 5 km away: two behind you and six in view, with a real channel between cloud and sea. Thunder comes later by distance, and near strikes crackle. The one far strike later in the storm stays.
 - **30 December 2026, drops on the camera.** Only in the thunderstorm of the opening. This is the one exception to "no lens effects". They dry in the seconds after the rain stops.
 - **30 December 2026, a calm after the opening.** Wind and storm waves ease for about a minute and a half after the sky opens. The first squall comes at 2.3 minutes, not 1.6.
+- **30 December 2026, longer thunderstorm, slow clearing.** Michael asked for "a smoother transition from the very stormy to it being calm", and to extend the first 20 seconds. The thunderstorm now lasts 40 seconds with 17 strikes and three more camera shots. Then the sky opens over 34 seconds: the rain gets thinner, you see farther, the clouds break up, and the sea calms down last. The reveal comes at 67 seconds, not 33. The first squall comes at 2.6 minutes and the second at 4.3.
+- **30 December 2026, rain that lands.** Michael asked to see the rain hit the water and the boat near her, and affect the water a bit. Rain now also falls all round the boat, not only near the camera. Drops splash on the deck and on the sea around her, make rings, and roughen the water.
+- **30 December 2026, loading screen as agreed.** The real first picture now comes up in parts while it loads, an early key press turns on soft rain, and the picture melts into the moving scene. The letters use a font of the computer, because Barlow is not downloaded.
+- **30 December 2026, mouse pointer.** Michael found that the white mouse pointer stands out too much. It is now a small dim ring that hides when it lies still for about two seconds.
