@@ -78,6 +78,9 @@ async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null
   const turn = new Quaternion();
   const ahead = new Vector3();
   const hearing = { time, delta: 0, silent: false, place: 0, eye: rig.camera.position, ahead: new Vector3(), up: new Vector3(), right: new Vector3(), boat, turn, weather, body, thrown: 0, gulls: 2 };
+  let { strikes } = weather;
+  // The same pull as in the opening of the scene.
+  const pull = Math.min(1, 1.65 / num('boat.enginePower'));
   const STEPS = 4;
   const delta = STEPS / 120;
   const frame = () => {
@@ -86,7 +89,7 @@ async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null
     weather.update(time, delta);
     heights();
     for (let i = 0; i < STEPS; i++) {
-      holdCourse(body, course ?? (rig.view === 'opening' ? rig.frame.course : 268 * RAD), 0.9, 1 / 120);
+      holdCourse(body, course ?? (rig.view === 'opening' ? rig.frame.course : 268 * RAD), rig.view === 'opening' ? pull : 0.9, 1 / 120);
       time += 1 / 120;
       body.update(time, 1 / 120);
     }
@@ -100,6 +103,12 @@ async function sail({ seconds = 120, minute = 0, view = 0, views = [], at = null
     rig.camera.updateMatrixWorld(true);
     surf.update(time, delta, rig.camera.position, weather);
     spray.update(body, time, delta, stub);
+    if (weather.strikes !== strikes) {
+      strikes = weather.strikes;
+      const { x, z, distance } = weather.strike;
+      seen.push({ t, what: 'strike', size: distance, far: Math.hypot(x - rig.camera.position.x, weather.strike.y - rig.camera.position.y, z - rig.camera.position.z) });
+      events.emit('lightning', weather.strike);
+    }
     if (lightning >= 0 && t >= lightning && t < lightning + delta) events.emit('lightning', { x: weather.x - 7600, y: 1700, z: weather.z + 4800, distance: 9000 });
     const { matrixWorld } = rig.camera;
     hearing.time = time;

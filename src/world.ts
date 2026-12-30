@@ -6,7 +6,7 @@ import { CameraRig, type View } from './camera/rig';
 import { Clock } from './core/clock';
 import { EventBus, type StormEvents } from './core/events';
 import { cameraCut, isMesh, LodObject } from './core/lod';
-import { clamp, RAD, smoothstep } from './core/math';
+import { clamp, RAD } from './core/math';
 import { TOOLS } from './core/release';
 import { SIGHT, Weather } from './core/weather';
 import { Picture } from './image/picture';
@@ -27,6 +27,7 @@ import { CliffFoot } from './scene/foot';
 import { Land } from './scene/land';
 import { land, landPaint, lanternLight, lensGlow, towerGlass, towerPaint } from './scene/land-paint';
 import { Lighting } from './scene/lighting';
+import { Lightning } from './scene/lightning';
 import { Mirror } from './scene/mirror';
 import { firstGeometry, type Models } from './scene/models';
 import { mist, useMist } from './scene/mist';
@@ -46,13 +47,20 @@ import type { PerfData } from './tools/perf-types';
 
 /** The sea clock starts here, because the biggest wave of the first minute then arrives with the reveal. */
 export const OPENING_SEA_TIME = 788;
-const OPENING_THROTTLE = 0.9;
+/** Pull of the engine in the opening, against the wind of the thunderstorm. 1 is full throttle at engine power 1. */
+const OPENING_THROTTLE = 1.65;
 const OPENING_SPEED = 4;
+/** The big wave of the opening waits for no one, so a stronger engine must not bring the boat there sooner. */
+const openingThrottle = () => Math.min(1, OPENING_THROTTLE / Math.max(0.1, settings.num('boat.enginePower')));
+/** Light that falling rain and mist take from a strike. */
+const FLASH_IN_THE_RAIN = 0.05;
 const CURRENT_SECONDS = 20;
 const AFTER_LOSS_SECONDS = 4;
 const WAKE_ASTERN = 15;
 /** Views 0 to 6. */
 const VIEWS = 7;
+/** Inside the wheelhouse the camera stays dry. */
+const WHEELHOUSE = 6;
 
 /** The whole scene. Owns every part and the order they run in each frame. */
 export class World {
@@ -91,6 +99,7 @@ export class World {
   private readonly clouds: Clouds;
   private readonly rain: Rain;
   private readonly splashes: DeckSplashes;
+  private readonly lightning = new Lightning();
   private strikes = 0;
   private readonly smoke = new Smoke();
   private readonly birds: Birds;
@@ -163,7 +172,7 @@ export class World {
 
     this.air.add(createBeams(maps));
     this.scene.add(this.sea.mesh, this.land.group, this.tower.group, this.rock.group, this.foot.group, this.boat, this.birds.group, this.lighting.group);
-    this.drops.add(this.rain.mesh, this.splashes.mesh, this.spray.mesh, this.crests.mesh, this.smoke.mesh);
+    this.drops.add(this.lightning.group, this.rain.mesh, this.splashes.mesh, this.spray.mesh, this.crests.mesh, this.smoke.mesh);
     this.drops.fogNode = this.scene.fogNode;
     this.events.on('slam', (e) => this.onSlam(e));
     this.events.on('hit', (e) => this.rig.knock(clamp(e.speed / 4, 0.2, 1)));
@@ -219,7 +228,7 @@ export class World {
     this.surf.reset();
     this.rig.startOpening();
     cameraCut.now = true;
-    this.body.helm.throttle = OPENING_THROTTLE;
+    this.body.helm.throttle = openingThrottle();
     this.body.helm.rudder = 0;
     this.body.place(map.common.boat.start[0], -map.common.boat.start[1], 268 * RAD, this.clock.time, OPENING_SPEED);
     this.controls.touched = false;
@@ -237,7 +246,6 @@ export class World {
   frame(realSeconds: number): void {
     const { clock, weather, body, rig } = this;
     const frozen = settings.bool('quality.freeze');
-    weather.openingShower = rig.view === 'opening' ? 1 - smoothstep(16, 28, rig.openingTime) : 0;
     // The current sets in slowly once you have the wheel.
     this.waves.currentShare = rig.view === 'opening' ? 0 : Math.min(1, this.waves.currentShare + realSeconds / CURRENT_SECONDS);
     weather.x = body.position.x;
@@ -278,6 +286,8 @@ export class World {
     this.boat.updateMatrixWorld(true);
     this.lighting.update(weather, this.boat.matrixWorld, this.tower);
     this.splashes.update(time, weather, this.boat.matrixWorld);
+    this.lightning.update(weather);
+    this.picture.wetLens(rig.view === WHEELHOUSE ? 0 : weather.thunderstorm * settings.num('camera.lensDrops'), delta);
     this.clouds.update(time, delta, weather, eye);
     if (weather.strikes !== this.strikes) {
       this.strikes = weather.strikes;
@@ -334,7 +344,7 @@ export class World {
   private readonly step = (time: number): void => {
     const start = performance.now();
     const dt = 1 / 120;
-    if (this.rig.view === 'opening') holdCourse(this.body, this.rig.frame.course, OPENING_THROTTLE, dt);
+    if (this.rig.view === 'opening') holdCourse(this.body, this.rig.frame.course, openingThrottle(), dt);
     else this.controls.steer(dt);
     this.body.update(time, dt);
     this.physicsMs += performance.now() - start;
@@ -385,22 +395,22 @@ export class World {
     lanternLight.value = settings.num('lighthouse.lanternLight') * 5;
   }
 
-  /** Mist, the shower of the opening, and the squall that comes over the sea. */
+  /** Mist, and the squall that comes over the sea. */
   private moveMist(delta: number): void {
     const { weather } = this;
     // Daylight is for judging shapes, so the air is four times clearer.
     const clear = settings.bool('image.greyDaylight') ? 0.25 : 1;
-    const { squall, openingShower } = weather;
+    const { squall } = weather;
     mist.thick.value = (SIGHT / weather.clearVisibility) * clear;
     mist.top.value = settings.num('rain.mistHeight');
     mist.patches.value = settings.num('rain.mistPatches');
     mist.moved.value.x = (mist.moved.value.x + weather.windX * weather.meanWind * 0.6 * delta) % 1e6;
     mist.moved.value.y = (mist.moved.value.y + weather.windZ * weather.meanWind * 0.6 * delta) % 1e6;
-    mist.shower.value = openingShower > 0 ? Math.max(0, SIGHT / weather.visibility - mist.thick.value) : 0;
     mist.squall.value.set(weather.runX, weather.runZ, squall.front, squall.length);
     mist.side.value = squall.side;
-    mist.rain.value = (SIGHT / settings.num('rain.squallVisibility')) * squall.power * squall.size * clear;
+    mist.rain.value = (SIGHT / settings.num('rain.squallVisibility')) * squall.power * squall.size * squall.thick * clear;
     night.moonRain.value = this.moonInRain();
+    mist.strike.value.set(weather.strike.x, weather.strike.y * 0.4, weather.strike.z, weather.flash * FLASH_IN_THE_RAIN * (2600 / Math.max(1500, weather.strike.distance)));
     mist.curtain.value = settings.num('rain.curtain');
     mist.cloudBase.value = settings.num('clouds.base');
     mist.surf.value = clamp(weather.waveHeight / 10, 0, 1.5);

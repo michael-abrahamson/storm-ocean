@@ -82,7 +82,7 @@ export class Lighting {
     if (day) night.sky.value.setScalar(DAY_SKY);
     else night.sky.value.set(0.97, 1.04, 1.09).multiplyScalar(SKY_STRENGTH * skyLight);
     // Lightning lights the sea and the boat a little, from the whole sky.
-    night.sky.value.addScalar(day ? 0 : weather.flash * FLASH_ON_THE_SEA);
+    night.sky.value.addScalar(day ? 0 : weather.flash * FLASH_ON_THE_SEA * Math.max(1, 2600 / Math.max(1000, weather.strike.distance)));
     sky.flash.value = day ? 0 : weather.flash;
     night.cloudShade.value = settings.num('clouds.shadow');
     night.shadowDark.value = settings.num('moon.shadowDark');

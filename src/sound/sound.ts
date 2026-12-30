@@ -14,12 +14,14 @@ import { Crests } from './crests';
 import type { LiveMessage, LiveState } from './live.worklet';
 import liveCode from './live.worklet.ts?worker&url';
 import { type Ears, loudness, Mixer } from './mixer';
-import { BEDS, CREAKS, CREST, DECK_EAR, type Drive, GULL, type Layer, LIVE, ROCK, SLAM, SLAP, SURF, THUNDER, type Way } from './recipe';
+import { BEDS, CREAKS, CREST, DECK_EAR, type Drive, GULL, type Layer, LIVE, NEAR_THUNDER, ROCK, SLAM, SLAP, SURF, THUNDER, type Way } from './recipe';
 import { Speaker } from './speaker';
 import { Voices } from './voices';
 
 /** The wind of the approved clips, m/s. */
 const STORM_WIND = 26;
+/** Thunder from closer than this crackles, metres. */
+const NEAR = 6000;
 const FULL_SLAM = 0.16;
 /** The bow is heard when it starts to throw this much water, and rests this long after it. */
 const THROWS = 0.22;
@@ -95,7 +97,7 @@ export class Sound {
     events.on('slam', (e) => this.slam(e));
     events.on('hit', (e) => this.rock(e));
     events.on('surf', (e) => this.surf(e));
-    events.on('lightning', (e) => this.hits(THUNDER, this.spot.set(e.x, e.y, e.z), false, 1));
+    events.on('lightning', (e) => this.hits(e.distance < NEAR ? NEAR_THUNDER : THUNDER, this.spot.set(e.x, e.y, e.z), false, 1));
   }
 
   /** `file` may answer later: sounds that have not arrived yet are left out until then. */

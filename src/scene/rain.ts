@@ -2,6 +2,7 @@ import { attribute, cameraPosition, cameraWorldMatrix, cross, float, Fn, fract, 
 import { AdditiveBlending, DoubleSide, type Group, InstancedBufferAttribute, type InstancedBufferGeometry, Matrix4, Mesh, MeshBasicNodeMaterial, type Node, Vector3 } from 'three/webgpu';
 import { floats } from '../image/depth';
 import { isMesh } from '../core/lod';
+import { mix } from '../core/math';
 import { createRng } from '../core/rng';
 import type { Weather } from '../core/weather';
 import type { SeaMaps } from '../ocean/sea-maps';
@@ -16,6 +17,8 @@ const BOX = 34;
 const CARRIED = 0.85;
 /** The usual drop, millimetres. */
 const DROP = 2;
+/** Share of the drops a squall uses. Only the thunderstorm of the opening uses them all. */
+const USUAL_SHARE = 1 / 3;
 /** Metres from one sheet of rain to the next. */
 const SHEETS = 34;
 /** Solid parts that keep rain out, in the boat's own space: middle and half size of the hull and the wheelhouse. */
@@ -79,9 +82,9 @@ export class Rain {
     const swept = this.swept.value;
     swept.x = (swept.x + motion.x * 0.8 * delta) % 100_000;
     swept.z = (swept.z + motion.z * 0.8 * delta) % 100_000;
-    this.mesh.geometry.instanceCount = Math.max(1, Math.round(this.most * Math.min(1, weather.rain)));
+    this.mesh.geometry.instanceCount = Math.max(1, Math.round(this.most * Math.min(1, weather.rain) * mix(USUAL_SHARE, 1, weather.thunderstorm)));
     this.mesh.visible = weather.rain > 0.004;
-    this.strength.value = 0.2 + 0.2 * weather.rain;
+    this.strength.value = 0.2 + 0.2 * weather.rain + 0.35 * weather.thunderstorm;
     this.shutter.value = settings.num('rain.streak');
     this.wide.value = 0.0007 * settings.num('rain.dropSize');
     this.sheets.value = Math.min(1, weather.meanWind / 26);

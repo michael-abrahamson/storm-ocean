@@ -230,6 +230,49 @@ for (const seed of [32, 232, 233, 234, 235, 236, 239, 240]) put('hits', 'slamSte
 for (const seed of [37, 237, 238, 243, 244, 245]) put('hits', 'slapSteel', steel(seed, 0.45, 2.2));
 for (const seed of [41, 241, 242, 246, 247, 248]) put('hits', 'cliffThump', cliffThump(seed));
 put('hits', 'farRoll', thunder(0)[0].buf);
+/**
+ * Thunder of a strike a few kilometres away. A sound pulse leaves every metre of a crooked channel at once, and each arrives at its
+ * own time. Pieces that lie across your line of hearing arrive together: those are the cracks. The air has eaten less of the high tones.
+ */
+function nearThunder(seed, away, top) {
+  const r = rng(seed);
+  const L = 12;
+  const out = zeros(L);
+  const pieces = [];
+  const walk = (from, way, count, loud) => {
+    let p = from.slice();
+    let d = way.slice();
+    for (let i = 0; i < count; i++) {
+      d = d.map((v, k) => v + 0.36 * r.g() + (k === 1 ? 0.05 : 0));
+      if (p[1] > 1900) { d[1] -= 0.25; d[0] += 0.22; }
+      if (p[1] < 60 && d[1] < 0) d[1] *= -1;
+      const size = Math.hypot(...d);
+      d = d.map((v) => v / size);
+      p = p.map((v, k) => v + 7 * d[k]);
+      pieces.push([p, d, loud]);
+      if (loud === 1 && r() < 0.016) walk(p, [r.g(), -Math.abs(r.g()) * 0.6, r.g()], 25 + r() * 90 | 0, 0.45);
+    }
+  };
+  walk([away, 0, 0], [0, 1, 0], 720, 1);
+  const nearest = Math.min(...pieces.map(([p]) => Math.hypot(...p)));
+  for (const [p, d, loud] of pieces) {
+    const far = Math.hypot(...p);
+    const across = Math.max(0, 1 - Math.abs(p.reduce((s, v, k) => s + v * d[k], 0) / far));
+    const at = S((far - nearest) / 340 + 0.12);
+    const size = loud * (0.1 + across ** 2) * (nearest / far) ** 1.6 * r.ln(0.7);
+    const long = S(r.lr(0.0016, 0.007));
+    for (let i = 0; i < long && at + i < out.length; i++) out[at + i] += size * (1 - (2 * i) / long);
+  }
+  // Rough air tears each pulse into a rattle, and cloud and sea send it back again and again.
+  const wet = out.slice();
+  for (let k = 0; k < 120; k++) add(wet, out, 0.24 * r.g() * Math.exp(-k / 34), 0.004 + (r.r(0, 1.9) * k) / 70);
+  svf(wet, (i) => 240 + top * Math.exp(-T(i) / 1.5), 0.55, 'lp', wet);
+  const deep = svf(wet.slice(), 95, 0.7, 'lp');
+  add(wet, deep, 1.6);
+  svf(wet, 24, 0.7, 'hp', wet);
+  return fade(level(soften(wet, 3), -14), 0.004, 4);
+}
+for (const [seed, away, top] of [[301, 2200, 3400], [302, 2600, 2600], [303, 3000, 2200], [304, 2300, 3000], [305, 3400, 1800], [306, 1500, 4600], [307, 2500, 2800]]) put('hits', 'nearThunder', nearThunder(seed, away, top));
 {
   // Drips that fall off the rigging after a big wave.
   const r = rng(105);

@@ -8,6 +8,8 @@ A real-time night storm in the browser: a fishing trawler you steer through huge
 
 **Keys:** W and S engine, A and D rudder, 0 chase camera, 1 to 6 other cameras, C next camera, O opening again. Drag the mouse to look round.
 
+It opens in a thunderstorm. After 20 seconds the sky clears.
+
 **Status:** nearly finished.
 
 **On your own computer:** `npm install`, then `npm run dev` and open http://localhost:5178. This version also has a performance view (P) and a tuning panel (T).

@@ -147,6 +147,12 @@ export const THUNDER: readonly Layer[] = [
   { clip: 'thunderFar', level: -25, group: 'thunder', way: 'far', from: 9000, echo: 0.3, after: 1.8, rate: 0.92, lead: true },
   { clip: 'farRoll', level: -24, group: 'thunder', way: 'far', from: 9000, echo: 0.3, lead: true },
 ];
+/** The strikes of the opening are closer: a crackle, then the long roll. */
+export const NEAR_THUNDER: readonly Layer[] = [
+  { clip: 'nearThunder', level: -5, group: 'thunder', way: 'far', from: 2600, echo: 0.5, lead: true },
+  { clip: 'thunder', level: -20, group: 'thunder', way: 'far', from: 5000, echo: 0.4, after: 1.4 },
+  { clip: 'farRoll', level: -24, group: 'thunder', way: 'far', from: 5000, echo: 0.4, after: 0.8 },
+];
 /** Small sounds that come now and then, more often when she moves hard. */
 export const CREAKS: readonly Layer[] = [
   deck({ clip: 'groan', level: -30, way: 'air', group: 'creaks', at: aboard(-1, 1.5, -2) }),

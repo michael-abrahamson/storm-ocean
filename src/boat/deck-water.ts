@@ -21,6 +21,8 @@ const SILL = 1.7;
 const OPENING = 0.6;
 /** With these openings alone a full deck runs dry in about this many seconds. */
 const NATURAL_DRAIN = 6;
+/** Water can stand this far above the rail. What is higher is the open sea: it does not lie on her deck or weigh her down. */
+const OVER_THE_RAIL = 0.6;
 /** Water that rushes at the side climbs it. This share of the full climb. */
 const CLIMB = 0.6;
 /** A hull that plunges pushes the sea up beside it. Tank tests of ships give a quarter more height than the wave alone. */
@@ -54,6 +56,8 @@ export class DeckWater {
     if (y < HOUSE) return y - 0.05;
     return Number.isNaN(y) && x > DECK.wellFrom && x < DECK.wellTo ? edgeHeight(x) - 0.9 : edgeHeight(clamp(x, FIRST_STATION, 11.7)) - 0.1;
   });
+  /** The most water a cell can hold. */
+  private readonly brim = Float32Array.from(this.base, (y, c) => (y < HOUSE ? Math.max(0.3, edgeHeight(clamp(X0 + (Math.floor(c / NZ) + 0.5) * CELL, FIRST_STATION, 11.7)) - y) + OVER_THE_RAIL : 0));
   private readonly along = new Float32Array(DECK_CELLS);
   private readonly across = new Float32Array(DECK_CELLS);
   private readonly foam = new Float32Array(DECK_CELLS);
@@ -223,7 +227,7 @@ export class DeckWater {
       const n = Math.floor(station);
       const f = station - n;
       const at = side * STATIONS + n;
-      const sea = level[at] * (1 - f) + level[at + 1] * f;
+      const sea = Math.min(level[at] * (1 - f) + level[at + 1] * f, sill + OVER_THE_RAIL);
       const here = base[cell] + depth[cell];
       let flow = 0;
       const high = Math.max(sea, here);
@@ -251,11 +255,11 @@ export class DeckWater {
   }
 
   private measure(dt: number): void {
-    const { depth, base, foam, middle } = this;
+    const { depth, base, brim, foam, middle } = this;
     const fade = Math.exp(-dt / 2.6);
     let sum = 0, sx = 0, sy = 0, sz = 0;
     for (let i = 0, c = 0; i < NX; i++) for (let k = 0; k < NZ; k++, c++) {
-      const d = depth[c];
+      const d = Math.min(depth[c], brim[c]);
       if (d <= 0) continue;
       depth[c] = Math.max(0, d - dt * 0.0006);
       foam[c] *= fade;

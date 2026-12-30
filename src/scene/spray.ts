@@ -1,8 +1,8 @@
-import { attribute, cameraPosition, cross, Discard, float, Fn, hash, If, instancedArray, instanceIndex, int, Loop, max, mix, select, smoothstep, texture, uint, uniform, uniformArray, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
-import { BufferAttribute, InstancedBufferGeometry, Mesh, MeshBasicNodeMaterial, type Node, Vector3, Vector4, type WebGPURenderer } from 'three/webgpu';
+import { attribute, cameraPosition, cross, Discard, float, Fn, hash, If, instancedArray, instanceIndex, int, Loop, max, mix, output, select, smoothstep, texture, uint, uniform, uniformArray, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { BufferAttribute, CustomBlending, InstancedBufferGeometry, Mesh, MeshBasicNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, Vector3, Vector4, type WebGPURenderer } from 'three/webgpu';
 import { floats } from '../image/depth';
 import { settings } from '../settings/store';
-import { airborneLight } from './night';
+import { airborneLight, night } from './night';
 
 export const SPRAY_CAPACITY = 20_000;
 const BURSTS = 72;
@@ -193,6 +193,11 @@ function createMaterial(place: Node<'vec4'>, motion: Node<'vec4'>, pattern: Para
     return alpha;
   })();
   floats(material, 0.35);
+  // This layer lies over the finished mist. Far spray is behind most of that mist, so it adds its light and covers little.
+  const away = varying(place.xyz.distance(cameraPosition));
+  const seen = away.mul(night.haze).negate().exp().toVar();
+  material.outputNode = vec4(output.xyz.mul(output.w).mul(seen), output.w.mul(seen).mul(smoothstep(240, 40, away).mul(0.9).add(0.1)));
+  Object.assign(material, { blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor });
   return material;
 }
 

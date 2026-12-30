@@ -1,10 +1,20 @@
 # Status
 
-**Now:** Phase 11 (light and final image) is finished, except for one part that needs Michael: sitting at the tuning panel and saving their version as the start. Phase 12 (speed and finished version) is built and tested. Published at https://michael-abrahamson.github.io/storm-ocean/ : every push to `main` builds and publishes again (`.github/workflows/pages.yml`).
+**Now:** built and nearly final. Michael's own slider values are the start values, and the scene opens in a thunderstorm. Phase 12 (speed and finished version) is built and tested. Every push to `main` builds and publishes to https://michael-abrahamson.github.io/storm-ocean/ (`.github/workflows/pages.yml`).
 
 **Michael, 30 December 2026:** no need to check after each phase any more. Report what is done, then go straight on to the next phase. Downloads, commits and publishing still need a yes.
 
 The phases are in `BRIEF.md`. Each one ends with pictures and a short report.
+
+## The thunderstorm opening and Michael's values (30 December 2026)
+
+- **Values:** 21 of Michael's slider values are built in (`design/michael-settings.json`), with the Neutral tone curve.
+- **Opening:** very heavy rain, eight strikes 1 to 5 km away (`OPENING_STRIKES` in `src/core/weather.ts`), crackling thunder that arrives by distance, drops on the camera. From 20 s the back edge passes; moon and lighthouse are clear at about 26 s, the reveal shot is at 33 s. Then a calm until the first squall at 2.3 minutes. Slider: "Thunderstorm at the start".
+- **New files:** `src/scene/lightning.ts`, `src/image/lens-drops.ts`. The near thunder is made by `tools/sounds.mjs`, so it needs no credit.
+- **Fixed:** in the wilder sea the water on deck could grow without end and push the boat under. It now stands at most 0.6 m above the rail.
+- **Slow computers:** the finished version draws fewer dots by itself when a frame takes longer than 20 ms.
+- **Good to know:** in Michael's sea the boat can roll over when she lies across the waves with nobody steering (2 of 16 test trips). In the earlier sea she did not. After a roll-over the scene starts again, as designed.
+- **Speed:** with drawing size 1.5 the RTX 4050 is right at the limit for 60 pictures a second (about 16 ms, now and then one comes late). Size 1.25 takes 12.6 ms and is steady, size 1 takes 8.8 ms.
 
 ## The grey version
 
@@ -244,7 +254,7 @@ Sitting 3 (all chosen):
 
 ## Next
 
-1. Phase 11: light and final image. Michael sits at the tuning panel at the end of it.
+1. Michael listens to the sound with headphones.
 1. Ask Michael about downloading NASA's free Moon map (public domain, needs a credit). Until then the Moon face is drawn by us.
 2. Michael may still say if HDR should be added later.
 

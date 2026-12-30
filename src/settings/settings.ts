@@ -30,21 +30,21 @@ function colour(id: string, name: string, def: string, help: string, extra: Extr
 }
 
 const sea: Setting[] = [
-  num('sea.waveHeight', 'Storm wave height', 12, [0, 20, 0.1], 'm', 'Average height of the biggest third of the storm waves.', { ...live, safe: [2, 16] }),
-  num('sea.wavePeriod', 'Storm wave period', 13, [5, 20, 0.1], 's', 'Seconds from one big wave to the next. Shorter is steeper.', { ...live, safe: [11, 17] }),
+  num('sea.waveHeight', 'Storm wave height', 15.4, [0, 20, 0.1], 'm', 'Average height of the biggest third of the storm waves.', { ...live, safe: [2, 16] }),
+  num('sea.wavePeriod', 'Storm wave period', 14.6, [5, 20, 0.1], 's', 'Seconds from one big wave to the next. Shorter is steeper.', { ...live, safe: [11, 17] }),
   num('sea.waveDirection', 'Storm waves come from', 240, [0, 360, 1], '°', 'Compass direction the storm waves come from.', live),
-  num('sea.swellHeight', 'Second swell height', 4, [0, 10, 0.1], 'm', 'Height of the weaker waves that cross the storm waves.', { ...live, safe: [0, 7] }),
+  num('sea.swellHeight', 'Second swell height', 10, [0, 10, 0.1], 'm', 'Height of the weaker waves that cross the storm waves.', { ...live, safe: [0, 7] }),
   num('sea.swellPeriod', 'Second swell period', 10, [4, 20, 0.1], 's', 'Seconds between the crossing waves.', { ...live, safe: [8, 16] }),
   num('sea.swellDirection', 'Second swell comes from', 190, [0, 360, 1], '°', 'Compass direction the crossing waves come from.', live),
   num('sea.choppiness', 'Sharp crests', 1, [0, 1.2, 0.01], '', 'How much the water bunches up into sharp crests and wide troughs. One is how real water moves.', { ...live, safe: [0.7, 1.1] }),
   num('sea.openingWave', 'Big wave of the opening', 8, [3, 14, 0.5], 'm', 'How high above calm water the wave lifts that shows you the lighthouse. Start again to see it.', { ...live, safe: [6, 10] }),
-  num('sea.peakFactor', 'Wave regularity', 4, [1, 7, 0.1], '', 'Higher makes the waves more alike in length. Lower makes them more mixed.', { ...live, safe: [1, 5] }),
+  num('sea.peakFactor', 'Wave regularity', 1, [1, 7, 0.1], '', 'Higher makes the waves more alike in length. Lower makes them more mixed.', { ...live, safe: [1, 5] }),
   num('sea.spread', 'Spread of directions', 35, [5, 90, 1], '°', 'How far the storm waves fan out from their main direction. Guess.', { ...live, safe: [20, 50] }),
-  num('sea.waveSpeed', 'Wave speed', 1, [0.5, 1.5, 0.01], '×', 'One is true speed. Faster makes the waves look small.', { ...live, safe: [0.95, 1.05] }),
+  num('sea.waveSpeed', 'Wave speed', 0.99, [0.5, 1.5, 0.01], '×', 'One is true speed. Faster makes the waves look small.', { ...live, safe: [0.95, 1.05] }),
   num('sea.current', 'Current speed', 0.7, [0, 3, 0.1], 'm/s', 'How fast the whole sea carries the boat along.', { ...live, safe: [0, 1.5] }),
   num('sea.currentDirection', 'Current flows towards', 75, [0, 360, 1], '°', 'Compass direction the current pushes you.', live),
-  num('sea.seed', 'Storm number', 1, [1, 9999, 1], '', 'The same number always gives exactly the same waves.', { ...live, rebuild: true }),
-  num('sea.rippleStrength', 'Wind ripples', 1, [0, 2, 0.05], '×', 'Strength of the tiny ripples close to the camera. Guess.', live),
+  num('sea.seed', 'Storm number', 874, [1, 9999, 1], '', 'The same number always gives exactly the same waves.', { ...live, rebuild: true }),
+  num('sea.rippleStrength', 'Wind ripples', 0.8, [0, 2, 0.05], '×', 'Strength of the tiny ripples close to the camera. Guess.', live),
   num('sea.gustRipples', 'Dark gust patches', 1, [0, 2, 0.05], '×', 'How clearly you see gusts cross the water. You chose strong. Guess.', live),
   colour('sea.bodyColour', 'Water colour', '#071412', 'Colour from inside the water. You chose deep black-green.', live),
   num('sea.absorbRed', 'Red light lost', 0.34, [0, 2, 0.01], '/m', 'How fast the water swallows red light. Pure water is 0.34.', { ...live, safe: [0.3, 0.8] }),
@@ -58,7 +58,7 @@ const sea: Setting[] = [
 ];
 
 const foam: Setting[] = [
-  num('foam.amount', 'Foam amount', 1, [0, 3, 0.05], '×', 'Overall amount of white water. Guess.', { ...live, safe: [0.5, 1.6] }),
+  num('foam.amount', 'Foam amount', 0.5, [0, 3, 0.05], '×', 'Overall amount of white water. Guess.', { ...live, safe: [0.5, 1.6] }),
   num('foam.breakPoint', 'When crests break', 0.65, [0, 1, 0.01], '', 'Lower waits for a tighter fold in the water before foam starts. Set so that about 3% of the sea is breaking.', { ...live, safe: [0.5, 0.75] }),
   num('foam.life', 'Foam lasts', 12, [1, 60, 0.5], 's', 'Seconds before foam has faded away.', { ...live, safe: [5, 20] }),
   num('foam.thickness', 'Fresh foam thickness', 0.25, [0, 1, 0.01], 'm', 'Depth of the thick foam you chose for breaking crests. Guess.', { ...live, safe: [0.05, 0.5] }),
@@ -69,13 +69,13 @@ const foam: Setting[] = [
   num('foam.drift', 'Foam pushed by wind', 0.03, [0, 0.2, 0.005], '× wind', 'Share of the wind speed that foam moves at. Guess.', { ...live, safe: [0.01, 0.05] }),
   num('foam.contact', 'Foam at the rocks', 1, [0, 3, 0.05], '×', 'Churning foam at the foot of the cliff. Guess.', live),
   num('foam.mapReach', 'Foam remembered out to', 1000, [300, 3000, 100], 'm', 'Foam is remembered inside this distance. Smaller makes it finer near you.', live),
-  num('foam.sprayAmount', 'Spray amount', 1, [0, 3, 0.05], '×', 'Flying water from crests, bow and cliff. Guess.', { ...live, safe: [0.4, 1.8] }),
-  num('foam.sprayDropSize', 'Spray drop size', 4, [0.5, 20, 0.5], 'mm', 'Size of the heavy drops that fall back. Guess.', { ...live, safe: [1, 8] }),
+  num('foam.sprayAmount', 'Spray amount', 3, [0, 3, 0.05], '×', 'Flying water from crests, bow and cliff. Guess.', { ...live, safe: [0.4, 1.8] }),
+  num('foam.sprayDropSize', 'Spray drop size', 4.5, [0.5, 20, 0.5], 'mm', 'Size of the heavy drops that fall back. Guess.', { ...live, safe: [1, 8] }),
   num('foam.sprayStreak', 'Spray streak length', 0.014, [0, 0.1, 0.002], 's', 'How long each drop smears along its path. Guess.', { ...live, safe: [0.005, 0.04] }),
-  num('foam.sprayWind', 'Spray blown by wind', 0.8, [0, 1, 0.05], '', 'How quickly drops take on the speed of the wind. Guess.', live),
+  num('foam.sprayWind', 'Spray blown by wind', 1, [0, 1, 0.05], '', 'How quickly drops take on the speed of the wind. Guess.', live),
   num('foam.mist', 'Fine spray mist', 0.4, [0, 2, 0.05], '×', 'Mist that hangs in the air after spray. Too much looks like fog. Guess.', { ...live, safe: [0, 0.8] }),
   num('foam.crestTear', 'Wind that tears crests', 13, [5, 40, 1], 'm/s', 'Wind speed at which spray starts to rip off the crests. Guess.', { ...live, safe: [11, 24] }),
-  num('foam.bowSpray', 'Bow spray', 1, [0, 3, 0.05], '×', 'Spray thrown when the bow slams. Guess.', live),
+  num('foam.bowSpray', 'Bow spray', 3, [0, 3, 0.05], '×', 'Spray thrown when the bow slams. Guess.', live),
   num('foam.bowSpraySpeed', 'Bow spray speed', 14, [2, 40, 1], 'm/s', 'How fast water leaves the bow in a hard slam. Guess.', { ...live, safe: [6, 22] }),
 ];
 
@@ -91,12 +91,13 @@ const storm: Setting[] = [
   num('storm.gustTravel', 'Gust travel speed', 1, [0.3, 2, 0.05], '× wind', 'Gusts move at about the average wind speed.', { ...live, safe: [0.8, 1.3] }),
   num('storm.squalls', 'Number of squalls', 3, [0, 6, 1], '', 'Walls of rain and wind during the ten minutes.', { ...live, safe: [1, 4] }),
   num('storm.squallWind', 'Wind added by a squall', 11.5, [0, 25, 0.5], 'm/s', 'How much the wind jumps in a squall. A real squall adds at least 8.', { ...live, safe: [8, 18] }),
-  num('storm.squallRise', 'Squall arrives in', 20, [2, 120, 1], 's', 'Seconds for the wind to climb. Guess.', { ...live, safe: [10, 60] }),
+  num('storm.squallRise', 'Squall arrives in', 10, [2, 120, 1], 's', 'Seconds for the wind to climb. Guess.', { ...live, safe: [10, 60] }),
   num('storm.squallLength', 'Squall length', 50, [10, 240, 5], 's', 'How long each squall lasts. Real ones last minutes, ours is shorter. Guess.', live),
   num('storm.lightningCount', 'Strikes in ten minutes', 1, [0, 20, 1], '', 'You chose one rare strike. Zero turns lightning off.', { ...live, safe: [0, 3] }),
   num('storm.lightningDistance', 'Strike distance', 9, [1, 30, 0.5], 'km', 'Thunder arrives three seconds later for each kilometre. Guess.', { ...live, safe: [4, 20] }),
   num('storm.lightningPower', 'Lightning brightness', 1, [0, 4, 0.05], '×', 'Too bright makes the lighthouse look weak. Guess.', { ...live, safe: [0.2, 1.5] }),
   num('storm.seed', 'Gust pattern number', 1, [1, 9999, 1], '', 'The same number always gives the same gusts.', live),
+  num('storm.openingLength', 'Thunderstorm at the start', 20, [0, 60, 1], 's', 'The storm opens with thunder and heavy rain for this long, then the sky opens. Zero starts without it.', live),
 ];
 
 const clouds: Setting[] = [
@@ -129,13 +130,13 @@ const moon: Setting[] = [
 ];
 
 const rain: Setting[] = [
-  num('rain.visibility', 'How far you can see', 1500, [100, 10000, 50], 'm', 'Distance at which mist hides things.', { ...live, safe: [500, 5000] }),
-  num('rain.amount', 'Rain', 0.5, [0, 3, 0.05], '×', 'How much rain falls when the storm clock is off.', { ...live, safe: [0, 2.8] }),
+  num('rain.visibility', 'How far you can see', 2050, [100, 10000, 50], 'm', 'Distance at which mist hides things.', { ...live, safe: [500, 5000] }),
+  num('rain.amount', 'Rain', 3, [0, 3, 0.05], '×', 'How much rain falls when the storm clock is off.', { ...live, safe: [0, 2.8] }),
   num('rain.squallRate', 'Rain in a squall', 45, [0, 120, 1], 'mm/h', 'Heaviest rain at the front of a squall. Guess.', { ...live, safe: [10, 55] }),
   num('rain.dropSize', 'Raindrop size', 2, [0.5, 6, 0.1], 'mm', 'Bigger drops fall faster and look heavier.', { ...live, safe: [0.5, 5] }),
   num('rain.fallSpeed', 'Rain falls at', 6.5, [1, 12, 0.1], 'm/s', 'A 2 mm drop falls at 6.5 metres a second.', { ...live, safe: [2, 9] }),
   num('rain.streak', 'Rain streak length', 0.02, [0, 0.08, 0.002], 's', 'How long each drop smears along its path. Guess.', { ...live, safe: [0.005, 0.04] }),
-  num('rain.nearCount', 'Raindrops near you', 20000, [0, 60000, 1000], '', 'Drops drawn around the camera. Guess.', { ...live, rebuild: true }),
+  num('rain.nearCount', 'Raindrops near you', 60000, [0, 60000, 1000], '', 'Drops drawn around the camera. Guess.', { ...live, rebuild: true }),
   num('rain.curtain', 'Far rain curtain', 1, [0, 2, 0.05], '×', 'How dark the far wall of rain looks before it arrives. Guess.', live),
   num('rain.rings', 'Rings on the water', 1, [0, 2, 0.05], '×', 'Small rings where rain hits the sea near you. Guess.', live),
   num('rain.deckSplash', 'Splashes on deck', 1, [0, 2, 0.05], '×', 'Tiny splashes where rain hits the boat. Guess.', live),
@@ -143,6 +144,7 @@ const rain: Setting[] = [
   num('rain.mistPatches', 'Patchy mist', 0.4, [0, 1, 0.05], '', 'Zero is even mist. One is thick and thin patches. Guess.', live),
   num('rain.mistScatter', 'Mist lights up towards you', 0.75, [0, 0.95, 0.01], '', 'Higher makes a beam brighter when it points at you. Guess.', { ...live, safe: [0.6, 0.9] }),
   num('rain.squallVisibility', 'Sight in a squall', 700, [100, 3000, 50], 'm', 'How far you can see when the squall is on you.', { ...live, safe: [400, 1500] }),
+  num('rain.openingVisibility', 'Sight in the thunderstorm', 210, [100, 1500, 10], 'm', 'How far you can see in the heavy rain at the start. It hides the lighthouse until the sky opens. Guess.', { ...live, safe: [200, 400] }),
 ];
 
 const lighthouse: Setting[] = [
@@ -164,7 +166,7 @@ const lighthouse: Setting[] = [
 ];
 
 const boat: Setting[] = [
-  num('boat.enginePower', 'Engine power', 1, [0, 3, 0.05], '×', 'One gives about 10 knots in calm water.', { ...live, safe: [0.5, 1.5] }),
+  num('boat.enginePower', 'Engine power', 3, [0, 3, 0.05], '×', 'One gives about 10 knots in calm water.', { ...live, safe: [0.5, 1.5] }),
   num('boat.rudderAuthority', 'Steering strength', 1, [0, 3, 0.05], '×', 'How strongly the rudder turns the boat.', { ...live, safe: [0.5, 1.6] }),
   num('boat.rollDamping', 'Roll damping', 1, [0.1, 5, 0.05], '×', 'Higher stops the side-to-side rolling sooner.', { ...live, safe: [0.5, 2] }),
   num('boat.mass', 'Boat weight', 242, [80, 600, 1], 't', 'Our hull shape floats right at 242 tonnes.', { ...live, safe: [200, 290] }),
@@ -265,20 +267,21 @@ const sound: Setting[] = [
 
 const camera: Setting[] = [
   num('camera.fov', 'View angle', 36, [15, 100, 1], '°', 'How much you see from top to bottom. Smaller is zoomed in.', { ...live, safe: [20, 55] }),
-  num('camera.distance', 'Distance behind the boat', 26, [6, 120, 0.5], 'm', 'How far back the chase camera stays. Guess.', { ...live, safe: [16, 60] }),
-  num('camera.height', 'Camera height', 9, [1, 60, 0.5], 'm', 'Height of the chase camera above the boat. Guess.', { ...live, safe: [4, 25] }),
+  num('camera.distance', 'Distance behind the boat', 59, [6, 120, 0.5], 'm', 'How far back the chase camera stays. Guess.', { ...live, safe: [16, 60] }),
+  num('camera.height', 'Camera height', 24, [1, 60, 0.5], 'm', 'Height of the chase camera above the boat. Guess.', { ...live, safe: [4, 25] }),
   num('camera.weight', 'Camera weight', 0.6, [0, 1, 0.01], '', 'Higher follows later and more smoothly. Guess.', { ...live, safe: [0.3, 0.85] }),
   num('camera.shake', 'Camera shake', 0.2, [0, 1, 0.01], '', 'Small moves in slams and gusts. You chose a natural eye, so keep it low. Guess.', { ...live, safe: [0, 0.35] }),
   num('camera.horizon', 'Keep the horizon level', 0.85, [0, 1, 0.01], '', 'One is always level. Zero rolls with the boat. Guess.', { ...live, safe: [0.6, 1] }),
   num('camera.clearance', 'Stay above the water by', 1.2, [0, 10, 0.1], 'm', 'The camera is lifted so it never goes under. Guess.', { ...live, safe: [0.5, 4] }),
+  num('camera.lensDrops', 'Water drops on the camera', 1, [0, 2, 0.05], '×', 'Drops on the glass in the thunderstorm at the start. They dry when the rain stops. Guess.', live),
   num('camera.mouseSpeed', 'Mouse look speed', 1, [0.1, 4, 0.05], '×', 'How far the view turns as you move the mouse. Guess.', live),
   num('camera.zoomSpeed', 'Wheel zoom speed', 1, [0.1, 4, 0.05], '×', 'How fast the mouse wheel zooms. Guess.', live),
 ];
 
 const image: Setting[] = [
-  num('image.exposure', 'Brightness', 1, [0.1, 5, 0.01], '×', 'Brightness of the whole picture. You chose normal.', { ...live, safe: [0.5, 2] }),
+  num('image.exposure', 'Brightness', 0.5, [0.1, 5, 0.01], '×', 'Brightness of the whole picture. You chose half.', { ...live, safe: [0.5, 2] }),
   onOff('image.greyDaylight', 'Plain grey daylight', false, 'On: even light to judge shapes. Off: the storm night.', live),
-  pick('image.toneCurve', 'Tone curve', 'agx', [['agx', 'AgX'], ['aces', 'ACES'], ['neutral', 'Neutral']], 'How very bright light is fitted to your screen. You chose AgX.', live),
+  pick('image.toneCurve', 'Tone curve', 'neutral', [['agx', 'AgX'], ['aces', 'ACES'], ['neutral', 'Neutral']], 'How very bright light is fitted to your screen. You chose Neutral.', live),
   num('image.contrast', 'Contrast', 1, [0.5, 2, 0.01], '×', 'Difference between dark and bright parts. Guess.', { ...live, safe: [0.85, 1.2] }),
   num('image.saturation', 'Colour strength', 0.9, [0, 2, 0.01], '×', 'The eye sees little colour at night. Guess.', { ...live, safe: [0.6, 1.1] }),
   num('image.adaptSpeed', 'Eye adjusts in', 6, [0.5, 60, 0.5], 's', 'Slow changes stop the beam from making the picture pulse. Guess.', { ...live, safe: [3, 20] }),
@@ -290,7 +293,7 @@ const image: Setting[] = [
 ];
 
 const quality: Setting[] = [
-  num('quality.renderScale', 'Drawing size', 1, [0.3, 1.5, 0.05], '×', 'Lower draws fewer dots and runs faster.', { ...live, safe: [0.5, 1] }),
+  num('quality.renderScale', 'Drawing size', 1.5, [0.3, 1.5, 0.05], '×', 'Lower draws fewer dots and runs faster.', { ...live, safe: [0.5, 1] }),
   num('quality.seaRings', 'Rings of sea detail', 10, [6, 11, 1], '', 'Each ring reaches twice as far. Ten reach about 20 kilometres.', live),
   num('quality.sprayMax', 'Most spray drops', 20000, [0, 100000, 1000], '', 'Upper limit for live spray. Guess.', { ...live, rebuild: true, safe: [5000, 40000] }),
   onOff('quality.showLodColours', 'Show detail levels', false, 'Colours each model by the version in use.', live),

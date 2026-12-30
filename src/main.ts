@@ -13,6 +13,13 @@ import { World } from './world';
 
 /** The scene draws about this many dots and stretches them over the window. */
 const DRAWN_DOTS = 1920 * 1080;
+/** Frames that are looked at together, and the milliseconds for the middle one above which a computer is too slow for the full picture. */
+const LOOKED_AT = 90;
+const TOO_SLOW = 20;
+const SMALLER = 0.8;
+const SMALLEST = 0.4;
+/** Share of the wanted drawing size that this computer can keep up with. Only the finished version lowers it. */
+let share = 1;
 
 export async function start(loader: Loader): Promise<void> {
   try { await open(loader); } catch (error) {
@@ -50,7 +57,7 @@ async function open(loader: Loader): Promise<void> {
   await loader.ready();
   void world.sound.start();
   world.restart();
-  run(world, perf);
+  run(renderer, world, perf);
   await loader.fadeOut();
 }
 
@@ -63,14 +70,42 @@ async function createTools(renderer: WebGPURenderer): Promise<Perf> {
   return perf;
 }
 
-function run(world: World, perf: Perf | null): void {
+/** Draws fewer dots on a computer that cannot keep up. Answers a function that wants the time of every frame. */
+function createPace(apply: () => void): (milliseconds: number) => void {
+  const times: number[] = [];
+  let before = Infinity;
+  let done = false;
+  return (milliseconds) => {
+    // A hidden tab stops the clock. That says nothing about speed.
+    if (done || milliseconds > 400) return;
+    if (times.push(milliseconds) < LOOKED_AT) return;
+    const middle = times.toSorted((a, b) => a - b)[LOOKED_AT >> 1];
+    times.length = 0;
+    if (middle > before * 0.94) {
+      // The last step did not help, so the dots are not what slows it down.
+      share /= SMALLER;
+      done = true;
+    } else if (middle < TOO_SLOW || share * SMALLER < SMALLEST) {
+      before = Infinity;
+      return;
+    } else {
+      before = middle;
+      share *= SMALLER;
+    }
+    apply();
+  };
+}
+
+function run(renderer: WebGPURenderer, world: World, perf: Perf | null): void {
   const dark = document.getElementById('dark')!;
   let last = performance.now();
   let shade = -1;
+  const keepUp = TOOLS ? null : createPace(() => fit(renderer, world));
   const frame = (now: number): void => {
     requestAnimationFrame(frame);
     const begun = performance.now();
     world.frame(Math.max(0, now - last) / 1000);
+    keepUp?.(now - last);
     last = now;
     if (world.darkness !== shade) dark.style.opacity = String((shade = world.darkness));
     if (!perf) return;
@@ -84,7 +119,7 @@ function fit(renderer: WebGPURenderer, world: World): void {
   const width = innerWidth;
   const height = innerHeight;
   const scale = Math.min(devicePixelRatio, Math.sqrt(DRAWN_DOTS / (width * height)));
-  renderer.setPixelRatio(scale * settings.num('quality.renderScale'));
+  renderer.setPixelRatio(scale * settings.num('quality.renderScale') * share);
   renderer.setSize(width, height, false);
   world.rig.camera.aspect = width / height;
   world.rig.camera.updateProjectionMatrix();

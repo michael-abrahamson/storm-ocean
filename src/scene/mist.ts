@@ -1,7 +1,7 @@
 import { cameraPosition, float, Fn, If, int, mix, select, smoothstep, texture, uniform, vec2, vec4 } from 'three/tsl';
 import { DataArrayTexture, type Node, Vector2, Vector4 } from 'three/webgpu';
 import type { SeaMaps } from '../ocean/sea-maps';
-import { airColour, night } from './night';
+import { airColour, FLASH_LIGHT, night } from './night';
 import { SHORE } from './terrain';
 
 type Vec3 = Node<'vec3'>;
@@ -27,8 +27,6 @@ export const mist = {
   patches: uniform(0.4),
   /** How far the wind has carried the mist. */
   moved: uniform(new Vector2()),
-  /** The shower of the opening: light lost per metre at every height. */
-  shower: uniform(0),
   /** The squall: way it runs x and z, place of its front, length. */
   squall: uniform(new Vector4(1, 0, 1e6, 1)),
   /** Where the squall ends on the side of the moon. */
@@ -36,6 +34,8 @@ export const mist = {
   /** Light lost per metre inside the squall, and how dark its rain looks from outside. */
   rain: uniform(0),
   curtain: uniform(1),
+  /** Lightning: its place, and how brightly it lights the air now. */
+  strike: uniform(new Vector4(0, 0, 0, 0)),
   /** Rain falls from this height. */
   cloudBase: uniform(700),
   /** How hard the sea beats on the cliff. */
@@ -66,7 +66,6 @@ export const airBetween = Fn(([way, distance]: [Vec3, Num]) => {
   const depth = lost(mist.top as unknown as Num).add(lost(float(HIGH_TOP) as unknown as Num).mul(HIGH_SHARE)).mul(mist.thick).mul(patch.mul(mist.patches).mul(3).add(1).max(0.15)).toVar();
   // Rain falls from the clouds, so a line of sight that climbs leaves it.
   const under = distance.min(mist.cloudBase.div(way.y.max(0.0001))).toVar();
-  depth.addAssign(under.mul(mist.shower));
   const dark = float(0).toVar();
   If(mist.rain.greaterThan(0), () => {
     const along = way.xz.dot(mist.squall.xy).toVar();
@@ -94,7 +93,12 @@ export const airBetween = Fn(([way, distance]: [Vec3, Num]) => {
     dark.assign(before.negate().exp().mul(float(1).sub(rain.negate().exp())).div(float(1).sub(depth.negate().exp()).max(0.001)).min(1));
   });
   // Inside the rain the light comes from all sides, so it has no bright strip under the moon.
-  const colour = mix(airColour(way), night.sky.mul(RAIN_LIGHT), dark.mul(0.9)).mul(dark.mul(mist.curtain).mul(-0.5).exp());
+  const colour = mix(airColour(way), night.sky.mul(RAIN_LIGHT), dark.mul(0.9)).mul(dark.mul(mist.curtain).mul(-0.5).exp()).toVar();
+  // Rain between you and a strike glows, most of all close to its channel.
+  If(mist.strike.w.greaterThan(0), () => {
+    const near = way.dot(mist.strike.xyz.sub(eye).normalize()).max(0).toVar();
+    colour.addAssign(FLASH_LIGHT.mul(mist.strike.w).mul(near.pow(7).mul(0.5).add(near.pow(90).mul(1.4)).add(0.08)));
+  });
   return vec4(colour, float(1).sub(depth.negate().exp()));
 });
 

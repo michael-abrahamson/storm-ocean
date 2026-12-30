@@ -15,12 +15,24 @@ const CALM_WIND = 19;
 /** Millimetres an hour that count as the full number of drops. */
 const HEAVIEST_RAIN = 42;
 const CALM_RAIN = 0.3;
-const OPENING_RAIN = 0.8;
-const OPENING_VISIBILITY = 280;
+/** The thunderstorm of the opening: how far its rain reaches behind you at first, and where it has gone when it is over, metres. */
+const STORM_BEHIND = 7000;
+const STORM_GONE = -4500;
+/** Seconds for its back edge to pass over, from a little before the sky opens. */
+const STORM_LEAVES = 15;
+const STORM_WIDE = 60_000;
+/**
+ * Strikes of the opening: second, compass bearing, distance in metres, and the shape of the channel. The camera looks west, so two flash behind you.
+ * The times leave room for the thunder: it comes three seconds later for each kilometre.
+ */
+const OPENING_STRIKES = [[0.5, 75, 800, 0], [3, 257, 2400, 0], [5.6, 100, 1100, 1], [8.2, 277, 2300, 2], [10.8, 262, 4200, 3], [13.4, 279, 1900, 4], [16, 264, 2900, 1], [18.7, 258, 5200, 2]] as const;
+/** After the thunderstorm wind and waves ease this much, until the first squall. */
+const EASED_WIND = 0.35;
+const EASED_WAVES = 0.3;
 /** Light goes down to 2 percent over the distance you can see. */
 export const SIGHT = 3.912;
 /** Squalls of the approved storm: minute they arrive, strength, and length next to the slider. */
-const SQUALLS = [[1.62, 1, 1], [4.04, 1, 1.1], [6.42, 1.15, 1.8]] as const;
+const SQUALLS = [[2.3, 1, 1], [4.04, 1, 1.1], [6.42, 1.15, 1.8]] as const;
 /** A squall runs over the sea at this speed, m/s. */
 export const SQUALL_SPEED = 22;
 /** Farther away than this a squall is not drawn yet. */
@@ -52,8 +64,8 @@ export class Weather {
   visibility = 0;
   /** The same without the squall. */
   clearVisibility = 0;
-  /** The heavy shower that hides the lighthouse at the start of the opening, 1 to 0. */
-  openingShower = 0;
+  /** The thunderstorm of the opening at the boat, 1 to 0. */
+  thunderstorm = 0;
   /** Where the boat is. The world fills this in, so gusts and squalls reach the boat after they cross the sea. */
   x = 0;
   z = 0;
@@ -66,12 +78,12 @@ export class Weather {
   /** Gusts add this much at most, m/s. */
   gustRange = 0;
   /** The squall that is nearest now: place of its front along the wind, its length in metres, how much of it shows, and where it ends on the side of the moon. */
-  readonly squall = { front: 0, length: 1, power: 0, size: 1, side: 0 };
+  readonly squall = { front: 0, length: 1, power: 0, size: 1, side: 0, thick: 1 };
   /** 0 to 1, how much of the squall is on the boat. */
   squallHere = 0;
 
   /** The next strike of lightning, or the one that is flashing now. */
-  readonly strike = { x: 0, y: 1300, z: 0, distance: 9000 };
+  readonly strike = { x: 0, y: 1300, z: 0, distance: 9000, shape: -1 };
   flash = 0;
   /** Counts strikes, so others can see a new one. */
   strikes = 0;
@@ -97,20 +109,19 @@ export class Weather {
     const here = this.findSquall(auto);
     this.squallHere = here;
     const windScale = settings.num('storm.windSpeed') / PLAN_WIND;
-    this.meanWind = auto ? CALM_WIND * windScale + settings.num('storm.squallWind') * here * this.squall.size : settings.num('storm.windSpeed');
+    const eased = auto ? smoothstep(0.5, 1.1, this.minute) * (1 - smoothstep(1.7, 2.3, this.minute)) : 0;
+    this.meanWind = auto ? CALM_WIND * (1 - EASED_WIND * eased) * windScale + settings.num('storm.squallWind') * here * this.squall.size : settings.num('storm.windSpeed');
     this.travelled += this.meanWind * settings.num('storm.gustTravel') * delta;
     this.gustRange = this.meanWind * (auto ? 0.13 + 0.2 * here : 0.25) * (settings.num('storm.gustiness') / 0.35);
     this.wind = this.windAt(this.x, this.z);
 
     const rain = settings.num('rain.amount');
     this.rain = auto ? clamp(((CALM_RAIN + settings.num('rain.squallRate') * here * this.squall.size) / HEAVIEST_RAIN) * rain * 2, 0, 1) : clamp(rain, 0, 1);
-    this.rain = Math.max(this.rain, OPENING_RAIN * this.openingShower);
     this.cloud = auto ? 0.38 + 0.09 * smoothNoise(21, this.minute * 1.1) : settings.num('clouds.cover');
     this.moon = auto ? Math.min(1 - here, sample(this.minute, MOON)) : 0;
-    this.waveHeight = settings.num('sea.waveHeight') * (auto ? sample(this.minute, WAVES) / PLAN_WAVES : 1);
+    this.waveHeight = settings.num('sea.waveHeight') * (auto ? (sample(this.minute, WAVES) / PLAN_WAVES) * (1 - EASED_WAVES * eased) : 1);
     this.clearVisibility = settings.num('rain.visibility') * (auto ? 1 : mix(1.3, 0.5, this.rain));
-    const open = 1 / (1 / this.clearVisibility + here / settings.num('rain.squallVisibility'));
-    this.visibility = mix(open, OPENING_VISIBILITY, this.openingShower);
+    this.visibility = 1 / (1 / this.clearVisibility + (here * this.squall.thick) / settings.num('rain.squallVisibility'));
     this.updateLightning(auto && delta > 0 && this.minute - before < 0.05 ? before : this.minute, delta);
   }
 
@@ -133,6 +144,22 @@ export class Weather {
     let nearest = Infinity;
     let here = 0;
     squall.power = 0;
+    squall.thick = 1;
+    this.thunderstorm = 0;
+    const until = auto ? settings.num('storm.openingLength') : 0;
+    const seconds = this.minute * 60;
+    if (until > 0 && seconds < until + STORM_LEAVES) {
+      // It lies all round you. Then its back edge runs over the sea, the moon and the boat, and the sky opens behind it.
+      const behind = mix(STORM_BEHIND, STORM_GONE, smoothstep(until - 6, until + STORM_LEAVES - 6, seconds));
+      squall.size = 1;
+      squall.length = STORM_WIDE;
+      squall.front = this.x * this.runX + this.z * this.runZ + STORM_WIDE - behind;
+      squall.power = 1 - smoothstep(until + 4, until + STORM_LEAVES, seconds);
+      squall.side = -1e6;
+      squall.thick = settings.num('rain.squallVisibility') / settings.num('rain.openingVisibility');
+      this.thunderstorm = smoothstep(-1800, 2200, behind);
+      return this.thunderstorm;
+    }
     for (let i = 0; i < count; i++) {
       const planned = count === SQUALLS.length ? SQUALLS[i] : ([(10 * (i + 0.5)) / count, 1, 1] as const);
       const since = (this.minute - planned[0]) * 60;
@@ -155,10 +182,13 @@ export class Weather {
     this.flashAge += delta;
     const count = Math.round(settings.num('storm.lightningCount'));
     const flashing = this.flashAge < FLASH_SECONDS;
-    for (let i = 0; i < count && !flashing; i++) {
+    if (settings.num('storm.openingLength') > 0 && before * 60 < OPENING_STRIKES[OPENING_STRIKES.length - 1][0]) {
+      if (!flashing) this.strikeInTheOpening(before * 60);
+    } else for (let i = 0; i < count && !flashing; i++) {
       const random = createRng(settings.num('storm.seed') * 31 + i);
       const minute = ((i + 0.31 + (random() - 0.5) * 0.06) / count) * 10;
       if (minute <= before) continue;
+      this.strike.shape = -1;
       this.strike.distance = settings.num('storm.lightningDistance') * 1000;
       // Out over the open sea to the south west, where the weather comes from.
       const bearing = (238 + (random() - 0.5) * 50) * RAD;
@@ -171,6 +201,26 @@ export class Weather {
       }
       break;
     }
+    this.glow();
+  }
+
+  /** Puts the next strike of the opening in its place ahead of time, because the clouds need a second to light up there. */
+  private strikeInTheOpening(before: number): void {
+    const next = OPENING_STRIKES.find(([second]) => second > before);
+    if (!next) return;
+    const [second, bearing, distance, shape] = next;
+    const { strike } = this;
+    strike.distance = distance;
+    strike.shape = shape;
+    strike.x = this.x + Math.sin(bearing * RAD) * distance;
+    strike.z = this.z - Math.cos(bearing * RAD) * distance;
+    strike.y = settings.num('clouds.base') + 250;
+    if (second > this.minute * 60) return;
+    this.flashAge = 0;
+    this.strikes++;
+  }
+
+  private glow(): void {
     const t = this.flashAge;
     // One strike is a few strokes through the same channel, a tenth of a second or so apart.
     const stroke = (at: number, size: number, fade: number) => (t < at ? 0 : size * Math.exp(-(t - at) / fade));

@@ -7,10 +7,12 @@ import path from 'node:path';
 import { runBench, WORK } from './bench.mjs';
 
 const REPORT = `await bench.send(name, r); return JSON.stringify({ ...r, sides: undefined, windows: bench.windows(r.sides), loop: bench.M.loopCheck(r.sides) });`;
+/** The approved clip was made for this sea. A wilder one is louder, as it should be. */
+const APPROVED = `{ 'sea.waveHeight': 12, 'sea.wavePeriod': 13, 'sea.swellHeight': 4, 'sea.peakFactor': 4, 'sea.waveSpeed': 1, 'sea.seed': 1, 'foam.amount': 1, 'foam.sprayAmount': 1, 'foam.sprayWind': 0.8, 'foam.bowSpray': 1, 'rain.visibility': 1500, 'storm.squallRise': 20, 'rain.amount': 0.5, 'boat.enginePower': 1, 'camera.distance': 26, 'camera.height': 9 }`;
 const PARTS = {
-  outside: `const name = 'game-outside'; const r = await bench.sail({ seconds: 120, minute: 3.4, view: 0 });`,
-  places: `const name = 'game-places'; const r = await bench.sail({ seconds: 60, minute: 6.6, view: 0, views: [[20, 2], [40, 6]] });`,
-  opening: `const name = 'game-opening'; const r = await bench.sail({ seconds: 40, view: 'opening', lightning: 6 });`,
+  outside: `const name = 'game-outside'; const r = await bench.sail({ seconds: 120, minute: 3.4, view: 0, values: ${APPROVED} });`,
+  places: `const name = 'game-places'; const r = await bench.sail({ seconds: 60, minute: 6.6, view: 0, views: [[20, 2], [40, 6]], lightning: 6 });`,
+  opening: `const name = 'game-opening'; const r = await bench.sail({ seconds: 40, view: 'opening' });`,
   crowd: `const name = 'game-crowd'; const r = await bench.sail({ seconds: 25, minute: 6.8, view: 0, values: { 'sound.voices': 10, 'storm.windSpeed': 45, 'sea.waveHeight': 18 } });`,
 };
 const lines = [];
@@ -58,10 +60,20 @@ const judge = {
     const part = (a, b) => power(r.windows.slice(a * 10, b * 10));
     const [outside, deck, inside] = [part(5, 19), part(25, 39), part(45, 59)];
     check('the closed wheelhouse is quieter than the deck', deck - inside > 4 && deck - inside < 22, `outside ${outside.toFixed(1)}, deck ${deck.toFixed(1)}, wheelhouse ${inside.toFixed(1)} dB`);
-  },
-  opening(r) {
     const thunder = r.log.filter((l) => /thunder|farRoll/.test(l.clip));
     check('thunder comes by distance', thunder.length === 3 && Math.min(...thunder.map((l) => l.when)) > 6 + 9000 / 345, `9 km away, heard after ${(Math.min(...thunder.map((l) => l.when)) - 6).toFixed(1)} s`);
+  },
+  opening(r) {
+    const strikes = r.seen.filter((s) => s.what === 'strike');
+    const cracks = r.log.filter((l) => l.clip === 'nearThunder').toSorted((a, b) => a.when - b.when);
+    check('the opening has its strikes', strikes.length === 8 && cracks.length >= 7, `${strikes.length} strikes, ${cracks.length} crackle`);
+    const late = cracks.map((l) => Math.min(...strikes.map((s) => Math.abs(l.when - s.t - s.far / 340))));
+    check('thunder waits for its distance', Math.max(...late) < 0.08, `at most ${(Math.max(...late) * 1000).toFixed(0)} ms off, first heard after ${cracks[0].when.toFixed(1)} s, then at ${cracks.slice(1).map((l) => l.when.toFixed(0)).join(', ')} s`);
+    const part = (a, b) => power(r.windows.slice(Math.round(a * 10), Math.round(b * 10)));
+    const first = part(cracks[0].when, cracks[0].when + 1.5);
+    check('thunder stands out from the storm', first - part(cracks[0].when - 1.5, cracks[0].when - 0.2) > 4, `${(first - part(cracks[0].when - 1.5, cracks[0].when - 0.2)).toFixed(1)} dB over what came before`);
+    const calm = part(20, 40) - part(4, 20);
+    check('it calms down', calm < -2, `${calm.toFixed(1)} dB after 20 s`);
   },
   crowd(r) {
     const most = Math.max(...r.track.map((t) => t[5]));

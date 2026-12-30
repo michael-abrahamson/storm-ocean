@@ -46,6 +46,8 @@ const parts = {
     check('rolls back from 20 degrees in 6 to 7 seconds', period >= 6 && period <= 7, `${period.toFixed(2)} s, next swing the same way ${swing.toFixed(1)} degrees`);
   },
   async drive(dock) {
+    // The engine of the real boat. The slider may stand higher.
+    dock.settings.set('boat.enginePower', 1);
     const s = calm(dock);
     s.body.helm.throttle = 1;
     s.run(90);

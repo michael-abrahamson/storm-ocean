@@ -1,5 +1,6 @@
 import { acesFilmicToneMapping, agxToneMapping, float, Fn, fract, If, instancedArray, int, interleavedGradientNoise, ivec2, log2, Loop, max, min, mix, mrt, neutralToneMapping, output, perspectiveDepthToViewZ, screenCoordinate, smoothstep, texture, textureLoad, uniform, uv, vec2, vec3, vec4, workingToColorSpace } from 'three/tsl';
 import { AdditiveBlending, BlendMode, Color, HalfFloatType, LinearFilter, LinearSRGBColorSpace, MaterialBlending, Matrix4, type Node, NodeMaterial, NearestFilter, NoToneMapping, type PerspectiveCamera, QuadMesh, RenderTarget, type Scene, SRGBColorSpace, type Texture, Vector2, type WebGPURenderer } from 'three/webgpu';
+import { lensDrops } from './lens-drops';
 import { settings } from '../settings/store';
 import { AIR_REACH } from '../scene/beams';
 import { solidDepth } from './depth';
@@ -25,6 +26,9 @@ const EYE = 0.5;
 const METER = { wide: 32, tall: 18 } as const;
 const BLUR_STEPS = 8;
 const SHARPEN = 0.5;
+/** Seconds in which most of the water on the camera dries. */
+const LENS_DRIES = 4;
+const SOFT_LOOKS = 6;
 const CURVES = ['agx', 'aces', 'neutral'];
 
 const BRIGHTNESS = vec3(0.2126, 0.7152, 0.0722);
@@ -76,6 +80,9 @@ export class Picture {
     blur: uniform(0),
     curve: uniform(0, 'int'),
     seed: uniform(0),
+    /** Drops on the camera: how wet the glass is, and their clock. */
+    lens: uniform(0),
+    lensTime: uniform(0),
   };
   private readonly near = uniform(0.1);
   private readonly far = uniform(1000);
@@ -128,8 +135,17 @@ export class Picture {
     renderer.setRenderTarget(null);
   }
 
+  /** Rain wets the glass of the camera at once. It dries slowly. */
+  wetLens(rain: number, delta: number): void {
+    const { lens, lensTime } = this.u;
+    lens.value = Math.max(rain, lens.value * Math.exp(-delta / LENS_DRIES) - delta * 0.01);
+    if (lens.value < 0.01) lens.value = 0;
+    lensTime.value = (lensTime.value + delta) % 1000;
+  }
+
   /** Forgets everything seen so far, so the eye gets used to the next picture at once. */
   forget(): void {
+    this.u.lens.value = this.u.lensTime.value = 0;
     this.started = false;
     this.cut = true;
   }
@@ -362,6 +378,12 @@ export class Picture {
     const { u } = this;
     return Fn(() => {
       const at = uv().toVar();
+      const drop = vec4(0).toVar();
+      If(u.lens.greaterThan(0), () => {
+        const tall = u.size.x.div(u.size.y);
+        drop.assign(lensDrops(vec2(at.x.mul(tall), at.y.oneMinus()) as unknown as Vec2, u.lens as unknown as Num, u.lensTime as unknown as Num));
+        at.assign(at.add(vec2(drop.x.div(tall), drop.y.negate())).clamp(0.002, 0.998));
+      });
       const colour = this.nowPicture.sample(at).xyz.toVar();
       // Mixing frames softens a little. This brings it back, without going past the neighbours.
       const dots = vec2(1).div(u.size).toVar();
@@ -382,6 +404,17 @@ export class Picture {
       });
       const drops = texture(this.drops.texture, at).toVar();
       colour.assign(colour.mul(drops.w.oneMinus()).add(drops.xyz));
+      // A drop so close to the lens is never sharp, and its rim sends light past the camera.
+      If(drop.z.greaterThan(0.01), () => {
+        const soft = colour.toVar();
+        for (let i = 0; i < SOFT_LOOKS; i++) {
+          const turn = (i / SOFT_LOOKS) * Math.PI * 2;
+          const near = at.add(vec2(Math.cos(turn), Math.sin(turn)).mul(i % 2 ? 0.012 : 0.006)).toVar();
+          const flying = texture(this.drops.texture, near).toVar();
+          soft.addAssign(this.nowPicture.sample(near).xyz.mul(flying.w.oneMinus()).add(flying.xyz));
+        }
+        colour.assign(mix(colour, soft.div(SOFT_LOOKS + 1), drop.z).mul(drop.w.mul(-0.45).add(1.25)));
+      });
       If(u.glow.greaterThan(0), () => { colour.addAssign(texture(this.glows[0].texture, at).xyz.mul(u.glow).mul(0.2)); });
 
       const exposure = u.exposure.mul(this.eye.toReadOnly().element(0).exp2()).toVar();

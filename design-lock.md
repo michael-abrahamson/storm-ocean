@@ -159,7 +159,7 @@ Target: 60 pictures a second at about 1920 x 1080 drawn dots, so 16.6 ms on the 
 
 ## Values you can tune
 
-The panel holds 231 values in 15 groups. Each has a name, a plain explanation, a range and a start value. The list is `src/settings/settings.ts`. Many start values are guesses and say so.
+The panel holds 234 values in 15 groups. Each has a name, a plain explanation, a range and a start value. The list is `src/settings/settings.ts`. Many start values are guesses and say so.
 
 ## Techniques
 
@@ -321,3 +321,8 @@ The panel holds 231 values in 15 groups. Each has a name, a plain explanation, a
 - **30 December 2026, everything is drawn once while loading.** Every view and every shape is drawn hidden before "Press any key". Without this the picture stopped for up to a quarter of a second when something came into view for the first time.
 - **30 December 2026, no quality given up for speed.** Every camera is well inside the limit, so nothing on the "give up first" list was used.
 - **30 December 2026, wheelhouse screens.** The chart and the radio screen lay partly on top of the next screen and flickered. They are now cut off where the next one starts.
+- **30 December 2026, Michael's start values.** Michael tuned 21 values with the sliders and they are now the built-in ones (`design/michael-settings.json`). The biggest changes: higher and more mixed waves, a 10 m second swell, much more spray, a camera farther back, half the brightness, and a sharper picture. The tone curve is Neutral, not AgX. A few lie outside the range marked as realistic, by Michael's choice.
+- **30 December 2026, the opening is a thunderstorm.** Michael: "I want us to begin in a thunder storm, there should be very heavy rain, water drops on the camera, thunder crackling and we should be able to see lightning in the distance, and 20 seconds in it should open up the sky and calm down". This replaces the light shower of the opening. Its back edge passes over you from 20 seconds on, so the sky opens from the moon's side and the lighthouse still appears on the big wave.
+- **30 December 2026, lightning you can see.** The storm of the opening has eight strikes, 1 to 5 km away: two behind you and six in view, with a real channel between cloud and sea. Thunder comes later by distance, and near strikes crackle. The one far strike later in the storm stays.
+- **30 December 2026, drops on the camera.** Only in the thunderstorm of the opening. This is the one exception to "no lens effects". They dry in the seconds after the rain stops.
+- **30 December 2026, a calm after the opening.** Wind and storm waves ease for about a minute and a half after the sky opens. The first squall comes at 2.3 minutes, not 1.6.

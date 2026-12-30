@@ -134,7 +134,7 @@ export const sky = {
   /** Lightning now, 0 to about 1. */
   flash: uniform(0),
 };
-const FLASH_LIGHT = vec3(0.62, 0.7, 0.85);
+export const FLASH_LIGHT = vec3(0.62, 0.7, 0.85);
 
 /** Colour of the sky without the moon's face, and how much you see through the clouds. A higher `blur` gives a softer picture. */
 export function skySeen(way: Vec3, blur: Num | number = 0): Node<'vec4'> {
