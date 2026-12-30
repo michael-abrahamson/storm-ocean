@@ -1,6 +1,6 @@
 # Status
 
-**Now:** built and nearly final. Michael's own slider values are the start values, and the scene opens in a thunderstorm. Phase 12 (speed and finished version) is built and tested. Every push to `main` should build and publish (on 30 December GitHub had not yet given the job a machine, and the repo is still private until Michael enters the GitHub code) to https://michael-abrahamson.github.io/storm-ocean/ (`.github/workflows/pages.yml`).
+**Now:** built and nearly final. Michael's own slider values are the start values, and the scene opens in a thunderstorm. Phase 12 (speed and finished version) is built and tested. Every push to `main` builds and publishes to https://michael-abrahamson.github.io/storm-ocean/ (`.github/workflows/pages.yml`).
 
 **Michael, 30 December 2026:** no need to check after each phase any more. Report what is done, then go straight on to the next phase. Downloads, commits and publishing still need a yes.
 
